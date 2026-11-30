@@ -1,13 +1,25 @@
 import { expect, request, type Browser, type Page } from '@playwright/test';
 import type { Action, Seat, SpView } from '../src/games/spades/domain/types';
-import { signIn } from './backend';
+import { ACCOUNTS, REAL, signIn } from './backend';
 
-/** Spades' online specs: new accounts in one host's circle, and a signed-in phone per account. Mock only. */
+/** Spades' online specs: new accounts in one host's circle, and a signed-in phone per account. */
 
 const letters = () =>
   Array.from({ length: 5 }, () => 'abcdefghijklmnopqrstuvwxyz'[Math.floor(Math.random() * 26)])
     .join('')
     .replace(/^./, (c) => c.toUpperCase());
+
+/** An invite made by the demo admin on a real backend; its token is in the link's query. */
+async function adminInvite(baseURL: string, email: string, playerId?: string): Promise<string> {
+  const headers = { 'X-Kachuful': '1', Origin: new URL(baseURL).origin };
+  const admin = await request.newContext({ baseURL, extraHTTPHeaders: headers });
+  await admin.post('/api/auth/login', { data: ACCOUNTS.admin });
+  const r = await admin.post('/api/admin/invites', { data: { email, playerId } });
+  expect(r.ok(), await r.text()).toBe(true);
+  const { inviteUrl } = (await r.json()) as { inviteUrl: string };
+  await admin.dispose();
+  return new URL(inviteUrl).searchParams.get('invite')!;
+}
 
 export interface Account {
   email: string;
@@ -25,9 +37,10 @@ export async function accounts(baseURL: string): Promise<Account[]> {
   const register = async (name: string, player: object) => {
     const email = `${name.toLowerCase()}@kachuful.test`;
     const pid = 'displayName' in player ? undefined : (player as { id: string }).id;
-    const { token } = await (
-      await api.post('/api/__mock/invite', { data: { email, playerId: pid } })
-    ).json();
+    const token = REAL
+      ? await adminInvite(baseURL, email, pid)
+      : (await (await api.post('/api/__mock/invite', { data: { email, playerId: pid } })).json())
+          .token;
     const r = await api.post(`/api/auth/invites/${token}`, {
       data: { password: 'spades-demo-1', player },
     });
