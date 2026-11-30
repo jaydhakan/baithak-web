@@ -9,6 +9,8 @@ export const BACKOFF = [500, 1000, 2000, 4000, 8000];
 export const SILENCE_MS = 40_000;
 /** A phone that comes back after this long without a byte reopens the stream at once instead of trusting it. */
 export const RESUME_MS = 5000;
+/** A request that has no answer's headers by now is given up and tried again (a half-open socket never answers). */
+export const CONNECT_MS = 10_000;
 
 export interface Frame {
   event: string;
@@ -58,10 +60,10 @@ export function followStream(url: string, h: StreamHandlers): () => void {
   let silence: ReturnType<typeof setTimeout> | null = null;
   let lastByte = Date.now();
 
-  const quiet = () => {
+  const quiet = (ms = SILENCE_MS) => {
     lastByte = Date.now();
     if (silence) clearTimeout(silence);
-    silence = setTimeout(() => ctl?.abort(), SILENCE_MS);
+    silence = setTimeout(() => ctl?.abort(), ms);
   };
   const retry = () => {
     if (stopped) return;
@@ -74,6 +76,10 @@ export function followStream(url: string, h: StreamHandlers): () => void {
     if (stopped) return;
     ctl = new AbortController();
     const mine = ctl;
+    const was = lastByte;
+    quiet(CONNECT_MS);
+    // Arming the timer isn't a byte: `resume` still judges the stream by what last arrived.
+    lastByte = was;
     try {
       const res = await fetch(url, {
         headers: { Accept: 'text/event-stream' },

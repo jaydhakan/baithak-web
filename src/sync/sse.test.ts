@@ -1,4 +1,4 @@
-import { followStream, RESUME_MS, SILENCE_MS } from './sse';
+import { CONNECT_MS, followStream, RESUME_MS, SILENCE_MS } from './sse';
 
 /** The shared fetch-SSE reader: a phone coming back to the page reopens a stream that has gone quiet. */
 function stream() {
@@ -77,6 +77,28 @@ describe('followStream on coming back to the page', () => {
     expect(conn).not.toHaveBeenCalledWith(false);
     await vi.advanceTimersByTimeAsync(SILENCE_MS);
     expect(f.mock.calls.length).toBeGreaterThanOrEqual(3);
+    stop();
+  });
+
+  it('gives up a request that never answers and tries again, while visible', async () => {
+    // A half-open socket: the request neither answers nor fails until it is aborted.
+    const f = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
+      (_u, init) =>
+        new Promise((_res, rej) =>
+          init?.signal?.addEventListener('abort', () =>
+            rej(new DOMException('aborted', 'AbortError')),
+          ),
+        ),
+    );
+    vi.stubGlobal('fetch', f);
+    const conn = vi.fn();
+    const stop = followStream('/s', { onFrame: () => {}, onConn: conn });
+    await vi.advanceTimersByTimeAsync(CONNECT_MS - 100);
+    expect(f).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(conn).toHaveBeenCalledWith(false);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(f).toHaveBeenCalledTimes(2);
     stop();
   });
 
