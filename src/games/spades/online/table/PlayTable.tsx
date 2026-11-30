@@ -322,8 +322,9 @@ function TableScreen({ ctx, view }: { ctx: TableCtx; view: SpView }) {
     myTurn &&
     t.phase === 'playing' &&
     !pending &&
-    !dealing &&
-    holding === null;
+    !dealing;
+  // A lead tapped while the last trick still sits on the felt plays at once: the optimistic card ends the hold (see
+  // `eff`), so the turn the pill announces is never a turn the hand refuses.
   const myHand = view.me.hand ? view.me.hand.filter((c) => !mine(c)) : null;
 
   // Timeouts are sent by the table link (state/link.ts), which every seated phone runs.
