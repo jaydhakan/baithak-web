@@ -113,8 +113,6 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
   - **The online table has only run in jsdom and Playwright** (`spades-online-hand`, `spades-responsive` at six
     phone sizes, Sunset Glass only): check it on a real phone in all four themes. At 320 px the hand's card strips
     are about 20 px, against the plan's 25 (the responsive spec allows strips under 44 px, plan §10).
-  - **Reconnecting:** `src/sync/sse.ts` doesn't send `Last-Event-ID`, so after a reconnect the link relies on the
-    server sending `state` when the stream opens. Confirm the real backend does.
   - **"Your turn" on Spades' home:** the backend's `SpTableSummaryOut` has no `turn`, so the home list can't show
     it. That needs a `backend-requests.md` entry.
 - **Spades playtest fixes, built 2026-11-19 (nothing checked on a real phone):**
@@ -131,8 +129,21 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
     check on the server that Postgres `max_connections` covers `(DB_POOL_SIZE + DB_MAX_OVERFLOW) x workers + 2` (82 with
     the new defaults and 2 workers), then play a real game and look for `live viewer queue full`, `live listener
 connected` and slow-load warnings in the journal. Multi-worker behaviour is covered by design, not by a test.
-  - After a stream drops, seat presence refreshes only on the next `seat-presence` frame; confirm the real server
-    resends it when a stream opens.
+- **Freeze fixes, built 2026-11-30 (branch `fix/spades-flows` in both repos, not merged or deployed):**
+  - The app: a lead tapped while the last trick is still on the felt plays at once (the main freeze: the hand
+    refused taps for about 2 s after "Your turn"); play goes on over plain requests while the stream reconnects;
+    a stream request with no answer is retried after 10 s; a sweep that never ends is moved on after 2.5 s; a
+    seated phone sends `POST /tables/{id}/seen` every 20 s.
+  - The backend: every stream unsubscribes however it ends; a hand's rewards run after its play has committed;
+    `/seen` and migration 0030; one-statement table loads; per-account action limits; reactions no longer
+    reload share-link viewers.
+  - Deploy the backend first (migration 0030), then the app; the app ignores a missing `/seen`.
+  - `e2e/spades-online-game.spec.ts` plays two hands on four phones through drops, a frozen page and a reload,
+    every action from the screen, on the mock and on a local backend (`E2E_API=local`). Not yet on a real phone.
+  - Not fixed, by design: with every seated phone asleep nothing times out (the server has no turn timer of its
+    own; auto-end after 2 h idle is the only backstop).
+  - The hand-ending play's new perf budget (250 ms) measured 303 ms on this laptop, where most budgets fail;
+    confirm it on the VPS with `make perf`.
 - **Deploy and devices:**
   - Confirm the frontend deploy is live (`/spades` once answered with the generic "Baithak" title): find how it deploys.
   - nginx needs SSE settings for `/api/me/events` and `/api/spades/tables/*/events` (buffering off, a 1-hour read
@@ -188,6 +199,7 @@ are in DESIGN-SYSTEM.md (Motion, items 15–18, and "Moments"), and each moment 
 ## Rewards (merged 2026-11-21; the plan, `docs/REWARDS-PLAN.md`, is in git history)
 
 The whole plan is built (finished 2026-11-24 on `feat/rewards-finish`):
+
 - **Crowns:** medals (Badshah, Wazir, Senapati), Aaj ka Sitara, the Legend, banter, the chase, the takeover and the
   deal line, in every game, plus bounties in every game. Stat crowns are on every player page.
 - **Wardrobe:** the stage bust, 45 items with art, sets and flourishes, and the Wardrobe and Bazaar pages.
@@ -210,7 +222,7 @@ Kursi was removed on purpose.
 
 - **Not checked on a real phone or with motion on frame by frame** (e2e covers presence, reduced motion).
 - **Banter tuning (Jay, after a real night):** Kachuful's lines first; the other games' tables (`games/<game>/domain/
-  banter.ts`) and lines are new and untested at a table. The other games have no e2e for a medallist's name or a
+banter.ts`) and lines are new and untested at a table. The other games have no e2e for a medallist's name or a
   line (unit and component tests only); Kaali Teeri has no e2e seeding helper for its archive.
 - **Live page:** a signed-in spectator sees the medals on the standings; banter isn't shown, and a
   signed-out spectator sees none (`GET /api/medals` needs a sign-in; a public read would be a backend request).
@@ -251,6 +263,8 @@ Kursi was removed on purpose.
 
 ## Tests
 
+- **The Bazaar's mock test fails on main** (`src/sync/rewards.mockApi.test.ts`, "buys once per purchase id"): the
+  mock answers `invalid`, likely because the week's stock depends on today's date. Make the test pin the clock.
 - **Backend backup test fails on this laptop:** `pg_dump` here is 14, the dev Postgres 16; install the 16 client.
 - **Yerba Sun moves Kachuful's table seats up about 10px** on the bidding screen at 360x780 (seen once
   `themes.spec.ts` loaded each theme's real stylesheet; sizes match). Themes should change paint, never geometry:
