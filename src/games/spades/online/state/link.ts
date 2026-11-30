@@ -41,6 +41,8 @@ export const PROOF_MS = 30_000;
 export const READ_TIMEOUT_MS = 10_000;
 /** Same for an action (its actionId makes the resend safe, so waiting longer buys nothing). */
 export const ACT_TIMEOUT_MS = 15_000;
+/** A seated phone showing the table says so this often; the server times a seat out 60 s after its last word. */
+export const SEEN_MS = 20_000;
 
 export interface LinkDeps {
   follow: (id: string, h: FollowHandlers) => () => void;
@@ -106,6 +108,8 @@ export class TableLink {
   /** When a ping last showed that the table was at the rev held. */
   private lastProofAt = 0;
   private watchdog: ReturnType<typeof setInterval> | null = null;
+  private lastSeenAt = 0;
+  private seenBusy = false;
 
   constructor(
     readonly id: string,
@@ -227,8 +231,26 @@ export class TableLink {
 
   /** A phone coming back may have missed frames while it slept: read the table before the stream catches up. */
   private onVisible = () => {
-    if (document.visibilityState === 'visible' && !this.loading) void this.load();
+    if (document.visibilityState !== 'visible') return;
+    void this.sayHere();
+    if (!this.loading) void this.load();
   };
+
+  /** Tells the server this seated phone is at the table; best effort, one at a time, never shown. */
+  private async sayHere() {
+    const v = this.s.view;
+    if (this.seenBusy || this.stopped || !v || v.me.seat === null || isOver(v.table)) return;
+    if (!this.deps.online()) return;
+    this.seenBusy = true;
+    this.lastSeenAt = Date.now();
+    try {
+      await within(READ_TIMEOUT_MS, (signal) => spEp.seen(this.id, signal));
+    } catch {
+      /* the next beat tries again; an older server without the route answers 404 or 405, which changes nothing */
+    } finally {
+      this.seenBusy = false;
+    }
+  }
 
   /** A ping with a rev: ahead of the view held means a frame was lost (read now); otherwise the table is current. */
   private onPing = (rev: number | null) => {
@@ -240,9 +262,11 @@ export class TableLink {
 
   private check = () => {
     const v = this.s.view;
-    if (this.stopped || this.loading || !v) return;
+    if (this.stopped || !v) return;
     if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
     const now = Date.now();
+    if (now - this.lastSeenAt >= SEEN_MS) void this.sayHere();
+    if (this.loading) return;
     // No stream: read the table on a short beat so the lobby and the table keep moving until it is back.
     if (!this.stream && this.deps.online() && !isOver(v.table)) {
       if (now - this.lastStateAt >= POLL_MS) void this.load();

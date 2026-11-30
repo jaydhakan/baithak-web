@@ -316,13 +316,7 @@ function TableScreen({ ctx, view }: { ctx: TableCtx; view: SpView }) {
     me !== null &&
     !t.paused &&
     (me === t.dealer || lateDeal);
-  const playable =
-    live &&
-    !ctx.busy &&
-    myTurn &&
-    t.phase === 'playing' &&
-    !pending &&
-    !dealing;
+  const playable = live && !ctx.busy && myTurn && t.phase === 'playing' && !pending && !dealing;
   // A lead tapped while the last trick still sits on the felt plays at once: the optimistic card ends the hold (see
   // `eff`), so the turn the pill announces is never a turn the hand refuses.
   const myHand = view.me.hand ? view.me.hand.filter((c) => !mine(c)) : null;

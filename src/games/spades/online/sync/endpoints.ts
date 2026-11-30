@@ -24,6 +24,9 @@ export const spEp = {
   view: (id: string, signal?: AbortSignal) => get<SpViewOut>(`${T}/${enc(id)}`, {}, { signal }),
   act: (id: string, body: SpActionBody, signal?: AbortSignal) =>
     call<SpViewOut>('POST', `${T}/${enc(id)}/actions`, body, { signal }).then((r) => r.data),
+  /** This phone is at the table (every `SEEN_MS` while shown): with the timer off, absence counts from here. */
+  seen: (id: string, signal?: AbortSignal) =>
+    call<void>('POST', `${T}/${enc(id)}/seen`, undefined, { signal }).then(() => undefined),
   tables: (status: 'active' | 'finished' = 'active', cursor?: string) =>
     get<Page<SpTableSummary>>(T, { status, cursor }),
   remove: (id: string) => del(`${T}/${enc(id)}`),

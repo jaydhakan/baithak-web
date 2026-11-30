@@ -9,6 +9,7 @@ import {
   PROOF_MS,
   READ_TIMEOUT_MS,
   RETRY_MS,
+  SEEN_MS,
   STALE_MS,
   TIMEOUT_MARGIN_MS,
   TIMEOUT_RETRY_MS,
@@ -26,7 +27,9 @@ const at = (rev: number, over: Partial<SpPublic> = {}) => view({ ...L, rev, ...o
 
 type Reply = { status: number; body?: unknown } | 'network';
 function api(replies: Reply[]) {
-  const f = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async () => {
+  const f = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async (url) => {
+    // The heartbeat answers on its own, so it never takes a reply meant for a read or an action.
+    if (String(url).endsWith('/seen')) return new Response(null, { status: 204 });
     const r = replies.shift() ?? { status: 500 };
     if (r === 'network') throw new TypeError('network');
     return new Response(r.body === undefined ? null : JSON.stringify(r.body), { status: r.status });
@@ -34,7 +37,7 @@ function api(replies: Reply[]) {
   vi.stubGlobal('fetch', f);
   const posts = () =>
     f.mock.calls
-      .filter((c) => c[1]?.method === 'POST')
+      .filter((c) => c[1]?.method === 'POST' && !String(c[0]).endsWith('/seen'))
       .map((c) => JSON.parse(c[1]!.body as string) as Record<string, unknown>);
   return { f, posts, replies };
 }
@@ -295,6 +298,8 @@ describe('the stale-view watchdog and coming back to the page', () => {
   const inPlay = (rev: number) => view({ ...started().state, rev, deadline: null }, 0);
   const gets = (a: ReturnType<typeof api>) =>
     a.f.mock.calls.filter((c) => c[1]?.method !== 'POST').length;
+  const seens = (a: ReturnType<typeof api>) =>
+    a.f.mock.calls.filter((c) => String(c[0]).endsWith('/seen')).length;
   const visibility = (state: 'hidden' | 'visible') => {
     vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(state);
     document.dispatchEvent(new Event('visibilitychange'));
@@ -314,6 +319,22 @@ describe('the stale-view watchdog and coming back to the page', () => {
     k.h().onConn(true);
     return { ...a, ...k, a };
   }
+
+  it('says the seated phone is here every SEEN_MS while shown, at once on coming back, and never while hidden', async () => {
+    const { a } = await playing();
+    await vi.advanceTimersByTimeAsync(WATCH_MS);
+    expect(seens(a)).toBe(1);
+    await vi.advanceTimersByTimeAsync(SEEN_MS - WATCH_MS);
+    expect(seens(a)).toBe(1);
+    await vi.advanceTimersByTimeAsync(WATCH_MS);
+    expect(seens(a)).toBe(2);
+    visibility('hidden');
+    await vi.advanceTimersByTimeAsync(SEEN_MS * 3);
+    expect(seens(a)).toBe(2);
+    visibility('visible');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(seens(a)).toBe(3);
+  });
 
   it('reads the table again once nothing has arrived for STALE_MS, and takes the newer view', async () => {
     const { l, a } = await playing();
@@ -437,7 +458,9 @@ describe('pings with a rev, out-of-order views and requests that never answer', 
 
   /** A fetch that answers from `handler`, or never (until aborted) when it returns 'hang'. */
   function route(handler: (init: RequestInit) => Response | 'hang') {
-    const f = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>((_url, init = {}) => {
+    const f = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>((url, init = {}) => {
+      if (String(url).endsWith('/seen'))
+        return Promise.resolve(new Response(null, { status: 204 }));
       const r = handler(init);
       if (r !== 'hang') return Promise.resolve(r);
       return new Promise((_ok, fail) =>
@@ -536,11 +559,12 @@ describe('pings with a rev, out-of-order views and requests that never answer', 
     await flush();
     k.h().onConn(true);
     k.l.reload();
+    const reads = () => f.mock.calls.filter((c) => !String(c[0]).endsWith('/seen')).length;
     await vi.advanceTimersByTimeAsync(READ_TIMEOUT_MS + 1);
-    expect(f).toHaveBeenCalledTimes(2);
+    expect(reads()).toBe(2);
     k.l.reload();
     await flush();
-    expect(f).toHaveBeenCalledTimes(3);
+    expect(reads()).toBe(3);
     expect(k.l.get().view?.table.rev).toBe(40);
   });
 

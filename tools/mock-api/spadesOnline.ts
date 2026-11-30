@@ -456,6 +456,12 @@ export function spadesOnlineRoutes(k: SpadesKit) {
 
   on('POST', '/api/spades/tables/:id/actions', ({ m, me, body }) => act(find(m[0]), me!, body));
 
+  // The phone's own "I'm here" (backend-requests S3); the mock's absence comes from its streams, so it only answers.
+  on('POST', '/api/spades/tables/:id/seen', ({ m }) => {
+    find(m[0]);
+    return null;
+  });
+
   on('GET', '/api/spades/tables/:id/qr.svg', ({ m, res }) => {
     const r = find(m[0]);
     res.writeHead(200, {
