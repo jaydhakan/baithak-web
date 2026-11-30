@@ -36,6 +36,8 @@ export interface TableCtx {
   lastError: string | null;
   /** The link is checking whether it missed an update (see `STALE_MS` in link.ts); undefined where there is no link. */
   stale?: boolean;
+  /** Actions can be sent, even while the stream reconnects; undefined (fakes) means only while `live`. */
+  canAct?: boolean;
   /** The table's join code QR (an SVG URL), or null before it loads. */
   qrUrl: string | null;
 }

@@ -1,4 +1,4 @@
-import { ABSENT_MS, timedTurn, type Action, type Seat } from '../../domain';
+import { ABSENT_MS, isOver, timedTurn, type Action, type Seat } from '../../domain';
 import { uuid } from '@/lib/ids';
 import { ApiError } from '@/sync/api';
 import { qrUrl, reasonOf, spEp, viewOfError } from '../sync/endpoints';
@@ -17,6 +17,8 @@ export interface LinkState {
   lastError: string | null;
   /** Nothing has arrived for a while at a table in play, and the link is asking the server whether it missed something. */
   stale: boolean;
+  /** Actions can be sent: the table is loaded and the device is online, even while the stream reconnects. */
+  canAct: boolean;
 }
 
 /** Sends lost to the network go again with the same actionId this many times, once the stream is back. */
@@ -31,6 +33,8 @@ export const TIMEOUT_MARGIN_MS = 150;
 export const STALE_MS = 15_000;
 /** How often the link checks for that. */
 export const WATCH_MS = 5000;
+/** While the stream is down the table is read this often instead: play goes on over plain requests. */
+export const POLL_MS = 4000;
 /** A ping that carries the rev and shows the table unchanged counts as proof of freshness this long (pings come every 25 s). */
 export const PROOF_MS = 30_000;
 /** A read of the table that hasn't answered by now is given up: a half-open socket must not hold the link forever. */
@@ -116,6 +120,7 @@ export class TableLink {
       busy: false,
       lastError: null,
       stale: false,
+      canAct: false,
     };
   }
 
@@ -137,8 +142,13 @@ export class TableLink {
     this.s = { ...this.s, ...p };
     const status = this.statusNow();
     const presence = this.presenceNow();
-    if (status !== this.s.status || presence.some((x, i) => x !== this.s.presence[i]))
-      this.s = { ...this.s, status, presence };
+    const canAct = this.canActNow();
+    if (
+      status !== this.s.status ||
+      canAct !== this.s.canAct ||
+      presence.some((x, i) => x !== this.s.presence[i])
+    )
+      this.s = { ...this.s, status, presence, canAct };
     this.subs.forEach((f) => f());
     this.schedule();
   }
@@ -147,6 +157,11 @@ export class TableLink {
     if (this.gone) return 'gone';
     if (!this.s.view) return this.loadFailed ? 'error' : 'loading';
     return this.stream && this.deps.online() ? 'live' : 'reconnecting';
+  }
+
+  // The stream only brings other phones' moves; an action is a plain request whose answer is the new view.
+  private canActNow(): boolean {
+    return !this.gone && !!this.s.view && this.deps.online();
   }
 
   private presenceNow(): boolean[] {
@@ -225,9 +240,15 @@ export class TableLink {
 
   private check = () => {
     const v = this.s.view;
-    if (this.stopped || this.loading || !v || v.table.status !== 'playing') return;
+    if (this.stopped || this.loading || !v) return;
     if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
     const now = Date.now();
+    // No stream: read the table on a short beat so the lobby and the table keep moving until it is back.
+    if (!this.stream && this.deps.online() && !isOver(v.table)) {
+      if (now - this.lastStateAt >= POLL_MS) void this.load();
+      return;
+    }
+    if (v.table.status !== 'playing') return;
     // A recent ping showing the same rev proves a quiet turn is just quiet; pings without a rev prove nothing.
     if (now - this.lastProofAt <= PROOF_MS) return;
     if (now - this.lastStateAt > STALE_MS) void this.watch();
@@ -244,6 +265,7 @@ export class TableLink {
   private onNet = () => {
     if (this.deps.online() && this.s.status === 'error') void this.load();
     else this.set({});
+    if (this.deps.online()) this.flushRetry();
   };
 
   /** Asks the server again (after an error, or from a screen's Try again). */
@@ -306,7 +328,7 @@ export class TableLink {
   private send(action: Action, quiet: boolean): Promise<ActResult> {
     const v = this.s.view;
     if (this.s.busy) return Promise.resolve('refused');
-    if (!v || this.s.status !== 'live') return Promise.resolve('offline');
+    if (!v || !this.s.canAct) return Promise.resolve('offline');
     const body = { ...action, actionId: uuid(), rev: v.table.rev } as SpActionBody;
     this.set({ busy: true });
     return new Promise((done) => void this.post({ body, tries: 0, quiet, done }));
@@ -323,7 +345,13 @@ export class TableLink {
       if (err.offline && r.tries < MAX_RETRIES && !this.stopped) {
         // Lost on the way: the same actionId goes again once the stream is back, so it can't act twice.
         this.retry = { ...r, tries: r.tries + 1 };
-        if (this.s.status === 'live') setTimeout(() => this.flushRetry(), RETRY_MS);
+        // Sent again when the stream is back or after a short wait, whichever comes first; offline waits for `online`.
+        setTimeout(
+          () => {
+            if (this.deps.online()) this.flushRetry();
+          },
+          RETRY_MS * r.tries + RETRY_MS,
+        );
         return;
       }
       const v = viewOfError(err);

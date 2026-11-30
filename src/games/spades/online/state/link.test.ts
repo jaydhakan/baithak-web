@@ -5,6 +5,7 @@ import type { SpViewOut } from '../sync/types';
 import {
   ACT_TIMEOUT_MS,
   MAX_RETRIES,
+  POLL_MS,
   PROOF_MS,
   READ_TIMEOUT_MS,
   RETRY_MS,
@@ -139,11 +140,18 @@ describe('TableLink', () => {
     expect(String(posts()[0].actionId)).toMatch(/^[0-9a-f-]{36}$/);
   });
 
-  it('refuses without sending while the stream is reconnecting', async () => {
-    const { l, h, posts } = await live(5);
+  it('still sends while the stream reconnects, and refuses without sending offline', async () => {
+    const { l, h, posts, replies, net } = await live(5);
     h().onConn(false);
+    expect(l.get().canAct).toBe(true);
+    replies.push({ status: 200, body: at(6) });
+    await expect(l.act({ type: 'ready' })).resolves.toBe('ok');
+    expect(posts()).toHaveLength(1);
+    net.online = false;
+    window.dispatchEvent(new Event('offline'));
+    expect(l.get().canAct).toBe(false);
     await expect(l.act({ type: 'ready' })).resolves.toBe('offline');
-    expect(posts()).toHaveLength(0);
+    expect(posts()).toHaveLength(1);
   });
 
   it('adopts the view an error carries and keeps the reason for a toast', async () => {
@@ -343,6 +351,7 @@ describe('the stale-view watchdog and coming back to the page', () => {
     const k = link();
     k.l.start();
     await vi.advanceTimersByTimeAsync(0);
+    k.h().onConn(true);
     await vi.advanceTimersByTimeAsync(60_000);
     expect(gets(a)).toBe(1);
     k.l.stop();
@@ -351,6 +360,24 @@ describe('the stale-view watchdog and coming back to the page', () => {
     visibility('hidden');
     await vi.advanceTimersByTimeAsync(60_000);
     expect(gets(b.a)).toBe(1);
+  });
+
+  it('reads the table on a short beat while the stream is down, lobby or not, and stops once it is back', async () => {
+    vi.useFakeTimers({ toFake: [...FAKE] });
+    const a = api(Array.from({ length: 20 }, (_, i) => ({ status: 200, body: at(5 + i) })));
+    const k = link();
+    k.l.start();
+    await vi.advanceTimersByTimeAsync(0);
+    k.h().onConn(true);
+    k.h().onConn(false);
+    await vi.advanceTimersByTimeAsync(POLL_MS + WATCH_MS * 3);
+    const down = gets(a);
+    expect(down).toBeGreaterThanOrEqual(3);
+    expect(k.l.get().view?.table.rev).toBeGreaterThan(5);
+    k.h().onConn(true);
+    const back = gets(a);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(gets(a)).toBe(back);
   });
 
   it('is stale while the read is in flight, and a failed read is not repeated on the next tick', async () => {

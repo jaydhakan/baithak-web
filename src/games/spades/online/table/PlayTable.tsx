@@ -151,7 +151,8 @@ function TableScreen({ ctx, view }: { ctx: TableCtx; view: SpView }) {
   const content = useRef<HTMLDivElement>(null);
   const handWidth = useWidth(handBox);
   const flight = useBidFlight('sp', s.bid.nil);
-  const live = ctx.status === 'live';
+  // Play goes on over plain requests while the stream reconnects; only offline (or not loaded) stops it.
+  const live = ctx.canAct ?? ctx.status === 'live';
   const dn = dealNo(t);
 
   useEffect(() => armAudio(), []);

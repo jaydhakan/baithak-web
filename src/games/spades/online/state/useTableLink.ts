@@ -35,6 +35,7 @@ export function useTableLink(id: string, deps?: LinkDeps): TableLinkCtx {
       busy: s.busy,
       lastError: s.lastError,
       stale: s.stale,
+      canAct: s.canAct,
       qrUrl: s.view ? link.qrUrl : null,
       act: link.act,
       onReaction: link.onReaction,
