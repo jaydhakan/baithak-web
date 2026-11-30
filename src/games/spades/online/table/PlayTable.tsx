@@ -76,6 +76,8 @@ import { TableSkeleton } from '@/components/ui/TableSkeleton';
 
 /** A trick stays on the felt this long after its last card lands, before it is gathered to the winner. */
 export const TRICK_HOLD_MS = 900;
+/** The sweep takes about 0.7 s; past this the trick is moved on without it, so a lost animation never blocks a lead. */
+export const SWEEP_MAX_MS = 2500;
 const FLIGHT_MS = 460;
 /** The trick that decides the hand is held this much longer before it is gathered (S3). */
 const LAST_TRICK_MS = 400;
@@ -549,11 +551,17 @@ function TableScreen({ ctx, view }: { ctx: TableCtx; view: SpView }) {
     }
     setSweeping(false);
     const longer = holding === 12 && lastTrickDecides(t, 12) ? LAST_TRICK_MS : 0;
-    const id = setTimeout(
-      () => setSweeping(true),
-      longer + (rm ? TRICK_HOLD_MS : FLIGHT_MS * (longer ? 1.5 : 1) + TRICK_HOLD_MS),
-    );
-    return () => clearTimeout(id);
+    const hold = longer + (rm ? TRICK_HOLD_MS : FLIGHT_MS * (longer ? 1.5 : 1) + TRICK_HOLD_MS);
+    const id = setTimeout(() => setSweeping(true), hold);
+    // The next lead waits on the sweep: if its animation never ends (a hidden tab, a lost element), move on anyway.
+    const stuck = setTimeout(() => {
+      setSweeping(false);
+      setShown((n) => Math.max(n, holding + 1));
+    }, hold + SWEEP_MAX_MS);
+    return () => {
+      clearTimeout(id);
+      clearTimeout(stuck);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [holding, dn]);
   const onSwept = () => {

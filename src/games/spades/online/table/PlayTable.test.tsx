@@ -217,6 +217,32 @@ describe('PlayTable', () => {
       });
     });
 
+    it('moves on from a trick whose sweep never finishes, so the next lead isn’t blocked', async () => {
+      // An animation that never ends (a hidden tab, a lost element): its finished promise never settles.
+      const animate = vi.fn(() => ({
+        finished: new Promise<never>(() => {}),
+        cancel: () => {},
+        playbackRate: 1,
+      }));
+      Object.defineProperty(HTMLElement.prototype, 'animate', {
+        value: animate,
+        configurable: true,
+      });
+      try {
+        const fake = mount({ seed: mixedSeed() });
+        bidRound(fake, 3);
+        act(() => {
+          for (let i = 0; i < 4; i++) fake.auto();
+        });
+        await waitFor(() => expect(animate).toHaveBeenCalled(), { timeout: 3000 });
+        await waitFor(() => expect(screen.getByLabelText('1 of 6 tricks')).toBeInTheDocument(), {
+          timeout: 5000,
+        });
+      } finally {
+        delete (HTMLElement.prototype as { animate?: unknown }).animate;
+      }
+    });
+
     it('opens the hand summary with the scorer’s numbers', async () => {
       const fake = mount({ seed: 3 });
       bidRound(fake, 3);
