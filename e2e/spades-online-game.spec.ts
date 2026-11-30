@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { cardId } from '../src/games/spades/domain/cards';
 import { legalPlays } from '../src/games/spades/domain/legal';
 import type { Seat, SpView } from '../src/games/spades/domain/types';
@@ -17,8 +17,22 @@ freshBackend();
 
 const STUCK_MS = 20_000;
 const HANDS = 2;
-/** The visible left strip of a card in the fan: the rest of it lies under the next card. */
-const STRIP = { x: 6, y: 20 };
+/**
+ * Taps a hand card where a finger would: a point inside its box that is really on it. The fan tilts the cards, so a
+ * fixed offset from the box's corner can land on the neighbour that covers most of it.
+ */
+async function tap(card: Locator) {
+  await card.scrollIntoViewIfNeeded();
+  const at = await card.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    for (let y = r.top + 12; y < r.bottom - 4; y += 6)
+      for (let x = r.left + 3; x < r.right - 3; x += 3)
+        if (document.elementFromPoint(x, y)?.closest('button') === el) return { x, y };
+    return null;
+  });
+  if (!at) throw new Error(`${await card.getAttribute('data-card-id')} is covered all over`);
+  await card.page().mouse.click(at.x, at.y);
+}
 
 type Chaos = 'offline' | 'frozen' | 'reload' | 'away';
 /** Which trouble hits on which play (counted over the whole game), and whom: the phone to act, or one that waits. */
@@ -55,7 +69,10 @@ test('two whole hands on four phones, through drops, a locked phone and a reload
       .toBeGreaterThan(rev)
       .then(
         () => true,
-        () => false,
+        (e: unknown) => {
+          console.log(`  (rev check: ${String(e).split('\n')[0]})`);
+          return false;
+        },
       );
 
   /** One action on the phone whose turn it is, from its screen. */
@@ -95,8 +112,24 @@ test('two whole hands on four phones, through drops, a locked phone and a reload
     const legal = legalPlays(me.hand!, t.trick, t.broken).map(cardId);
     await expect(p.getByText(/^YOUR TURN/)).toBeVisible({ timeout: STUCK_MS });
     const card = p.locator(`[data-hand] button[data-card-id="${legal[0]}"]`);
-    await card.click({ position: STRIP });
-    await card.click({ position: STRIP });
+    try {
+      await expect(card).toBeVisible();
+      await tap(card);
+      await expect(card).toHaveAttribute('aria-pressed', 'true');
+      await tap(card);
+    } catch (e) {
+      // What the hand looked like: each card's box and stacking, and the screen, for the report.
+      const boxes = await p.locator('[data-hand] button[data-card-id]').evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          return `${el.getAttribute('data-card-id')}@${Math.round(r.x)},${Math.round(r.y)} z${getComputedStyle(el).zIndex} t=${(el as HTMLElement).style.transform}`;
+        }),
+      );
+      console.log(`  target ${legal[0]} of [${legal.join(' ')}]\n  ${boxes.join('\n  ')}`);
+      if (process.env.SPADES_SHOTS)
+        await p.screenshot({ path: `${process.env.SPADES_SHOTS}/stuck-${Date.now()}.png` });
+      throw e;
+    }
     return `play ${legal[0]} by seat ${seat}`;
   }
 
@@ -165,10 +198,12 @@ test('two whole hands on four phones, through drops, a locked phone and a reload
     await host.getByRole('button', { name: 'End game' }).click();
     await host.getByRole('alertdialog').getByRole('button', { name: 'End the game' }).click();
   }
+  // The winner screen on every phone: the host offers the rematch, the others wait for it.
   for (const p of phones)
-    await expect(p.getByRole('button', { name: /^Rematch/ }).first()).toBeVisible({
+    await expect(p.getByRole('button', { name: 'Back to Spades' })).toBeVisible({
       timeout: 20_000,
     });
+  await expect(host.getByRole('button', { name: /^Rematch/ }).first()).toBeVisible();
 
   expect(freezes, freezes.join('\n')).toEqual([]);
   for (const p of phones) await p.context().close();

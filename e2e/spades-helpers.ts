@@ -9,18 +9,6 @@ const letters = () =>
     .join('')
     .replace(/^./, (c) => c.toUpperCase());
 
-/** An invite made by the demo admin on a real backend; its token is in the link's query. */
-async function adminInvite(baseURL: string, email: string, playerId?: string): Promise<string> {
-  const headers = { 'X-Kachuful': '1', Origin: new URL(baseURL).origin };
-  const admin = await request.newContext({ baseURL, extraHTTPHeaders: headers });
-  await admin.post('/api/auth/login', { data: ACCOUNTS.admin });
-  const r = await admin.post('/api/admin/invites', { data: { email, playerId } });
-  expect(r.ok(), await r.text()).toBe(true);
-  const { inviteUrl } = (await r.json()) as { inviteUrl: string };
-  await admin.dispose();
-  return new URL(inviteUrl).searchParams.get('invite')!;
-}
-
 export interface Account {
   email: string;
   password: string;
@@ -29,38 +17,53 @@ export interface Account {
 
 /**
  * The host, a new account; three more whose players the host made, so they're in the host's circle (the server's
- * definition) and can be invited. The last one joins by code instead.
+ * definition) and can be invited. The last one joins by code instead. Each account signs in once here (registering
+ * signs in): a real backend rate-limits sign-ins per address.
  */
 export async function accounts(baseURL: string): Promise<Account[]> {
   const headers = { 'X-Kachuful': '1', Origin: new URL(baseURL).origin };
-  const api = await request.newContext({ baseURL, extraHTTPHeaders: headers });
+  const ctx = () => request.newContext({ baseURL, extraHTTPHeaders: headers });
+  const mock = await ctx();
+  // On a real backend the demo admin makes the invites, signed in once for all of them.
+  let admin: Awaited<ReturnType<typeof ctx>> | null = null;
+  const invite = async (email: string, playerId?: string): Promise<string> => {
+    if (!REAL)
+      return (await (await mock.post('/api/__mock/invite', { data: { email, playerId } })).json())
+        .token;
+    if (!admin) {
+      admin = await ctx();
+      await admin.post('/api/auth/login', { data: ACCOUNTS.admin });
+    }
+    const r = await admin.post('/api/admin/invites', { data: { email, playerId } });
+    expect(r.ok(), await r.text()).toBe(true);
+    const { inviteUrl } = (await r.json()) as { inviteUrl: string };
+    return new URL(inviteUrl).searchParams.get('invite')!;
+  };
+  /** Registers on its own client, which stays signed in as the new account. */
   const register = async (name: string, player: object) => {
     const email = `${name.toLowerCase()}@kachuful.test`;
     const pid = 'displayName' in player ? undefined : (player as { id: string }).id;
-    const token = REAL
-      ? await adminInvite(baseURL, email, pid)
-      : (await (await api.post('/api/__mock/invite', { data: { email, playerId: pid } })).json())
-          .token;
+    const token = await invite(email, pid);
+    const api = await ctx();
     const r = await api.post(`/api/auth/invites/${token}`, {
       data: { password: 'spades-demo-1', player },
     });
     expect(r.ok(), await r.text()).toBe(true);
-    return { email, password: 'spades-demo-1', name };
+    return { account: { email, password: 'spades-demo-1', name }, api };
   };
   const hostName = `Host${letters()}`;
-  const host = await register(hostName, {
+  const { account: host, api: hostApi } = await register(hostName, {
     id: crypto.randomUUID(),
     displayName: hostName,
     emoji: '🦊',
     color: '#ff8a65',
   });
-  // Signed in as the host (registering signs in), make the others' players.
+  // Signed in as the host, make the others' players.
   const others: Account[] = [];
   for (const [i, n] of ['Ria', 'Kai', 'Zed'].entries()) {
     const name = `${n}${letters()}`;
     const id = crypto.randomUUID();
-    await api.post('/api/auth/login', { data: { email: host.email, password: host.password } });
-    const made = await api.post('/api/players', {
+    const made = await hostApi.post('/api/players', {
       data: {
         id,
         displayName: name,
@@ -70,9 +73,13 @@ export async function accounts(baseURL: string): Promise<Account[]> {
       },
     });
     expect(made.status(), await made.text()).toBe(201);
-    others.push(await register(name, { id }));
+    const { account, api } = await register(name, { id });
+    others.push(account);
+    await api.dispose();
   }
-  await api.dispose();
+  await hostApi.dispose();
+  await mock.dispose();
+  await (admin as Awaited<ReturnType<typeof ctx>> | null)?.dispose();
   return [host, ...others];
 }
 
