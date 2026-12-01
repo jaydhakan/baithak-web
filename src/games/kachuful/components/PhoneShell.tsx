@@ -1,7 +1,17 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { lazy, Suspense, useEffect, useRef, type CSSProperties } from 'react';
 import { whenIdle } from '@/lib/idle';
-import { Pages, Setup, warmNext, Winner } from '@/games/kachuful/chunks';
+import {
+  ConfirmModal,
+  Pages,
+  PhoneRound,
+  RepairSaveModal,
+  RoundStart,
+  Setup,
+  SheetHost,
+  warmNext,
+  Winner,
+} from '@/games/kachuful/chunks';
 import { curRound } from '@/games/kachuful/domain';
 import { useApp } from '@/games/kachuful/state/store';
 import { useVisualViewport } from '@/hooks/useVisualViewport';
@@ -10,13 +20,6 @@ import { routeKey } from '@/games/kachuful/lib/route';
 import { palette, themeConfetti } from '@/theme/palette';
 import { TR } from '@/theme/trumps';
 import { Home } from '@/games/kachuful/screens/Home';
-import { Results } from '@/games/kachuful/screens/round/Results';
-import { RoundStart } from '@/games/kachuful/screens/round/RoundStart';
-import { Summary } from '@/games/kachuful/screens/round/Summary';
-import { Turn } from '@/games/kachuful/screens/round/Turn';
-import { SheetHost } from '@/games/kachuful/sheets/SheetHost';
-import { ConfirmModal } from './ConfirmModal';
-import { RepairSaveModal } from './RepairSaveModal';
 import { HostLive } from './HostLive';
 import { BadgePop } from './BadgePop';
 import { Banner } from '@/components/ui/Banner';
@@ -88,8 +91,12 @@ export default function PhoneShell() {
         <Winner />
       </Suspense>
     );
-  else if (game.ui.view === 'summary') content = <Summary />;
-  else content = turn ? <Turn /> : <Results />;
+  else
+    content = (
+      <Suspense fallback={<Loader />}>
+        <PhoneRound view={game.ui.view === 'summary' ? 'summary' : turn ? 'turn' : 'results'} />
+      </Suspense>
+    );
   return (
     <div
       ref={root}
@@ -131,9 +138,27 @@ export default function PhoneShell() {
         onOpen={actions.open}
         onDismiss={actions.dismissToast}
       />
-      <AnimatePresence>{sheet && <SheetHost key={sheet.type} />}</AnimatePresence>
-      <AnimatePresence>{modal && <ConfirmModal key={modal} kind={modal} />}</AnimatePresence>
-      <AnimatePresence>{seq && <RoundStart key="seq" />}</AnimatePresence>
+      <AnimatePresence>
+        {sheet && (
+          <Suspense key={sheet.type} fallback={null}>
+            <SheetHost />
+          </Suspense>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {modal && (
+          <Suspense key={modal} fallback={null}>
+            <ConfirmModal kind={modal} />
+          </Suspense>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {seq && (
+          <Suspense key="seq" fallback={null}>
+            <RoundStart />
+          </Suspense>
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {state.streakFx && (
           <Suspense key="streak" fallback={null}>
@@ -143,7 +168,13 @@ export default function PhoneShell() {
       </AnimatePresence>
       <BadgePop />
       <HostLive />
-      <AnimatePresence>{state.corrupt && <RepairSaveModal key="repair" />}</AnimatePresence>
+      <AnimatePresence>
+        {state.corrupt && (
+          <Suspense key="repair" fallback={null}>
+            <RepairSaveModal />
+          </Suspense>
+        )}
+      </AnimatePresence>
       {fresh && screen === 'winner' && !rm && (
         <Suspense fallback={null}>
           <Confetti

@@ -1,16 +1,23 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { whenIdle } from '@/lib/idle';
-import { DeskSetup, Pages, warmNext } from '@/games/kachuful/chunks';
+import {
+  ConfirmModal,
+  DeskRound,
+  DeskScoreboard,
+  DeskSetup,
+  Pages,
+  RepairSaveModal,
+  RoundStart,
+  SheetHost,
+  UpcomingDrawer,
+  warmNext,
+} from '@/games/kachuful/chunks';
 import { useApp } from '@/games/kachuful/state/store';
 import { useShortcuts } from '@/hooks/useShortcuts';
 import { palette, themeConfetti } from '@/theme/palette';
 import { TR } from '@/theme/trumps';
 import { routeKey } from '@/games/kachuful/lib/route';
-import { RoundStart } from '@/games/kachuful/screens/round/RoundStart';
-import { SheetHost } from '@/games/kachuful/sheets/SheetHost';
-import { ConfirmModal } from '@/games/kachuful/components/ConfirmModal';
-import { RepairSaveModal } from '@/games/kachuful/components/RepairSaveModal';
 import { BadgePop } from '@/games/kachuful/components/BadgePop';
 import { HostLive } from '@/games/kachuful/components/HostLive';
 import { Banner } from '@/components/ui/Banner';
@@ -19,13 +26,8 @@ import { useServiceWorker } from '@/hooks/useServiceWorker';
 import { Toast } from '@/components/ui/Toast';
 import { EASE, SPRING_SOFT } from '@/components/ui/motion';
 import { DeskHome } from './DeskHome';
-import { DeskScoreboard } from './DeskScoreboard';
-import { DeskSummary } from './DeskSummary';
-import { DeskWinner } from './DeskWinner';
 import { KeysModal } from './Drawer';
 import { Rail, TopBar } from './Nav';
-import { UpcomingDrawer } from './UpcomingDrawer';
-import { Workspace } from './Workspace';
 import { Loader } from '@/components/ui/Loader';
 
 const loadStreak = () =>
@@ -89,12 +91,12 @@ export default function DeskShell() {
     <Suspense fallback={<Loader />}>
       <DeskSetup />
     </Suspense>
-  ) : screen === 'winner' ? (
-    <DeskWinner />
-  ) : game.ui.view === 'summary' ? (
-    <DeskSummary />
   ) : (
-    <Workspace />
+    <Suspense fallback={<Loader />}>
+      <DeskRound
+        view={screen === 'winner' ? 'winner' : game.ui.view === 'summary' ? 'summary' : 'round'}
+      />
+    </Suspense>
   );
   const variants = {
     enter: (d: number) => (rm ? { opacity: 0 } : { opacity: 0, x: d * 48, scale: 0.985 }),
@@ -141,7 +143,13 @@ export default function DeskShell() {
               </m.div>
             </AnimatePresence>
           </div>
-          <AnimatePresence>{board && <DeskScoreboard key="board" />}</AnimatePresence>
+          <AnimatePresence>
+            {board && (
+              <Suspense key="board" fallback={null}>
+                <DeskScoreboard />
+              </Suspense>
+            )}
+          </AnimatePresence>
         </main>
         <Banner banner={banner} />
       </m.div>
@@ -159,16 +167,32 @@ export default function DeskShell() {
               <RulesDrawer />
             </Suspense>
           ) : sheet.type === 'upcoming' ? (
-            <UpcomingDrawer key="upcoming" />
+            <Suspense key="upcoming" fallback={null}>
+              <UpcomingDrawer />
+            </Suspense>
           ) : (
-            <SheetHost key={sheet.type} />
+            <Suspense key={sheet.type} fallback={null}>
+              <SheetHost />
+            </Suspense>
           ))}
       </AnimatePresence>
       <AnimatePresence>
         {keys && <KeysModal key="keys" onClose={() => setKeys(false)} />}
       </AnimatePresence>
-      <AnimatePresence>{modal && <ConfirmModal key={modal} kind={modal} />}</AnimatePresence>
-      <AnimatePresence>{seq && <RoundStart key="seq" />}</AnimatePresence>
+      <AnimatePresence>
+        {modal && (
+          <Suspense key={modal} fallback={null}>
+            <ConfirmModal kind={modal} />
+          </Suspense>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {seq && (
+          <Suspense key="seq" fallback={null}>
+            <RoundStart />
+          </Suspense>
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {state.streakFx && (
           <Suspense key="streak" fallback={null}>
@@ -178,7 +202,13 @@ export default function DeskShell() {
       </AnimatePresence>
       <BadgePop />
       <HostLive />
-      <AnimatePresence>{state.corrupt && <RepairSaveModal key="repair" />}</AnimatePresence>
+      <AnimatePresence>
+        {state.corrupt && (
+          <Suspense key="repair" fallback={null}>
+            <RepairSaveModal />
+          </Suspense>
+        )}
+      </AnimatePresence>
       {fresh && screen === 'winner' && !rm && (
         <Suspense fallback={null}>
           <Confetti

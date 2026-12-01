@@ -44,6 +44,8 @@ test.describe('Kachuful and the system Back', () => {
   test('in a round it opens the menu instead of leaving the game', async ({ page }) => {
     await page.goto('/kachuful');
     await openSeeded(page, seedGame(4, 'bidding'), 'round');
+    // Back means something once the round is on screen; a Back before the app has started leaves the page.
+    await expect(btn(page, 'Menu')).toBeVisible();
     const menu = page.getByRole('dialog');
     await expect(menu).toBeHidden();
     await page.goBack();

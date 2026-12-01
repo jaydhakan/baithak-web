@@ -120,10 +120,23 @@ const preloadShell = (): Plugin => ({
       // Per path, [large screen, phone]: each page starts only its own game's chunks.
       const sets: Record<string, [string[], string[]]> = {};
       for (const [path, desk, phone] of PRELOADS) sets[path] = [both(...desk), both(...phone)];
+      // Only what the page's own set doesn't already start.
+      const resume: Record<string, { k: string; b: Record<string, [string[], string[]]> }> = {};
+      for (const [path, { key, by }] of Object.entries(RESUME)) {
+        const [desk, phone] = sets[path]!;
+        const extra = (have: string[], src: string[]) =>
+          both(...src).filter((f) => !have.includes(f));
+        resume[path] = {
+          k: key,
+          b: Object.fromEntries(
+            Object.entries(by).map(([v, [d, ph]]) => [v, [extra(desk, d), extra(phone, ph)]]),
+          ),
+        };
+      }
       return [
         {
           tag: 'script',
-          children: `(function(){var s=${JSON.stringify(sets)},p=(location.pathname.split('/')[1]||'').toLowerCase(),f=s[p]||s[''];(matchMedia(${JSON.stringify(MQ.big)}).matches?f[0]:f[1]).forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=h;document.head.appendChild(l)})})()`,
+          children: `(function(){var s=${JSON.stringify(sets)},r=${JSON.stringify(resume)},p=(location.pathname.split('/')[1]||'').toLowerCase(),f=s[p]||s[''],i=matchMedia(${JSON.stringify(MQ.big)}).matches?0:1,h=f[i];try{var x=r[p]&&r[p].b[JSON.parse(localStorage.getItem(r[p].k))];if(x)h=h.concat(x[i])}catch(e){}h.forEach(function(u){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=u;document.head.appendChild(l)})})()`,
           injectTo: 'head' as const,
         },
       ];
@@ -167,7 +180,8 @@ const precompress = (): Plugin => {
 };
 
 const LANDING = '/src/platform/landing/Landing.tsx';
-const KF = '/src/games/kachuful/index.tsx';
+const KF_DIR = '/src/games/kachuful';
+const KF = `${KF_DIR}/index.tsx`;
 const KT = '/src/games/kaali-teeri/index.tsx';
 const SP = '/src/games/spades/index.tsx';
 const ISH = '/src/games/ishaara/index.tsx';
@@ -189,18 +203,33 @@ const PRELOADS: [string, string[], string[]][] = [
   ['ishaara', [ISH, '/src/games/ishaara/screens/desk/DeskBoard.tsx', MOTION], [ISH, MOTION]],
   ['spades', [SP, MOTION], [SP, MOTION]],
 ];
+// A game reopened past its home screen: what index.html also starts, by the saved screen (KEYS.screen in
+// state/persistence.ts), so its lazy chunk arrives with the shell, not after the app has started ([large], [phone]).
+const RESUME: Record<string, { key: string; by: Record<string, [string[], string[]]> }> = {
+  kachuful: {
+    key: 'kachuful.screen',
+    by: {
+      setup: [[`${KF_DIR}/screens/desk/DeskSetup.tsx`], [`${KF_DIR}/screens/setup/Setup.tsx`]],
+      round: [[`${KF_DIR}/screens/desk/DeskRound.tsx`], [`${KF_DIR}/screens/round/PhoneRound.tsx`]],
+      winner: [[`${KF_DIR}/screens/desk/DeskRound.tsx`], [`${KF_DIR}/screens/Winner.tsx`]],
+    },
+  },
+};
 
 const SHELLS = [
   '/src/games/kachuful/components/PhoneShell.tsx',
   '/src/games/kachuful/screens/desk/DeskShell.tsx',
 ];
+// Pages whose first load must not fetch `shell-common`. Not Kaali Teeri, which shares most of Kachuful's UI: kept out,
+// that shared code came out as dozens of small chunks for both games.
+const OTHERS = [LANDING, SP, ISH];
 type Graph = {
   getModuleInfo(id: string): { isEntry: boolean; importers: readonly string[] } | null;
 };
-/** What loads a module through static imports: the UI shells, and 'entry' if the entry does. */
+/** What loads a module through static imports: the shells, the other pages' roots, and 'entry' if the entry does. */
 const loadedBy = (id: string, g: Graph, seen = new Set<string>()): string[] => {
-  const shell = SHELLS.find((s) => id.endsWith(s));
-  if (shell) return [shell];
+  const root = [...SHELLS, ...OTHERS].find((s) => id.endsWith(s));
+  if (root) return [root];
   if (seen.has(id)) return [];
   seen.add(id);
   const info = g.getModuleInfo(id);
@@ -210,12 +239,14 @@ const loadedBy = (id: string, g: Graph, seen = new Set<string>()): string[] => {
   ];
 };
 /**
- * Code both UIs load and the entry doesn't goes into one chunk, with its dependencies (React included). Left to
- * automatic splitting it came out as a dozen small chunks that compress worse apart: the phone's first load grew 3 KB.
+ * Code only Kachuful's two shells load goes into one chunk. Left to automatic splitting it came out as dozens of small
+ * chunks that compress worse apart. Code the entry or another page also loads stays out, or every page would load it.
  */
 const shellCommon = (id: string, g: Graph) => {
   const by = loadedBy(id, g);
-  return !by.includes('entry') && SHELLS.every((s) => by.includes(s)) ? 'shell-common' : null;
+  return SHELLS.every((s) => by.includes(s)) && !by.some((b) => b === 'entry' || OTHERS.includes(b))
+    ? 'shell-common'
+    : null;
 };
 
 /**
@@ -262,6 +293,9 @@ export default defineConfig(({ mode }) => ({
     rolldownOptions: {
       output: {
         codeSplitting: {
+          // A group holds only the modules it names. Captured, their dependencies pulled the entry's own code and
+          // Kachuful's strings into chunks every page loads.
+          includeDependenciesRecursively: false,
           groups: [
             { name: shellCommon },
             { name: (id: string) => (id.includes('/use-presence.') ? 'use-presence' : null) },
