@@ -56,8 +56,8 @@ await build({
 });
 
 const byFile = new Map(chunks.map((c) => [c.file, c]));
-// A first load is the entry and its static imports plus the shell for the screen, which index.html modulepreloads
-// (preloadShell in vite.config.ts).
+// A first load is the entry and its static imports plus what index.html modulepreloads for the page (PRELOADS in
+// vite.config.ts): the game's root and shell, and the motion features every page waits for before its first render.
 const closure = (from, seen = new Set()) => {
   for (const f of from)
     if (!seen.has(f)) {
@@ -68,12 +68,14 @@ const closure = (from, seen = new Set()) => {
 };
 const shell = (src) => chunks.find((c) => c.src.endsWith(src)).file;
 const base = closure(chunks.filter((c) => c.entry).map((c) => c.file));
+const page = (...srcs) =>
+  closure([...srcs, '/src/components/ui/motionMax.ts'].map(shell), new Set(base));
+const KF = '/src/games/kachuful/index.tsx';
 const loads = {
-  landing: closure([shell('/src/platform/landing/Landing.tsx')], new Set(base)),
-  phone: closure([shell('/src/games/kachuful/components/PhoneShell.tsx')], new Set(base)),
-  'large screen': closure([shell('/src/games/kachuful/screens/desk/DeskShell.tsx')], new Set(base)),
-  // Spades loads its root lazily from the landing page; this is that path's first load.
-  spades: closure([shell('/src/games/spades/index.tsx')], new Set(base)),
+  landing: page('/src/platform/landing/Landing.tsx'),
+  phone: page(KF, '/src/games/kachuful/components/PhoneShell.tsx'),
+  'large screen': page(KF, '/src/games/kachuful/screens/desk/DeskShell.tsx'),
+  spades: page('/src/games/spades/index.tsx'),
 };
 const jsBudget = {
   landing: budget.landingJsKb,
