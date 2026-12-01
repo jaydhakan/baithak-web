@@ -2,6 +2,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { mockApi, seed } from '../../tools/mock-api/server';
 import { kitGame, rows } from '@/games/kachuful/domain/__fixtures__/kit';
+import { itemOf } from '@/wardrobe/catalog';
 import { ep } from './endpoints';
 import type { Player, WireGame } from './types';
 
@@ -40,7 +41,10 @@ beforeEach(() => {
     return res;
   });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 async function as(who: 'admin' | 'riya' | 'kabir') {
   cookie = '';
@@ -72,10 +76,12 @@ describe('the Bazaar', () => {
   });
 
   it('buys once per purchase id, and answers each refusal with its code', async () => {
+    // The stock rotates weekly and some weeks sell no multi-colour rare, so the week is pinned.
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-18T12:00:00Z') });
     await as('riya');
     await grant('Riya', 5000);
     const b = (await ep.bazaar()).data;
-    const weekly = b.weekly.find((i) => i.price === 300)!;
+    const weekly = b.weekly.find((i) => i.price === 300 && itemOf(i.id)!.variants > 1)!;
     const id = uuid();
     const first = await ep.buy(weekly.id, 0, id);
     expect(first.item).toMatchObject({ id: weekly.id, v: 0, source: 'bought' });
