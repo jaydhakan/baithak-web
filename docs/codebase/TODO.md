@@ -28,6 +28,18 @@ The open work for this repo, in one place. Add an item when something is left un
   finish (2026-11-24): landing 185.0 (+3.9), phone 182.0 (+3.9), large screen 214.2 (+5.3), Spades 187.1 (+4.1), CSS
   25.6 (+0.2). It's `shell-common` again: the avatar tiers' shared observer, the first deal's gift check and the feed's
   gift and milestone rows. The Wardrobe, the Bazaar, the bust, the art and the reward moments are lazy chunks.
+  **2026-12-01 (ec3eed9..960a063):** `tools/bundle.mjs` now counts `motionMax` and Kachuful's root (start: landing 196.9,
+  phone 194.2, large screen 226.4, Spades 199.0). The entry no longer imports Kachuful's domain or strings
+  (`strings/common.ts`), `shell-common` holds only code Kachuful's shells load (no dependency capture), Kachuful's
+  in-game screens, sheets and overlays are lazy (preloaded by index.html when a saved game reopens on them), and
+  Kachuful and Kaali Teeri build their own sheets. Now: landing 123.4 ✅, Spades 126.7 ✅, CSS 19.4 ✅ (Kachuful's own
+  sheet 7.3 KB more), phone 173.2 ❌ (145), large screen 183.3 ❌ (165). Every page carries React (43.7) and Framer
+  Motion with layout and drag (40.5, used by Sheet, Toast, Seg, Table) before its first render, so the phone budget
+  leaves Kachuful's Home about 35 KB against its ~60. Left: split the `t` strings object so Home loads only its
+  sections (~−7), load the signed-in Home strips (`AlmostThere`, online) and the medals provider after the first paint
+  (~−8); that lands near phone 158 and large screen 170, so meeting 145/165 needs a decision on Framer Motion's
+  first-paint cost or the budgets. The full e2e suite was not confirmed green: on a loaded machine (Kaspersky) 74
+  failed in parallel, and the one-at-a-time rerun was stopped after 29 of them passed with none failing.
 
 ## Platform (Baithak)
 
