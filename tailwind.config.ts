@@ -45,15 +45,16 @@ const sizes = [
 ];
 
 export default {
-  // Every source but Ishaara's and Spades', which build their own sheets (tailwind.<game>.config.ts) that load with
-  // their chunks.
+  // Every source but the games', which build their own sheets (tailwind.<game>.config.ts) that load with their
+  // chunks.
   content: [
     './index.html',
     './src/*.{ts,tsx}',
     './src/{assets,components,hooks,lib,people,platform,state,strings,styles,sync,test,theme,wardrobe}/**/*.{ts,tsx}',
-    './src/games/{kachuful,kaali-teeri}/**/*.{ts,tsx}',
     // The moments every game shares; not `fx/lab`, which is dev-only and has its own sheet.
     './src/fx/*.{ts,tsx}',
+    // Kachuful's one component the landing page and Me page draw outside the game.
+    './src/games/kachuful/components/NightReady.tsx',
   ],
   future: { hoverOnlyWhenSupported: true },
   // The legacy `*-opacity-*` utilities are unused; without them a colour class is one short declaration.

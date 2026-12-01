@@ -1,3 +1,4 @@
+import './kaali-teeri.css';
 import { Suspense, useEffect, useState } from 'react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { MQ } from '@/theme/breakpoints';

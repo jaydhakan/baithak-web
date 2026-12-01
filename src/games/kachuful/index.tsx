@@ -1,3 +1,4 @@
+import './kachuful.css';
 import { AppShell } from './components/AppShell';
 import { MedalsProvider } from './state/medals';
 import { AppProvider } from './state/store';

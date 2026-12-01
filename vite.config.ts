@@ -114,7 +114,11 @@ const preloadShell = (): Plugin => ({
       const files = (src: string) => {
         const shell = chunks.find((c) => c.facadeModuleId?.endsWith(src));
         if (!shell) throw new Error(`preload-shell: no chunk for ${src}`);
-        return [...closure([shell.fileName])].filter((f) => !entry.has(f)).map((f) => `/${f}`);
+        // With each chunk's own sheet (a game's), which Vite would otherwise fetch only once the chunk is imported.
+        return [...closure([shell.fileName])]
+          .filter((f) => !entry.has(f))
+          .flatMap((f) => [f, ...(byFile.get(f)?.viteMetadata?.importedCss ?? [])])
+          .map((f) => `/${f}`);
       };
       const both = (...src: string[]) => [...new Set(src.flatMap(files))];
       // Per path, [large screen, phone]: each page starts only its own game's chunks.
@@ -136,7 +140,7 @@ const preloadShell = (): Plugin => ({
       return [
         {
           tag: 'script',
-          children: `(function(){var s=${JSON.stringify(sets)},r=${JSON.stringify(resume)},p=(location.pathname.split('/')[1]||'').toLowerCase(),f=s[p]||s[''],i=matchMedia(${JSON.stringify(MQ.big)}).matches?0:1,h=f[i];try{var x=r[p]&&r[p].b[JSON.parse(localStorage.getItem(r[p].k))];if(x)h=h.concat(x[i])}catch(e){}h.forEach(function(u){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=u;document.head.appendChild(l)})})()`,
+          children: `(function(){var s=${JSON.stringify(sets)},r=${JSON.stringify(resume)},p=(location.pathname.split('/')[1]||'').toLowerCase(),f=s[p]||s[''],i=matchMedia(${JSON.stringify(MQ.big)}).matches?0:1,h=f[i];try{var x=r[p]&&r[p].b[JSON.parse(localStorage.getItem(r[p].k))];if(x)h=h.concat(x[i])}catch(e){}h.forEach(function(u){var l=document.createElement('link');if(/\\.css$/.test(u)){l.rel='preload';l.as='style'}else l.rel='modulepreload';l.crossOrigin='';l.href=u;document.head.appendChild(l)})})()`,
           injectTo: 'head' as const,
         },
       ];
@@ -307,6 +311,8 @@ export default defineConfig(({ mode }) => ({
   },
   preview: mode === 'mock' ? {} : { proxy: apiProxy },
   plugins: [
+    ownCss('src/games/kachuful/index.tsx'),
+    ownCss('src/games/kaali-teeri/index.tsx'),
     ownCss('src/games/ishaara/index.tsx'),
     ownCss('src/games/spades/index.tsx'),
     ownCss('src/fx/ui/index.ts'),
