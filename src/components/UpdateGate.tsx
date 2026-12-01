@@ -3,7 +3,7 @@ import { useId, useRef, useState } from 'react';
 import { useDialog } from '@/hooks/useDialog';
 import { PrimaryButton } from './ui/PrimaryButton';
 import { SPRING_POP } from './ui/motion';
-import { t } from '@/strings';
+import { update } from '@/strings/common';
 
 /**
  * A new version is waiting: the app goes no further until the player reloads into it. There is no way out on
@@ -13,7 +13,7 @@ export function UpdateGate({ onReload }: { onReload: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId(),
     bodyId = useId();
-  const [line] = useState(() => t.update.lines[Math.floor(Math.random() * t.update.lines.length)]);
+  const [line] = useState(() => update.lines[Math.floor(Math.random() * update.lines.length)]);
   const [busy, setBusy] = useState(false);
   useDialog(ref, undefined);
   return (
@@ -47,7 +47,7 @@ export function UpdateGate({ onReload }: { onReload: () => void }) {
           ♠
         </m.div>
         <p className="mb-1 text-13 font-bold uppercase tracking-[0.14em] text-[var(--accent-tx)]">
-          {t.update.kicker}
+          {update.kicker}
         </p>
         <h2
           id={titleId}
@@ -66,7 +66,7 @@ export function UpdateGate({ onReload }: { onReload: () => void }) {
             onReload();
           }}
         >
-          {busy ? t.update.reloading : t.update.reload}
+          {busy ? update.reloading : update.reload}
         </PrimaryButton>
       </m.div>
     </div>

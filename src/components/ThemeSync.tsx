@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { signedInAs, useSession } from '@/sync/session';
 import { whenIdle } from '@/lib/idle';
-import { t } from '@/strings';
+import { theme } from '@/strings/common';
 
 // Five minutes: a theme change is not urgent, and an unchanged setting costs a 304.
 const EVERY = 5 * 60_000;
@@ -28,7 +28,7 @@ export function ThemeSync() {
             const now = s.themeStore.get().shown;
             if (now === shown) return;
             shown = now;
-            setSaid(t.theme.changed(s.themeLabel(now)));
+            setSaid(theme.changed(s.themeLabel(now)));
           });
         }),
     );

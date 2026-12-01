@@ -6,7 +6,7 @@ import { MQ } from '@/theme/breakpoints';
 import { EASE, SPRING_POP, SPRING_SHEET } from './motion';
 import { Icon } from './Icons';
 import { IconButton } from './IconButton';
-import { t } from '@/strings';
+import { common } from '@/strings/common';
 
 /** What a sheet becomes once there is room (tablet and up): a centred modal, a wide one, or a side panel. */
 export type Presentation = 'modal' | 'board' | 'panel';
@@ -106,7 +106,7 @@ export function Sheet({ title, onClose, full, roomy = 'modal', children }: Sheet
               {title}
             </h2>
             <IconButton
-              label={t.common.close}
+              label={common.close}
               onClick={onClose}
               skipInitialFocus
               className="-mr-2 shrink-0"

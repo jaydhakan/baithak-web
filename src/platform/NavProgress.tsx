@@ -1,4 +1,4 @@
-import { t } from '@/strings';
+import { common } from '@/strings/common';
 
 /**
  * A slim bar across the top while the next page loads behind the one still on screen. It stays invisible for the
@@ -11,7 +11,7 @@ export function NavProgress() {
       data-nav-progress
       className="pointer-events-none fixed inset-x-0 top-[var(--sat)] z-[90] h-[3px]"
     >
-      <span className="sr-only">{t.common.loading}</span>
+      <span className="sr-only">{common.loading}</span>
       <span
         aria-hidden
         className="nav-progress block h-full w-full rounded-r-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]"

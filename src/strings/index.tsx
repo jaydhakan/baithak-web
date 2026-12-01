@@ -4,6 +4,7 @@ import type { RoundOrder, Trump } from '@/games/kachuful/domain';
 import type { Rank, Suit } from '@/lib/cards';
 import { messages } from './messages';
 import { hub } from './hub';
+import { common, theme, update } from './common';
 import { SuitGlyph } from '@/components/ui/SuitGlyph';
 import { TR } from '@/theme/trumps';
 import { Icon } from '@/components/ui/Icons';
@@ -39,20 +40,11 @@ const stacked = (title: string, rounds: number) => (
 
 export const t = {
   hub,
+  common,
+  theme,
+  update,
   appName: 'Kachuful',
   tagline: 'Judgement scorekeeper',
-  common: {
-    loading: 'Loading',
-    cancel: 'Cancel',
-    back: 'Back',
-    close: 'Close',
-    next: 'Next',
-    done: 'Done',
-    content: 'Content',
-    save: 'Save',
-    home: 'Home',
-    undo: 'Undo',
-  },
 
   keypad: {
     amount: 'Bid amount',
@@ -197,13 +189,6 @@ export const t = {
         label: stacked('2 cycles', 2 * L),
       },
     ],
-  },
-
-  theme: {
-    changed: (name: string) => `Theme changed to ${name}`,
-    menu: 'Theme',
-    own: 'Your theme',
-    followAdmin: 'Same as everyone',
   },
 
   round: {
@@ -718,30 +703,5 @@ export const t = {
     copied: 'Summary copied',
     copyFailed: 'Couldn’t copy',
     offlineReady: 'Ready to work offline',
-  },
-
-  /** The update gate: one of these lines at random, then one button. Every line promises the game is safe. */
-  update: {
-    kicker: 'New version',
-    lines: [
-      {
-        title: 'Fresh deck just landed 🃏',
-        body: 'Someone reshuffled the code while you weren’t looking. One tap and you’re back at the table, scores and all.',
-      },
-      {
-        title: 'Your app is bidding 0 on staying current',
-        body: 'Don’t let it make that bid. One tap to update; your game is saved right where you left it.',
-      },
-      {
-        title: 'The dealer says: new hand',
-        body: 'We fixed a few things and polished the felt. Tap to reload. Every score stays exactly where it was.',
-      },
-      {
-        title: 'Trump just changed to ♠ Update',
-        body: 'Sorry, house rules. One tap and you’re back, mid-round and all.',
-      },
-    ],
-    reload: 'Shuffle me in',
-    reloading: 'Shuffling…',
   },
 } as const;

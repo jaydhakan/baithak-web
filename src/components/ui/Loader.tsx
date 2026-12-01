@@ -1,4 +1,4 @@
-import { t } from '@/strings';
+import { common } from '@/strings/common';
 
 /**
  * The squash-and-stretch loader (DESIGN-SYSTEM.md, Motion) for a screen still downloading. It stays invisible for the
@@ -17,7 +17,7 @@ export function Loader() {
         {/* A theme with deck art turns a small card back here instead of bouncing the ball (themes.css). */}
         <span className="sq-card card-art bg-card-deal absolute left-[3px] top-4 h-12 w-[34px] rounded-[3px]" />
       </div>
-      <span className="mono-label text-13 text-[var(--tx2)]">{t.common.loading}</span>
+      <span className="mono-label text-13 text-[var(--tx2)]">{common.loading}</span>
     </div>
   );
 }

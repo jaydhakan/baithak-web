@@ -1,5 +1,5 @@
 import type { Direction } from '@/people';
-import { playerCounts, type Decks } from '@/games/kachuful/domain';
+import { playerCounts, type Decks } from '@/games/kachuful/domain/cards';
 import type { Preferences, SetupPrefs } from '@/sync/types';
 import { archive } from './archive';
 import type { LastGroup } from './persistence';

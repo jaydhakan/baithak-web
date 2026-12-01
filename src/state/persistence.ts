@@ -1,4 +1,6 @@
-import { demoGame, type Decks, type Game } from '@/games/kachuful/domain';
+import type { Decks } from '@/games/kachuful/domain/cards';
+import { demoGame } from '@/games/kachuful/domain/demo';
+import type { Game } from '@/games/kachuful/domain/types';
 import { uuid } from '@/lib/ids';
 import { CURRENT_SCHEMA, migrateGame as migrateRaw } from '@/games/kachuful/state/migrations';
 import type { Appearance } from '@/theme/themes';
