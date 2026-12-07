@@ -15,11 +15,9 @@ The open work for this repo, in one place. Add an item when something is left un
 
 ## Player photos
 
-Found and mostly fixed 2026-12-07 (branch `fix/first-load-and-photos`): faces waited for, or never got, their photo. A
-face whose player the registry doesn't know now asks `GET /api/players/photos` (`sync/photos.ts`).
+Fixed and deployed 2026-12-07: a face whose player the registry doesn't know asks `GET /api/players/photos`
+(`sync/photos.ts`).
 
-- **Deploy order:** the backend's `GET /api/players/photos` must be live before this branch's app, or a face the
-  registry doesn't know keeps its emoji (the app shrugs off the failed request; nothing breaks).
 - **Cloudflare doesn't cache photos** (`cf-cache-status: DYNAMIC`, about 0.6 s a request): a cache rule for
   `/api/players/*/photo` in `vps-infra` (the URL is versioned and `immutable`, so an edge copy is never stale).
 - **The share image the app draws** (`lib/shareImage.ts`) is emoji only; the server's OG image draws photos.
@@ -32,9 +30,8 @@ The name Baithak is final for now (decided 2026-11-13). The full platform plan i
 `git show 394db84:docs/PLATFORM-PLAN.md`.
 
 - **Art:** theme-aware tile art beyond the landing tiles, and Kachuful's preview image redrawn (plan §7).
-- **Renames, on hold while the name is "final for now":** session cookie and CSRF header to neutral names (everyone
-  signs in once more), backend and package names, then the repos and folders; the database, server paths and service
-  name are optional (plan §12). Backend changes go through `backend-requests.md`.
+- **Renamed to Baithak 2026-12-07:** repos `baithak-web` / `baithak-api`, cookie `session`, header
+  `X-Requested-With: fetch`, database `baithak_production`. On-device keys (`kachuful.*`) and the game kind stay.
 
 ## Seat invites
 
@@ -85,8 +82,6 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
 - **Code passes:** Kachuful had no code pass in the audit (screenshots only); run one.
 - **Not verified:** a real phone (keyboard, safe areas, vibrate); the new motion (A1 to A8, A10, A11) watched with
   motion on, frame by frame (e2e checks it is present); the app's new Ishaara flows against the real backend.
-- **Backend:** `isHost` on Ishaara's game list is on branch `feat/design-audit` in the backend repo (from `ishaara`,
-  which is itself not merged into the backend's `main`). Merge and deploy it with this branch.
 
 ## Spades
 
@@ -118,29 +113,14 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
   - The bid pad still covers part of the side seats on short felts (the strip carries every bid); the partner seat
     is asserted uncovered only at 390x844 and 430x932.
   - Auto-play of a lone legal card (setting) has only fake-timer unit tests, no e2e.
-  - Live hardening (backend branch `fix/live-queue-newest`, deploy it before the app change that reads a ping's `rev`):
-    check on the server that Postgres `max_connections` covers `(DB_POOL_SIZE + DB_MAX_OVERFLOW) x workers + 2` (82 with
-    the new defaults and 2 workers), then play a real game and look for `live viewer queue full`, `live listener
-connected` and slow-load warnings in the journal. Multi-worker behaviour is covered by design, not by a test.
-- **Freeze fixes, built 2026-11-30 (branch `fix/spades-flows` in both repos, not merged or deployed):**
-  - The app: a lead tapped while the last trick is still on the felt plays at once (the main freeze: the hand
-    refused taps for about 2 s after "Your turn"); play goes on over plain requests while the stream reconnects;
-    a stream request with no answer is retried after 10 s; a sweep that never ends is moved on after 2.5 s; a
-    seated phone sends `POST /tables/{id}/seen` every 20 s.
-  - The backend: every stream unsubscribes however it ends; a hand's rewards run after its play has committed;
-    `/seen` and migration 0030; one-statement table loads; per-account action limits; reactions no longer
-    reload share-link viewers.
-  - Deploy the backend first (migration 0030), then the app; the app ignores a missing `/seen`.
-  - `e2e/spades-online-game.spec.ts` plays two hands on four phones through drops, a frozen page and a reload,
-    every action from the screen, on the mock and on a local backend (`E2E_API=local`). Not yet on a real phone.
+- **Freeze fixes (deployed):**
   - Not fixed, by design: with every seated phone asleep nothing times out (the server has no turn timer of its
     own; auto-end after 2 h idle is the only backstop).
   - The hand-ending play's new perf budget (250 ms) measured 303 ms on this laptop, where most budgets fail;
     confirm it on the VPS with `make perf`.
 - **Deploy and devices:**
-  - Confirm the frontend deploy is live (`/spades` once answered with the generic "Baithak" title): find how it deploys.
-  - nginx needs SSE settings for `/api/me/events` and `/api/spades/tables/*/events` (buffering off, a 1-hour read
-    timeout), or online Spades and invites stall on production. The config is in neither repo.
+  - `close-nights` (every 30 min) is in the backend's `deploy/systemd` but not enabled on the server, so nights
+    close only when something else writes. Install it, then run `close-nights --all` and `recompute-sikke` once.
   - Play a real 4-phone Spades game on production, in all four themes.
   - Whether an iPhone's silent switch mutes the Web Audio sounds is unverified.
   - Haptics are untested on a real Android phone.
