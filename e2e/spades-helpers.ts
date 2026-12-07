@@ -21,7 +21,7 @@ export interface Account {
  * signs in): a real backend rate-limits sign-ins per address.
  */
 export async function accounts(baseURL: string): Promise<Account[]> {
-  const headers = { 'X-Kachuful': '1', Origin: new URL(baseURL).origin };
+  const headers = { 'X-Requested-With': 'fetch', Origin: new URL(baseURL).origin };
   const ctx = () => request.newContext({ baseURL, extraHTTPHeaders: headers });
   const mock = await ctx();
   // On a real backend the demo admin makes the invites, signed in once for all of them.
@@ -41,7 +41,7 @@ export async function accounts(baseURL: string): Promise<Account[]> {
   };
   /** Registers on its own client, which stays signed in as the new account. */
   const register = async (name: string, player: object) => {
-    const email = `${name.toLowerCase()}@kachuful.test`;
+    const email = `${name.toLowerCase()}@baithak.test`;
     const pid = 'displayName' in player ? undefined : (player as { id: string }).id;
     const token = await invite(email, pid);
     const api = await ctx();
@@ -67,7 +67,7 @@ export async function accounts(baseURL: string): Promise<Account[]> {
       data: {
         id,
         displayName: name,
-        email: `${name.toLowerCase()}@kachuful.test`,
+        email: `${name.toLowerCase()}@baithak.test`,
         emoji: ['🐯', '🐼', '🦉'][i],
         color: '#60a5fa',
       },
@@ -103,7 +103,7 @@ export async function phone(
   return page;
 }
 
-const HEADERS = { 'X-Kachuful': '1' };
+const HEADERS = { 'X-Requested-With': 'fetch' };
 
 /** The table as this phone's account sees it. */
 export async function viewOf(page: Page, id: string): Promise<SpView> {

@@ -179,7 +179,7 @@ export async function createGame(page: Page, o: GameOpts = {}) {
   const id = crypto.randomUUID();
   const r = await page.request.post('/api/ishaara/games', {
     // The real backend also checks Origin on writes, as the browser sends it.
-    headers: { 'X-Kachuful': '1', Origin: new URL(page.url()).origin },
+    headers: { 'X-Requested-With': 'fetch', Origin: new URL(page.url()).origin },
     data: {
       id,
       players,

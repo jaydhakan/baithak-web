@@ -285,9 +285,9 @@ const phoneFrame = (id: string, g: Graph) =>
     : null;
 
 // The backend behind the dev and preview servers, so the app and the API share one origin: production by default,
-// a local one with `npm run dev:local` (or KACHUFUL_API). Signed in, writes made here are real.
+// a local one with `npm run dev:local` (or BAITHAK_API). Signed in, writes made here are real.
 const PROD_API = 'https://play.vectanix.com';
-const API_TARGET = process.env.KACHUFUL_API ?? PROD_API;
+const API_TARGET = process.env.BAITHAK_API ?? PROD_API;
 const apiOrigin = new URL(API_TARGET).origin;
 const remote = apiOrigin.startsWith('https:');
 const apiProxy: Record<string, ProxyOptions> = {

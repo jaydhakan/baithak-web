@@ -227,8 +227,8 @@ const account = (email: string, password: string, role: User['role'], at: number
 });
 
 /**
- * The backend's demo seed: three accounts, nine players with `<name>@kachuful.test` emails, a pending
- * invite for new.player@kachuful.test, and a week of games so every screen has something to show.
+ * The backend's demo seed: three accounts, nine players with `<name>@baithak.test` emails, a pending
+ * invite for new.player@baithak.test, and a week of games so every screen has something to show.
  */
 export function seed(now = Date.now()) {
   db = {
@@ -258,9 +258,9 @@ export function seed(now = Date.now()) {
     },
     prefs: new Map(),
   };
-  const admin = account('admin@kachuful.test', 'admin-demo', 'admin', now - 30 * DAY);
-  const riya = account('riya@kachuful.test', 'riya-demo', 'member', now - 20 * DAY);
-  const kabir = account('kabir@kachuful.test', 'kabir-demo', 'member', now - 20 * DAY);
+  const admin = account('admin@baithak.test', 'admin-demo', 'admin', now - 30 * DAY);
+  const riya = account('riya@baithak.test', 'riya-demo', 'member', now - 20 * DAY);
+  const kabir = account('kabir@baithak.test', 'kabir-demo', 'member', now - 20 * DAY);
   for (const u of [admin, riya, kabir]) db.users.set(u.id, u);
   const look: [string, string, string, string?][] = [
     ['Jay', '🦊', '#ff8a65', admin.id],
@@ -280,7 +280,7 @@ export function seed(now = Date.now()) {
         emoji: e,
         color: c,
         linkedUserId: u ?? null,
-        email: `${n.toLowerCase()}@kachuful.test`,
+        email: `${n.toLowerCase()}@baithak.test`,
       },
       riya.id,
       now - 25 * DAY,
@@ -290,7 +290,7 @@ export function seed(now = Date.now()) {
     return p;
   });
   db.invites.set(token(), {
-    email: 'new.player@kachuful.test',
+    email: 'new.player@baithak.test',
     playerId: null,
     expiresAt: now + 7 * DAY,
     done: false,
@@ -485,7 +485,7 @@ function readBody(req: IncomingMessage): Promise<unknown> {
 }
 
 const cookieOf = (req: IncomingMessage) =>
-  /(?:^|;\s*)kf_session=([^;]+)/.exec(req.headers.cookie ?? '')?.[1] ?? null;
+  /(?:^|;\s*)session=([^;]+)/.exec(req.headers.cookie ?? '')?.[1] ?? null;
 
 function sessionUser(req: IncomingMessage): UserRec | null {
   const t = cookieOf(req);
@@ -512,7 +512,7 @@ function signIn(res: ServerResponse, u: UserRec) {
   db.sessions.set(t, u.id);
   res.setHeader(
     'Set-Cookie',
-    `kf_session=${t}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${180 * 86400}`,
+    `session=${t}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${180 * 86400}`,
   );
 }
 
@@ -635,7 +635,7 @@ on(
   ({ req, res }) => {
     const t = cookieOf(req);
     if (t) db.sessions.delete(t);
-    res.setHeader('Set-Cookie', 'kf_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0');
+    res.setHeader('Set-Cookie', 'session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0');
     return null;
   },
   'public',
@@ -2581,7 +2581,7 @@ export function mockApi(req: IncomingMessage, res: ServerResponse, next: () => v
     if (
       req.method !== 'GET' &&
       !url.pathname.startsWith('/api/__mock') &&
-      req.headers['x-kachuful'] !== '1'
+      req.headers['x-requested-with'] !== 'fetch'
     )
       throw err(403, 'csrf');
     const me = sessionUser(req);

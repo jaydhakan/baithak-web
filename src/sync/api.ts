@@ -60,7 +60,7 @@ export async function call<T>(
   o: CallOpts = {},
 ): Promise<Res<T>> {
   const headers: Record<string, string> = { Accept: 'application/json' };
-  if (method !== 'GET') headers['X-Kachuful'] = '1';
+  if (method !== 'GET') headers['X-Requested-With'] = 'fetch';
   if (body instanceof Bytes) headers['Content-Type'] = body.type;
   else if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (o.etag) headers['If-None-Match'] = o.etag;

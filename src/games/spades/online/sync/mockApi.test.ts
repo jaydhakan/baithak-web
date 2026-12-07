@@ -46,7 +46,7 @@ beforeEach(async () => {
   });
   for (const who of ['admin', 'riya', 'kabir']) {
     cookie = '';
-    await ep.login(`${who}@kachuful.test`, `${who}-demo`);
+    await ep.login(`${who}@baithak.test`, `${who}-demo`);
     jars[who] = cookie;
   }
   // A fourth account, linked to Asha (a player Riya made, so in Riya's circle).
@@ -55,7 +55,7 @@ beforeEach(async () => {
     await realFetch(base + '/api/__mock/invite', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'asha@kachuful.test' }),
+      body: JSON.stringify({ email: 'asha@baithak.test' }),
     })
   ).json();
   const players = await (
@@ -64,7 +64,7 @@ beforeEach(async () => {
   const asha = players.items.find((p: { displayName: string }) => p.displayName === 'Asha');
   const r = await realFetch(base + `/api/auth/invites/${token}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Kachuful': '1' },
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' },
     body: JSON.stringify({ password: 'asha-demo-1', player: { id: asha.id } }),
   });
   expect(r.ok).toBe(true);

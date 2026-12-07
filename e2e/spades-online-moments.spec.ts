@@ -19,7 +19,7 @@ test('Blind Nil declared rings that seat on every phone (S2), and three matching
   const { id, bySeat } = await seatedTable(phones, { draw: false });
   const origin = new URL(host.url()).origin;
   const r = await host.request.patch(`/api/spades/tables/${id}/rules`, {
-    headers: { 'X-Kachuful': '1', Origin: origin },
+    headers: { 'X-Requested-With': 'fetch', Origin: origin },
     data: { rules: { ...STANDARD_RULES, blindNil: true } },
   });
   expect(r.ok(), await r.text()).toBe(true);

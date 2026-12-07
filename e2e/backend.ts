@@ -9,13 +9,12 @@ import { request, test, type Page } from '@playwright/test';
  */
 export const REAL = !!process.env.E2E_API;
 const BACKEND_DIR =
-  process.env.KACHUFUL_BACKEND_DIR ??
-  path.resolve(import.meta.dirname, '../../backend-kachuful-scorekeeper');
+  process.env.KACHUFUL_BACKEND_DIR ?? path.resolve(import.meta.dirname, '../../baithak-api');
 
 export const ACCOUNTS = {
-  admin: { email: 'admin@kachuful.test', password: 'admin-demo', player: 'Jay' },
-  riya: { email: 'riya@kachuful.test', password: 'riya-demo', player: 'Riya' },
-  kabir: { email: 'kabir@kachuful.test', password: 'kabir-demo', player: 'Kabir' },
+  admin: { email: 'admin@baithak.test', password: 'admin-demo', player: 'Jay' },
+  riya: { email: 'riya@baithak.test', password: 'riya-demo', player: 'Riya' },
+  kabir: { email: 'kabir@baithak.test', password: 'kabir-demo', player: 'Kabir' },
 } as const;
 export type Who = keyof typeof ACCOUNTS;
 
@@ -36,7 +35,7 @@ const baseURL = () => test.info().project.use.baseURL!;
 export async function apiAs(who: Who) {
   const ctx = await request.newContext({
     baseURL: baseURL(),
-    extraHTTPHeaders: { 'X-Kachuful': '1', Origin: new URL(baseURL()).origin },
+    extraHTTPHeaders: { 'X-Requested-With': 'fetch', Origin: new URL(baseURL()).origin },
   });
   const r = await ctx.post('/api/auth/login', { data: ACCOUNTS[who] });
   if (!r.ok()) throw new Error(`login ${who}: ${r.status()} ${await r.text()}`);

@@ -64,7 +64,7 @@ test.describe('links that open a page once', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Menu' }).click();
     await page.getByRole('dialog').getByRole('link', { name: 'Sign in' }).click();
-    await page.getByLabel('Email').fill('admin@kachuful.test');
+    await page.getByLabel('Email').fill('admin@baithak.test');
     await page.getByLabel('Password', { exact: true }).fill('admin-demo');
     await btn(page, 'Sign in').click();
     await expect(h1(page, 'Pick a game')).toBeVisible();

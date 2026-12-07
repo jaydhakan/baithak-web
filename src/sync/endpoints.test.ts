@@ -48,8 +48,8 @@ const ASHA = {
 describe('players: the same-player rule', () => {
   it('check sends name and email, and only a match names a player', async () => {
     const calls = serve(200, { status: 'match', player: ASHA });
-    const r = await ep.checkPlayer('asha', 'ASHA@kachuful.test');
-    expect(calls()[0][0]).toBe('/api/players/check?name=asha&email=ASHA%40kachuful.test');
+    const r = await ep.checkPlayer('asha', 'ASHA@baithak.test');
+    expect(calls()[0][0]).toBe('/api/players/check?name=asha&email=ASHA%40baithak.test');
     expect(r.status === 'match' && r.player.displayName).toBe('Asha');
     for (const status of ['name_taken', 'email_taken', 'new'] as const) {
       serve(200, { status, player: null });
@@ -73,7 +73,7 @@ describe('players: the same-player rule', () => {
       ep.createPlayer({
         id: '55555555-5555-4555-8555-555555555555',
         displayName: 'Asha',
-        email: 'asha@kachuful.test',
+        email: 'asha@baithak.test',
         emoji: '🐯',
         color: '#60a5fa',
       }),
@@ -102,11 +102,11 @@ describe('players: the same-player rule', () => {
   });
 
   it('patch can change an email and answers email_taken, name_taken, 403, 404 and 422', async () => {
-    const calls = serve(200, { ...ASHA, email: 'asha.new@kachuful.test' });
-    await ep.patchPlayer(ASHA.id, { email: 'asha.new@kachuful.test' });
+    const calls = serve(200, { ...ASHA, email: 'asha.new@baithak.test' });
+    await ep.patchPlayer(ASHA.id, { email: 'asha.new@baithak.test' });
     expect(calls()[0][1]).toMatchObject({
       method: 'PATCH',
-      body: '{"email":"asha.new@kachuful.test"}',
+      body: '{"email":"asha.new@baithak.test"}',
     });
     for (const [status, code] of [
       [409, 'email_taken'],
@@ -134,7 +134,10 @@ describe('players: photos', () => {
     const [url, init] = calls()[0];
     expect(url).toBe(`/api/players/${ASHA.id}/photo`);
     expect(init).toMatchObject({ method: 'PUT', body: img, credentials: 'include' });
-    expect(init.headers).toMatchObject({ 'Content-Type': 'image/webp', 'X-Kachuful': '1' });
+    expect(init.headers).toMatchObject({
+      'Content-Type': 'image/webp',
+      'X-Requested-With': 'fetch',
+    });
   });
 
   it('upload errors: 403, 404, 413 and 415', async () => {
@@ -160,10 +163,10 @@ describe('players: photos', () => {
 describe('auth and invites', () => {
   it('login returns the player too', async () => {
     serve(200, {
-      user: { id: 'u', email: 'riya@kachuful.test', role: 'member', playerId: 'p', createdAt: 1 },
+      user: { id: 'u', email: 'riya@baithak.test', role: 'member', playerId: 'p', createdAt: 1 },
       player: { ...ASHA, id: 'p', displayName: 'Riya' },
     });
-    expect((await ep.login('riya@kachuful.test', 'riya-demo')).player?.displayName).toBe('Riya');
+    expect((await ep.login('riya@baithak.test', 'riya-demo')).player?.displayName).toBe('Riya');
   });
 
   it('accepting an invite never sends an email; errors carry no player details', async () => {
@@ -242,12 +245,12 @@ describe('admin', () => {
         player: null,
         active: false,
         lastSeenAt: null,
-        invite: { email: 'new.player@kachuful.test', expiresAt: 1794044766 },
+        invite: { email: 'new.player@baithak.test', expiresAt: 1794044766 },
       },
     ]);
     const [row] = await ep.adminUsers();
     expect(row.user).toBeNull();
-    expect(row.invite).toEqual({ email: 'new.player@kachuful.test', expiresAt: 1794044766 });
+    expect(row.invite).toEqual({ email: 'new.player@baithak.test', expiresAt: 1794044766 });
   });
 
   it('merge refuses two players who sat at one table', async () => {
@@ -300,7 +303,7 @@ describe('appearance, preferences and the active game', () => {
     calls = serve(200, { theme: null, setup: null, updatedAt: null });
     await ep.setPrefs({ theme: null });
     expect(calls()[0][1]).toMatchObject({ method: 'PATCH', body: '{"theme":null}' });
-    expect(calls()[0][1].headers).toMatchObject({ 'X-Kachuful': '1' });
+    expect(calls()[0][1].headers).toMatchObject({ 'X-Requested-With': 'fetch' });
     calls = serve(200, {
       theme: 'yerba-sun',
       allowUserOverride: true,

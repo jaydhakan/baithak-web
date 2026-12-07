@@ -35,7 +35,7 @@ describe('Ishaara endpoints', () => {
     let calls = serve(200, OUT);
     await ishEp.game(ID);
     expect(calls()[0][0]).toBe(`/api/ishaara/games/${ID}`);
-    expect((calls()[0][1].headers as Record<string, string>)['X-Kachuful']).toBeUndefined();
+    expect((calls()[0][1].headers as Record<string, string>)['X-Requested-With']).toBeUndefined();
 
     calls = serve(201, OUT);
     await ishEp.create({
@@ -46,7 +46,7 @@ describe('Ishaara endpoints', () => {
     });
     expect(calls()[0][0]).toBe('/api/ishaara/games');
     expect(calls()[0][1]).toMatchObject({ method: 'POST', credentials: 'include' });
-    expect((calls()[0][1].headers as Record<string, string>)['X-Kachuful']).toBe('1');
+    expect((calls()[0][1].headers as Record<string, string>)['X-Requested-With']).toBe('fetch');
 
     calls = serve(200, OUT);
     await ishEp.act(ID, { actionId: 'a', rev: 3, type: 'guess', card: 4 });

@@ -20,10 +20,10 @@ const letters = () =>
 async function freshAccount(baseURL: string) {
   const api = await request.newContext({
     baseURL,
-    extraHTTPHeaders: { 'X-Kachuful': '1', Origin: new URL(baseURL).origin },
+    extraHTTPHeaders: { 'X-Requested-With': 'fetch', Origin: new URL(baseURL).origin },
   });
   const name = `Tara${letters()}`;
-  const email = `${name.toLowerCase()}@kachuful.test`;
+  const email = `${name.toLowerCase()}@baithak.test`;
   const { token } = await (await api.post('/api/__mock/invite', { data: { email } })).json();
   const player = { id: uid(), displayName: name, emoji: '🦋', color: '#33aa88' };
   const r = await api.post(`/api/auth/invites/${token}`, {
@@ -82,7 +82,7 @@ async function createGame(host: Page, sun: { name: string; playerId: string }) {
   });
   const id = uid();
   const r = await host.request.post('/api/ishaara/games', {
-    headers: { 'X-Kachuful': '1', Origin: new URL(host.url()).origin },
+    headers: { 'X-Requested-With': 'fetch', Origin: new URL(host.url()).origin },
     data: {
       id,
       players: [

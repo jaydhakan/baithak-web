@@ -51,7 +51,7 @@ test('a join link opened signed out comes back to its table after sign-in', asyn
   const link = page.getByRole('link', { name: 'Sign in to join table KQ7M' });
   await expect(link).toBeVisible();
   await link.click();
-  await page.getByLabel('Email').fill('riya@kachuful.test');
+  await page.getByLabel('Email').fill('riya@baithak.test');
   await page.getByLabel('Password', { exact: true }).fill('riya-demo');
   await page.locator('form').getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(/\/spades\?join=KQ7M$/);

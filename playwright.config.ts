@@ -44,7 +44,7 @@ export default defineConfig({
       : `VITE_FX_LOG=1 npm run build && npm run preview -- --mode mock --host 127.0.0.1 --port ${port} --strictPort`,
     url: base,
     // Against a real backend the e2e run means the local one, never production (vite.config.ts's default).
-    env: real ? { KACHUFUL_API: process.env.KACHUFUL_API ?? 'http://127.0.0.1:8000' } : {},
+    env: real ? { BAITHAK_API: process.env.BAITHAK_API ?? 'http://127.0.0.1:8000' } : {},
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

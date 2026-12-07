@@ -48,7 +48,7 @@ afterEach(() => {
 
 async function as(who: 'admin' | 'riya' | 'kabir') {
   cookie = '';
-  await ep.login(`${who}@kachuful.test`, `${who}-demo`);
+  await ep.login(`${who}@baithak.test`, `${who}-demo`);
 }
 const mock = (path: string, body: unknown) =>
   realFetch(base + path, {
@@ -199,7 +199,7 @@ describe('gifts', () => {
     const stranger = await ep.createPlayer({
       id: uuid(),
       displayName: 'Stranger',
-      email: 'stranger@kachuful.test',
+      email: 'stranger@baithak.test',
       emoji: '🙂',
       color: '#60a5fa',
     });

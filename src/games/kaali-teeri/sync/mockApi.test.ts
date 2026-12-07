@@ -54,7 +54,7 @@ afterEach(() => {
 });
 
 async function signIn() {
-  const r = await ep.login('riya@kachuful.test', 'riya-demo');
+  const r = await ep.login('riya@baithak.test', 'riya-demo');
   const page = await realFetch(base + '/api/players?limit=200', { headers: { Cookie: cookie } });
   const players = ((await page.json()) as Page<Player>).items;
   archive.put('players', ...players.map((p) => recFromServer(p)));

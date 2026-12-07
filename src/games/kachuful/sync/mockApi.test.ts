@@ -39,7 +39,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('Kachuful on the mock API', () => {
   it("a player's all-time rank is the bid accuracy board's, with more than 50 rounds", async () => {
-    await ep.login('riya@kachuful.test', 'riya-demo');
+    await ep.login('riya@baithak.test', 'riya-demo');
     const board = (
       await ep.leaderboard(0, Date.now() + 864e5, 'accuracy', undefined, { minRounds: 50 })
     ).data!;

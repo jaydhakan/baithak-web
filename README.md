@@ -30,9 +30,9 @@ Kachuful: guided seating, automatic dealer, trump and card-count rotation, the d
 | `npm run verify`                        | Format check, lint, typecheck and unit tests: run before every commit       |
 | `npm run perf:budget`                   | First-load JS, CSS and lazy chunks against `tools/budget.json` (CI runs it) |
 
-**Backend.** The API is the separate FastAPI backend; the API as built (its routes and schemas) is the contract. To run it locally: `cd ../backend-kachuful-scorekeeper && cp .env.example .env && make dev`, then `uv run python -m app.cli seed-demo --reset`. `npm run dev` proxies `/api`, `/r` and `/l` to it (`KACHUFUL_API` changes the target) and must run on `localhost:5173`, the backend's `APP_ORIGIN`.
+**Backend.** The API is the separate FastAPI backend; the API as built (its routes and schemas) is the contract. To run it locally: `cd ../baithak-api && cp .env.example .env && make dev`, then `uv run python -m app.cli seed-demo --reset`. `npm run dev` proxies `/api`, `/r` and `/l` to it (`BAITHAK_API` changes the target) and must run on `localhost:5173`, the backend's `APP_ORIGIN`.
 
-**Accounts.** The backend's demo seed and the mock API have the same accounts: `admin@kachuful.test` / `admin-demo` (Jay, admin), `riya@kachuful.test` / `riya-demo`, `kabir@kachuful.test` / `kabir-demo`, and players Asha, Om, Neha, Dev, Zoya and Ishan (`<name>@kachuful.test`).
+**Accounts.** The backend's demo seed and the mock API have the same accounts: `admin@baithak.test` / `admin-demo` (Jay, admin), `riya@baithak.test` / `riya-demo`, `kabir@baithak.test` / `kabir-demo`, and players Asha, Om, Neha, Dev, Zoya and Ishan (`<name>@baithak.test`).
 
 **e2e against the backend.** `npm run test:e2e` uses the mock. `E2E_API=local npx playwright test` runs the online specs (accounts, sync, global, share, photos, ishaara-play) against the local backend, serving the app on `localhost:5173`, resetting the demo data before each test, one test at a time. The backend's golden fixtures live in [`contract/`](contract/README.md).
 

@@ -1,7 +1,7 @@
 # Hosting: compression and cache headers
 
 The app is served by nginx (the `play.vectanix.com` server block) behind Cloudflare. Neither config lives in this
-repo; the API's own snippet is `../backend-kachuful-scorekeeper/deploy/nginx/kachuful-api.conf`. This page is what
+repo; the API's own snippet is `../baithak-api/deploy/nginx/baithak-api.conf`. This page is what
 the static part should look like, and why.
 
 **Applied 2026-11-02** and checked through Cloudflare: assets go out as brotli and immutable, `/sw.js` as `no-cache`

@@ -133,7 +133,7 @@ test('the admin list shows a pending invite, and a new link replaces it', async 
   await btn(page, 'Me').click();
   await btn(page, 'Admin').click();
   await adminTab(page, 'People');
-  // seed-demo leaves an invite for new.player@kachuful.test pending; the row opens its actions.
+  // seed-demo leaves an invite for new.player@baithak.test pending; the row opens its actions.
   const row = page.getByRole('button', { name: /new\.player@kachuful\.test/ });
   await expect(row).toBeVisible();
   await row.click();
@@ -144,7 +144,7 @@ test('the admin list shows a pending invite, and a new link replaces it', async 
 test("the admin edits a player's email, and players who sat at one table are never merged", async ({
   page,
 }) => {
-  const email = `zoya.${uniq()}@kachuful.test`;
+  const email = `zoya.${uniq()}@baithak.test`;
   await signIn(page, 'admin');
   await btn(page, 'Me').click();
   await btn(page, 'Admin').click();

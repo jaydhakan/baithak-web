@@ -6,7 +6,7 @@ import { setSession } from './session';
 
 const T0 = Date.UTC(2026, 10, 16, 12);
 const SESSION: Session = {
-  user: { id: 'u-riya', email: 'riya@kachuful.test', role: 'member', playerId: 'p-riya' },
+  user: { id: 'u-riya', email: 'riya@baithak.test', role: 'member', playerId: 'p-riya' },
   player: { id: 'p-riya', displayName: 'Riya', emoji: '🌸', color: '#ff66aa' },
 };
 const inv: SeatInvite = {

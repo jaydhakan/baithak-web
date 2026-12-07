@@ -1,5 +1,5 @@
 {
-  "name": "kachuful",
+  "name": "baithak",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -49,7 +49,7 @@
   },
   "scripts": {
     "dev": "vite --configLoader runner",
-    "dev:local": "KACHUFUL_API=http://127.0.0.1:8000 vite --configLoader runner",
+    "dev:local": "BAITHAK_API=http://127.0.0.1:8000 vite --configLoader runner",
     "dev:mock": "vite --configLoader runner --mode mock",
     "build": "tsc && vite build --configLoader runner",
     "preview": "vite preview --configLoader runner",

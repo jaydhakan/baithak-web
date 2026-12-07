@@ -15,11 +15,14 @@ describe('api client', () => {
     await get('/players', { updatedSince: 5, cursor: null });
     const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('/api/auth/login');
-    expect(init.headers).toMatchObject({ 'X-Kachuful': '1', 'Content-Type': 'application/json' });
+    expect(init.headers).toMatchObject({
+      'X-Requested-With': 'fetch',
+      'Content-Type': 'application/json',
+    });
     expect(init.credentials).toBe('include');
     const [url2, init2] = f.mock.calls[1] as unknown as [string, RequestInit];
     expect(url2).toBe('/api/players?updatedSince=5');
-    expect(init2.headers).not.toHaveProperty('X-Kachuful');
+    expect(init2.headers).not.toHaveProperty('X-Requested-With');
   });
 
   it('maps an error body to its code and status', async () => {
@@ -59,7 +62,10 @@ describe('api client', () => {
     const img = new Blob([new Uint8Array([1, 2, 3])], { type: 'image/jpeg' });
     await put('/players/p/photo', new Bytes(img, 'image/jpeg'));
     const init = (f.mock.calls[0] as unknown as [string, RequestInit])[1];
-    expect(init.headers).toMatchObject({ 'X-Kachuful': '1', 'Content-Type': 'image/jpeg' });
+    expect(init.headers).toMatchObject({
+      'X-Requested-With': 'fetch',
+      'Content-Type': 'image/jpeg',
+    });
     expect(init.body).toBe(img);
   });
 

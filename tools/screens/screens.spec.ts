@@ -198,7 +198,7 @@ async function clearAll(page: Page) {
 
 const resetBackend = () =>
   execFileSync('uv', ['run', 'python', '-m', 'app.cli', 'seed-demo', '--reset'], {
-    cwd: path.resolve(ROOT, '../backend-kachuful-scorekeeper'),
+    cwd: path.resolve(ROOT, '../baithak-api'),
     stdio: 'ignore',
   });
 
@@ -496,7 +496,7 @@ for (const device of RUN) {
       });
 
       // Viewer pages, signed out, as a guest would open them.
-      const invite = await makeInvite(page, 'new.guest@kachuful.test');
+      const invite = await makeInvite(page, 'new.guest@baithak.test');
       const reset = await makeResetLink(page, ACCOUNTS.riya.email);
       const guest = await browser.newContext({ ...DEVICES[device], serviceWorkers: 'block' });
       await withTheme(guest);

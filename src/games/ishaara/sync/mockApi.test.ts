@@ -49,7 +49,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 async function as(who: 'admin' | 'riya' | 'kabir') {
   cookie = '';
-  await ep.login(`${who}@kachuful.test`, `${who}-demo`);
+  await ep.login(`${who}@baithak.test`, `${who}-demo`);
 }
 
 const RULES: IshaaraRules = { timerSec: 60, clueEntry: 'typed', packs: ['everyday'], bestOf: 3 };
