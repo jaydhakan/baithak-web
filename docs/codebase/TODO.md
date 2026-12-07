@@ -235,10 +235,6 @@ banter.ts`) and lines are new and untested at a table. The other games have no e
 - **Going to `/ishaara` right after signing in is cut off** (`net::ERR_ABORTED`, the page stays on Kachuful) in
   `ishaara-board.spec.ts` "a tap on the board while it waits" and `responsive.spec.ts` 844x390 Ishaara, on main too
   (2026-11-30). Something navigates or reloads the page after sign-in; find it instead of retrying the goto.
-- **`npm run format:check` fails on main** (so `npm run verify` stops before lint): `CLAUDE.md`,
-  `fixtures.export.test.ts`, `leaderboard.test.tsx`, `BazaarPage.tsx` and `WardrobePage.tsx` need `prettier --write`.
-- **The Bazaar's mock test fails on main** (`src/sync/rewards.mockApi.test.ts`, "buys once per purchase id"): the
-  mock answers `invalid`, likely because the week's stock depends on today's date. Make the test pin the clock.
 - **Backend backup test fails on this laptop:** `pg_dump` here is 14, the dev Postgres 16; install the 16 client.
 - **Yerba Sun moves Kachuful's table seats up about 10px** on the bidding screen at 360x780 (seen once
   `themes.spec.ts` loaded each theme's real stylesheet; sizes match). Themes should change paint, never geometry:
