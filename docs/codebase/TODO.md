@@ -5,41 +5,13 @@ The open work for this repo, in one place. Add an item when something is left un
 
 ## Performance
 
-- **First-load budget is over, so `npm run perf:budget` and the CI check job fail.** Measured 2026-11-14: landing JS
-  160.2 KB (budget 145), phone JS 159.9 KB (145), large-screen JS 186.8 KB (165), CSS 23.3 KB (22). Again on
-  2026-11-16 with Spades: landing 165.0, phone 162.4, large screen 189.9, CSS 24.1. On 2026-11-17 with every game's
-  achievements: landing 165.5, phone 162.8, large screen 191.1, Spades 166.5, CSS 24.2. Of the large screen's +1.2,
-  about 0.6 is the shared winner's reel and catalogue now being two chunks of their own; grouping them with
-  `howWon` pulled the icons in too, so it was left. After every wow moment (2026-11-18): landing 165.6, phone 162.9,
-  large screen 189.7, Spades 166.6, CSS 24.4; the moments themselves are one lazy chunk with their own sheet
-  (`src/fx/ui`). After smooth navigation (2026-11-18): landing 166.9, phone 164.0, large screen 191.2, Spades 168.3,
-  CSS 25.0 (the preload helper, the page hold, progress bar and boot skeleton). After sound (2026-11-18): landing
-  170.2, phone 167.3, large screen 194.6, Spades 171.6, CSS 25.0; the +3.3 is `fx/feedback`, `sequence`, `pitch`,
-  `podiumCues`, the quick mute and each game's cue plans; the synth is a lazy 6.2 KB chunk. The full motion features (~12 KB,
-  `motionMax`) now load beside the first page, before the first render, to fix stuck exits; `tools/bundle.mjs` does
-  not count that chunk, as it is a dynamic import, so the real first load is ~12 KB more than it reports. Budgets are in
-  `tools/budget.json`. Start with the shared chunk, which holds Kachuful's store next to `persistence.ts` and the
-  API client. After rewards (2026-11-21, `feat/rewards` against `main`): landing 182.3 (+12.0), phone 179.3 (+11.8),
-  large screen 210.4 (+16.1), Spades 184.2 (+12.2), CSS 25.4 (+0.4). Nearly all of it is `shell-common`, which both
-  Kachuful shells and React share, so the landing page loads it too: `kachuful/state/medals.tsx` (8 KB minified),
-  `fx/moments.tsx`, banter (strings and rule table), `domain/medals.ts`, `domain/night.ts`, `SeatName`,
-  `intel.ts`. The festival dressing is lazy (`fx/ui/FestivalTableLazy.tsx`). The fix is structural: React and the
-  vendor code in a chunk of their own, so the landing page stops loading Kachuful's shared code. After the rewards
-  finish (2026-11-24): landing 185.0 (+3.9), phone 182.0 (+3.9), large screen 214.2 (+5.3), Spades 187.1 (+4.1), CSS
-  25.6 (+0.2). It's `shell-common` again: the avatar tiers' shared observer, the first deal's gift check and the feed's
-  gift and milestone rows. The Wardrobe, the Bazaar, the bust, the art and the reward moments are lazy chunks.
-  **2026-12-01 (ec3eed9..960a063):** `tools/bundle.mjs` now counts `motionMax` and Kachuful's root (start: landing 196.9,
-  phone 194.2, large screen 226.4, Spades 199.0). The entry no longer imports Kachuful's domain or strings
-  (`strings/common.ts`), `shell-common` holds only code Kachuful's shells load (no dependency capture), Kachuful's
-  in-game screens, sheets and overlays are lazy (preloaded by index.html when a saved game reopens on them), and
-  Kachuful and Kaali Teeri build their own sheets. Now: landing 123.4 ✅, Spades 126.7 ✅, CSS 19.4 ✅ (Kachuful's own
-  sheet 7.3 KB more), phone 173.2 ❌ (145), large screen 183.3 ❌ (165). Every page carries React (43.7) and Framer
-  Motion with layout and drag (40.5, used by Sheet, Toast, Seg, Table) before its first render, so the phone budget
-  leaves Kachuful's Home about 35 KB against its ~60. Left: split the `t` strings object so Home loads only its
-  sections (~−7), load the signed-in Home strips (`AlmostThere`, online) and the medals provider after the first paint
-  (~−8); that lands near phone 158 and large screen 170, so meeting 145/165 needs a decision on Framer Motion's
-  first-paint cost or the budgets. The full e2e suite was not confirmed green: on a loaded machine (Kaspersky) 74
-  failed in parallel, and the one-at-a-time rerun was stopped after 29 of them passed with none failing.
+- **First load is within budget, with little room on the phone (2026-12-07).** `npm run perf:budget` passes: landing
+  123.4 KB (145), phone 143.3 (145), large screen 156.2 (165), Spades 126.7 (160), CSS 19.4 (22), counting `motionMax`
+  and Kachuful's root. The shared strings are one module per section and Kachuful's domain is imported per module
+  (lint bans both barrels); Home's signed-in strips and the medals provider load after first paint. Every page still
+  carries React (43.7) and Framer Motion with layout and drag (40.5) before its first render, so the phone's next
+  feature will likely go over: the next saving is Framer Motion's first-paint cost. Not run: the full e2e suite
+  (`npm run test:e2e`) and Lighthouse on the landing page and /kachuful.
 
 ## Platform (Baithak)
 
@@ -111,8 +83,6 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
   offline-readiness on its pages. Add it once table mode mounts a toast slot that announces it.
 - **Brand art:** `design/brand/games/spades/` has `tile-art.svg` in Sunset Glass only; the other games keep a variant
   per theme. The app's tile draws from tokens, so this is only for the kit.
-- **Budget:** Spades' first load is 165.9 KB against its 160 (2026-11-16): about 155 KB is the shared base that puts
-  every page over budget (see Performance). Its own part is about 11 KB; the online table is a lazy 27.8 KB chunk.
 - **Scorekeeper (table mode), left open on 2026-11-16:**
   - Two hand summaries: the scorekeeper's (`table/screens/hand/Summary.tsx`, tied to its store: edit link, haptics)
     and the online one (`ui/HandSummary.tsx`). They look alike; merge them if they drift.
