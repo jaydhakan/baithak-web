@@ -119,8 +119,6 @@ What the 2026-11-15 design audit left open (finding IDs refer to the audit, kept
   - The hand-ending play's new perf budget (250 ms) measured 303 ms on this laptop, where most budgets fail;
     confirm it on the VPS with `make perf`.
 - **Deploy and devices:**
-  - `close-nights` (every 30 min) is in the backend's `deploy/systemd` but not enabled on the server, so nights
-    close only when something else writes. Install it, then run `close-nights --all` and `recompute-sikke` once.
   - Play a real 4-phone Spades game on production, in all four themes.
   - Whether an iPhone's silent switch mutes the Web Audio sounds is unverified.
   - Haptics are untested on a real Android phone.
