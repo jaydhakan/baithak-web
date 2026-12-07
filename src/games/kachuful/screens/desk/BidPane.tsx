@@ -1,6 +1,6 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useId } from 'react';
-import type { Game } from '@/games/kachuful/domain';
+import type { Game } from '@/games/kachuful/domain/types';
 import { useApp } from '@/games/kachuful/state/store';
 import { Icon } from '@/components/ui/Icons';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
@@ -8,9 +8,12 @@ import { EASE, REDUCED, SPRING, SPRING_POP } from '@/components/ui/motion';
 import { BidKeys } from '@/components/ui/BidKeypad';
 import type { bidView } from '@/games/kachuful/screens/round/roundView';
 import { KeyHints, Kbd } from './DeskParts';
-import { t } from '@/strings';
+import { bidding as tBidding } from '@/strings/t/bidding';
+import { desk as tDesk } from '@/strings/t/desk';
 import { Avatar } from '@/components/ui/Avatar';
 import { SeatName } from '@/games/kachuful/components/SeatName';
+
+const t = { bidding: tBidding, desk: tDesk };
 
 export type BidPrimary = 'lock' | 'start' | 'wait';
 

@@ -1,5 +1,6 @@
 /** Kachuful's table banter (REWARDS-PLAN §6.7): friendly roast, about the round only, never mean. */
-import type { BanterKind, Mark } from '@/games/kachuful/domain';
+import type { BanterKind } from '@/games/kachuful/domain/banter';
+import type { Mark } from '@/progression/banter';
 
 type Line = (who: string, other: string) => string;
 

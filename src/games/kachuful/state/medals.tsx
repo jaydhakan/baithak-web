@@ -1,32 +1,23 @@
-import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
-import type { MedalMark } from '@/components/ui/MedalName';
-import { NO_CROWNS, type TableCrowns } from '@/components/crowns/table';
+import { useMemo } from 'react';
+import { banterLog } from '@/games/kachuful/domain/banter';
+import { buildFacts } from '@/games/kachuful/domain/timeline';
 import {
-  banterLog,
-  buildFacts,
   chaseOf,
   defended,
-  finalPlaces,
   medalChanges,
-  gameTallies,
   medalsOf,
-  project,
-  season,
-  SEASON_MIN_ROUNDS,
-  type Banter,
-  type Game,
   type Holder,
-  type Mark,
-  type MedalRow,
   type Medals,
-  type Player,
-  placedGames,
   legendOf,
-  playedMonths,
-  plusPoints,
-  sitaraOf,
-  tallies,
-} from '@/games/kachuful/domain';
+} from '@/progression/medals';
+import { finalPlaces, gameTallies, project, type MedalRow } from '@/games/kachuful/domain/medals';
+import { season, SEASON_MIN_ROUNDS, playedMonths } from '@/games/kachuful/domain/awards';
+import { type Game } from '@/games/kachuful/domain/types';
+import { type Mark } from '@/progression/banter';
+import { type Player } from '@/people/types';
+import { placedGames } from '@/games/kachuful/domain/places';
+import { plusPoints, sitaraOf } from '@/games/kachuful/domain/stars';
+import { tallies } from '@/games/kachuful/domain/leaderboard';
 import { tableIntel } from '@/progression/intel';
 import { SIKKE } from '@/progression/sikke';
 import { crowns } from '@/strings/crowns';
@@ -39,19 +30,15 @@ import { useArchiveVersion } from '@/state/useArchive';
 import { ep } from '@/sync/endpoints';
 import type { LeaderboardRow } from '@/sync/types';
 import { useRemote } from '@/sync/useRemote';
-import { useApp } from './store';
 import { whoIs } from './useFacts';
+import { NO_MEDALS, type TableMedals } from './medalsContext';
+
+// The table's light half (context, hooks, provider) is medalsContext.tsx; this module computes the medals and loads
+// lazily, only at the table.
+export { MedalsValue, NO_MEDALS, useMedalOf, useMedals, useSeatMedals } from './medalsContext';
+export type { TableMedals } from './medalsContext';
 
 const MARK: Record<1 | 2 | 3, Mark> = { 1: 'gold', 2: 'silver', 3: 'bronze' };
-
-/** What the table knows about medals (REWARDS-PLAN §6.7); every map is keyed by the game's `Player.id`. */
-export interface TableMedals extends TableCrowns {
-  /** One line per round done (null where nothing fits). */
-  banter: (Banter | null)[];
-}
-
-/** Nothing to show: no game at the table, or no board yet. */
-export const NO_MEDALS: TableMedals = { ...NO_CROWNS, banter: [] };
 
 interface Base {
   month: string;
@@ -197,16 +184,6 @@ export function tableMedals(
 /** A board id's name from the registry (it mirrors the server's players signed in). */
 const boardName = (id: string) => whoIs(null, id).name;
 
-const Ctx = createContext<TableMedals>(NO_MEDALS);
-
-/** Medals for the game at the table: the server's board signed in, this device's signed out. */
-export function MedalsProvider({ children }: { children: ReactNode }) {
-  const { state } = useApp();
-  const atTable = state.screen === 'round' || state.screen === 'winner';
-  const value = useMedalsFor(state.game, atTable, !!state.session, true);
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
-}
-
 /**
  * Medals for game `g`: the server's board when signed in; signed out, this device's only when it is the table
  * (`device`), since a spectator's own archive says nothing about this table.
@@ -245,29 +222,4 @@ export function useMedalsFor(g: Game, atTable: boolean, signedIn: boolean, devic
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the base is the board before this game
   }, [atTable, g.syncId, signedIn, device, remote.data, titles.data, placed.data, v]);
   return useMemo(() => (base ? tableMedals(g, base) : NO_MEDALS), [g, base]);
-}
-
-export const useMedals = (): TableMedals => useContext(Ctx);
-
-/** A seat's medal and whether it is slipping, by the game's `Player.id`, for `MedalName`. */
-export function useMedalOf(after = false) {
-  const t = useMedals();
-  return useCallback(
-    (id: string): { mark: MedalMark | null; slipping: boolean } =>
-      after
-        ? { mark: t.after.get(id) ?? null, slipping: false }
-        : { mark: t.held.get(id) ?? null, slipping: t.chase.slipping.has(id) },
-    [t, after],
-  );
-}
-
-/** The seated medallists for `Table`'s ring. */
-export function useSeatMedals(): Record<string, 1 | 2 | 3> {
-  const t = useMedals();
-  return useMemo(() => Object.fromEntries([...t.held].map(([id, h]) => [id, h.medal])), [t]);
-}
-
-/** A fixed medals value, for tests and the moments lab. */
-export function MedalsValue({ value, children }: { value: TableMedals; children: ReactNode }) {
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -1,17 +1,11 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
-import {
-  bidOrder,
-  currentStreaks,
-  curRound,
-  doneRounds,
-  pts,
-  roundAt,
-  standings,
-  totals,
-  type Outcome,
-  type Player,
-} from '@/games/kachuful/domain';
+import { bidOrder, curRound, doneRounds, roundAt } from '@/games/kachuful/domain/rounds';
+import { currentStreaks } from '@/games/kachuful/domain/streaks';
+import { pts, totals } from '@/games/kachuful/domain/scoring';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Outcome } from '@/games/kachuful/domain/types';
+import { type Player } from '@/people/types';
 import { HAPTIC } from '@/fx/feedback';
 import { vibrate } from '@/hooks/useHaptics';
 import { resultsInBidOrder } from '@/games/kachuful/sound/hooks';
@@ -31,12 +25,14 @@ import { GameTable } from '@/games/kachuful/components/GameTable';
 import { EASE, REDUCED, SPRING_POP } from '@/components/ui/motion';
 import { shakeKF } from '@/components/ui/stagger';
 import { RoundFrame } from './RoundFrame';
-import { t } from '@/strings';
+import { summary as tSummary } from '@/strings/t/summary';
 import { Avatar } from '@/components/ui/Avatar';
 import { AvatarState, moodOf } from '@/components/ui/AvatarState';
 import { Icon } from '@/components/ui/Icons';
 import { SeatName } from '@/games/kachuful/components/SeatName';
 import { BanterLine, useRoundBanter } from '@/games/kachuful/components/BanterLine';
+
+const t = { summary: tSummary };
 
 function Spark({ color }: { color: string }) {
   return (

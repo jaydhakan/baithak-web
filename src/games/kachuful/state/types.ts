@@ -1,14 +1,14 @@
+import type { Decks } from '@/games/kachuful/domain/cards';
+import type { Direction } from '@/people/types';
 import type {
-  Decks,
-  Direction,
   Game,
   LengthMode,
   RoundOrder,
   Outcome,
   Phase,
   Round,
-  StreakEvent,
-} from '@/games/kachuful/domain';
+} from '@/games/kachuful/domain/types';
+import type { StreakEvent } from '@/games/kachuful/domain/streaks';
 import type { LastGroup, Session } from '@/state/persistence';
 import type { Seat } from '@/people';
 

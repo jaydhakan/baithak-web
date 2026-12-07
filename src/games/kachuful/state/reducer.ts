@@ -1,21 +1,20 @@
 import {
   bidOrder,
-  clone,
   curRound,
-  blockedReason,
-  demoGame,
   doneRounds,
-  forbiddenFor,
-  onlyResult,
-  maxFor,
   newRound,
-  resultsState,
-  lastRoundMoments,
-  streakMilestones,
   totalRounds,
-  type Game,
-  type Player,
-} from '@/games/kachuful/domain';
+} from '@/games/kachuful/domain/rounds';
+import { clone } from '@/games/kachuful/domain/clone';
+import { blockedReason, onlyResult } from '@/games/kachuful/domain/tricks';
+import { demoGame } from '@/games/kachuful/domain/demo';
+import { forbiddenFor } from '@/games/kachuful/domain/bidding';
+import { maxFor } from '@/games/kachuful/domain/cards';
+import { resultsState } from '@/games/kachuful/domain/scoring';
+import { lastRoundMoments } from '@/games/kachuful/domain/achievements';
+import { streakMilestones } from '@/games/kachuful/domain/streaks';
+import { type Game } from '@/games/kachuful/domain/types';
+import { type Player } from '@/people/types';
 import { now } from '@/lib/clock';
 import { messages as m } from '@/strings/messages';
 import { parseSnapshot, type SavedScreen, type Session } from '@/state/persistence';

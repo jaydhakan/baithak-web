@@ -1,7 +1,9 @@
-import type { Trump } from '@/games/kachuful/domain';
+import type { Trump } from '@/games/kachuful/domain/types';
 import { TR } from '@/theme/trumps';
-import { t } from '@/strings';
+import { suit as tSuit } from '@/strings/t/suit';
 import { TrumpMark } from './TrumpMark';
+
+const t = { suit: tSuit };
 
 interface SuitCenterProps {
   trump: Trump;

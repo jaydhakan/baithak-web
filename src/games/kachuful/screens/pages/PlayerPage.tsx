@@ -3,20 +3,13 @@ import { WalletChip } from '@/components/sikke/Wallet';
 import { useProgressionEnv } from '@/games/kachuful/components/useProgressionEnv';
 import { AnimatePresence, m } from 'framer-motion';
 import { useMemo, useState } from 'react';
-import {
-  ACH,
-  ACHIEVEMENTS,
-  deviceAchievements,
-  calendar,
-  opponents,
-  pointsOverTime,
-  profileStats,
-  rangeFor,
-  type Earned,
-  type Facts,
-  type Range,
-  type Trump,
-} from '@/games/kachuful/domain';
+import { ACH, ACHIEVEMENTS } from '@/games/kachuful/domain/achievements';
+import { deviceAchievements } from '@/games/kachuful/domain/giant';
+import { calendar, opponents, pointsOverTime, profileStats } from '@/games/kachuful/domain/profile';
+import { rangeFor, type Range } from '@/games/kachuful/domain/ranges';
+import { type Earned } from '@/progression/types';
+import { type Facts } from '@/games/kachuful/domain/timeline';
+import { type Trump } from '@/games/kachuful/domain/types';
 import { dayLabel } from '@/lib/dates';
 import { fmt, sgnN } from '@/lib/format';
 import { archive } from '@/state/archive';
@@ -49,7 +42,23 @@ import { achName } from '@/games/kachuful/strings/achievements';
 import { shownCatalogue } from '@/progression/types';
 import { ep } from '@/sync/endpoints';
 import { useRemote } from '@/sync/useRemote';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { account as hubAccount } from '@/strings/hub/account';
+import { ach as hubAch } from '@/strings/hub/ach';
+import { common as hubCommon } from '@/strings/hub/common';
+import { history as hubHistory } from '@/strings/hub/history';
+import { player as hubPlayer } from '@/strings/hub/player';
+
+const t = {
+  common: tCommon,
+  hub: {
+    account: hubAccount,
+    ach: hubAch,
+    common: hubCommon,
+    history: hubHistory,
+    player: hubPlayer,
+  },
+};
 
 const p = t.hub.player;
 // Fewer rounds than this behind a bar and its percentage is mostly luck.

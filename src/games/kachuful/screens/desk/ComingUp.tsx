@@ -1,7 +1,10 @@
-import { roundAt, totalRounds, type Game } from '@/games/kachuful/domain';
+import { roundAt, totalRounds } from '@/games/kachuful/domain/rounds';
+import { type Game } from '@/games/kachuful/domain/types';
 import { Eyebrow } from './DeskParts';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
 import { TrumpMark } from '@/components/ui/TrumpMark';
+
+const t = { desk: tDesk };
 
 /** The next few rounds after `from` (exclusive): cards, trump and who deals. Stops at the last round of a set game. */
 export function ComingUp({

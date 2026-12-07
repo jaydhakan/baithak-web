@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
-import type { CSSProperties } from 'react';
-import { curRound, doneRounds, standings } from '@/games/kachuful/domain';
+import { Suspense, type CSSProperties } from 'react';
+import { curRound, doneRounds } from '@/games/kachuful/domain/rounds';
+import { standings } from '@/games/kachuful/domain/standings';
 import { agoTxt, sgnN } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
 import { Dot } from '@/components/ui/Dot';
@@ -10,18 +11,27 @@ import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { EASE, PRESS } from '@/components/ui/motion';
 import { stagger } from '@/components/ui/stagger';
 import { destRoute, destsFor } from '@/games/kachuful/components/hubNav';
-import { TodayStrip } from '@/games/kachuful/components/TodayStrip';
 import { AccountChip } from '@/components/AccountChip';
-import { HomeOnlineStrip } from '@/games/kachuful/components/HomeOnline';
-import { AlmostThere } from '@/games/kachuful/components/AlmostThere';
 import { ContinueCard } from '@/games/kachuful/components/ContinueCard';
-import { t } from '@/strings';
+import { AlmostThere, HomeOnlineStrip, TodayStrip } from '@/games/kachuful/chunks';
+import { appName as tAppName, tagline as tTagline } from '@/strings/t/app';
+import { home as tHome } from '@/strings/t/home';
+import { round as tRound } from '@/strings/t/round';
+import { nav as hubNav } from '@/strings/hub/nav';
 import { platform } from '@/strings/platform';
 import { go } from '@/platform/route';
 import { BaithakMark } from '@/components/ui/BaithakMark';
 import { Icon } from '@/components/ui/Icons';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { MQ } from '@/theme/breakpoints';
+
+const t = {
+  appName: tAppName,
+  home: tHome,
+  round: tRound,
+  tagline: tTagline,
+  hub: { nav: hubNav },
+};
 
 const SUITS = ['♠', '♦', '♣', '♥'] as const;
 
@@ -172,9 +182,11 @@ export function Home() {
             </m.div>
             <ContinueCard className="md:max-w-[26rem]" />
             {/* Short and sideways screens skip it, so Home still fits without scrolling. */}
-            <HomeOnlineStrip className="md:max-w-[26rem] @h-short:hidden land:hidden" />
-            <AlmostThere className="md:max-w-[26rem] @h-short:hidden land:hidden" />
-            <TodayStrip className="md:max-w-[26rem] @h-short:hidden land:hidden" />
+            <Suspense fallback={null}>
+              <HomeOnlineStrip className="md:max-w-[26rem] @h-short:hidden land:hidden" />
+              <AlmostThere className="md:max-w-[26rem] @h-short:hidden land:hidden" />
+              <TodayStrip className="md:max-w-[26rem] @h-short:hidden land:hidden" />
+            </Suspense>
             {/* Short screens keep one row of tiles, so Home still fits without scrolling (e2e/responsive.spec.ts). */}
             {/* Where to go, and the rules, as one grouped list. The column scrolls; New Game stays put. */}
             {tall ? (

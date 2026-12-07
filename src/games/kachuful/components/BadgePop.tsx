@@ -1,11 +1,13 @@
 import { useReducedMotion } from 'framer-motion';
 import { useMemo, useSyncExternalStore } from 'react';
-import { ACH } from '@/games/kachuful/domain';
+import { ACH } from '@/games/kachuful/domain/achievements';
 import { useApp } from '@/games/kachuful/state/store';
 import { achName } from '@/games/kachuful/strings/achievements';
 import { reveal } from '@/components/ui/podiumReveal';
 import { MomentPopLazy as MomentPop } from '@/components/progression/MomentPopLazy';
-import { t } from '@/strings';
+import { pops as hubPops } from '@/strings/hub/pops';
+
+const t = { hub: { pops: hubPops } };
 
 const STREAK = /^(hot|cold)_/;
 

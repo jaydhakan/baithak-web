@@ -1,15 +1,14 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   leaderboard,
-  rangeFor,
   RATE_METRICS,
-  SEASON_MIN_ROUNDS,
   type BoardRow,
-  type Facts,
   type Metric,
-  type Range,
-  type Streak,
-} from '@/games/kachuful/domain';
+} from '@/games/kachuful/domain/leaderboard';
+import { rangeFor, type Range } from '@/games/kachuful/domain/ranges';
+import { SEASON_MIN_ROUNDS } from '@/games/kachuful/domain/awards';
+import { type Facts } from '@/games/kachuful/domain/timeline';
+import { type Streak } from '@/games/kachuful/domain/streaks';
 import { useApp } from '@/games/kachuful/state/store';
 import { findWho, useDeviceFacts, whoIs } from '@/games/kachuful/state/useFacts';
 import { EmptyState, Page } from '@/components/ui/Page';
@@ -21,11 +20,13 @@ import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { ep } from '@/sync/endpoints';
 import { useRemote } from '@/sync/useRemote';
 import { RemoteGate } from '@/components/RemoteGate';
-import { t } from '@/strings';
+import { leaderboard as hubLeaderboard } from '@/strings/hub/leaderboard';
 import type { Face } from '@/components/ui/Avatar';
 import { SeasonNews } from '@/components/progression/SeasonNews';
 import { useProgressionEnv } from '@/games/kachuful/components/useProgressionEnv';
 import { icon } from '@/components/ui/IconsMore';
+
+const t = { hub: { leaderboard: hubLeaderboard } };
 
 const b = t.hub.leaderboard;
 

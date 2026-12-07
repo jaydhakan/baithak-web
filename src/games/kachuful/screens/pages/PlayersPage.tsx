@@ -1,6 +1,6 @@
 import { m } from 'framer-motion';
 import { useState } from 'react';
-import { nameKey } from '@/games/kachuful/domain';
+import { nameKey } from '@/people/names';
 import { dayLabel } from '@/lib/dates';
 import { mayEdit, namesOf, people, type Person } from '@/state/registry';
 import { useApp } from '@/games/kachuful/state/store';
@@ -8,10 +8,12 @@ import { useArchive } from '@/state/useArchive';
 import { EmptyState, Page, Skeleton } from '@/components/ui/Page';
 import { stagger } from '@/components/ui/stagger';
 import { Seg } from '@/components/ui/Seg';
-import { t } from '@/strings';
+import { people as hubPeople } from '@/strings/hub/people';
 import { Avatar } from '@/components/ui/Avatar';
 import { Icon } from '@/components/ui/Icons';
 import { EditPlayerSheet } from '@/games/kachuful/sheets/EditPlayerSheet';
+
+const t = { hub: { people: hubPeople } };
 
 const pp = t.hub.people;
 type Sort = 'recent' | 'games' | 'az';

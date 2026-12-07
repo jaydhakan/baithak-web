@@ -1,6 +1,9 @@
 import { m } from 'framer-motion';
 import { useMemo, useState } from 'react';
-import { doneRounds, rangeFor, standings, type Game, type Range } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { rangeFor, type Range } from '@/games/kachuful/domain/ranges';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Game } from '@/games/kachuful/domain/types';
 import { dayKey, dayLabel, timeLabel } from '@/lib/dates';
 import { sgnN } from '@/lib/format';
 import { inHistory, scoredHere, type GameRec } from '@/state/archive';
@@ -10,10 +13,13 @@ import { AvatarStack, Chip, ChipRow, EmptyState, Page, Skeleton } from '@/compon
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { RangePick } from '@/components/ui/Stats';
 import { stagger } from '@/components/ui/stagger';
-import { t } from '@/strings';
+import { game as hubGame } from '@/strings/hub/game';
+import { history as hubHistory } from '@/strings/hub/history';
 import { PRESS } from '@/components/ui/motion';
 import { Icon } from '@/components/ui/Icons';
 import { Avatar } from '@/components/ui/Avatar';
+
+const t = { hub: { game: hubGame, history: hubHistory } };
 
 const h = t.hub.history;
 

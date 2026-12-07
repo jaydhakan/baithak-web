@@ -1,11 +1,15 @@
 import { m } from 'framer-motion';
 import { useMemo } from 'react';
-import { ACH, dailyAwards, dayOf } from '@/games/kachuful/domain';
+import { ACH } from '@/games/kachuful/domain/achievements';
+import { dailyAwards } from '@/games/kachuful/domain/awards';
+import { dayOf } from '@/progression/zone';
 import { useApp } from '@/games/kachuful/state/store';
 import { useDeviceFacts, whoIs } from '@/games/kachuful/state/useFacts';
 import { achName } from '@/games/kachuful/strings/achievements';
 import { stagger } from '@/components/ui/stagger';
-import { t } from '@/strings';
+import { home as hubHome } from '@/strings/hub/home';
+
+const t = { hub: { home: hubHome } };
 
 /** Today's awards on this device as a row of small chips; nothing at all on a day without rounds. */
 export function TodayStrip({ className = '' }: { className?: string }) {

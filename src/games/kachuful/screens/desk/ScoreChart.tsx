@@ -1,10 +1,13 @@
 import { m, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { pts, type Game, type Round } from '@/games/kachuful/domain';
+import { pts } from '@/games/kachuful/domain/scoring';
+import { type Game, type Round } from '@/games/kachuful/domain/types';
 import { fmt } from '@/lib/format';
 import { EASE } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
 import { seatColor } from '@/theme/palette';
+
+const t = { desk: tDesk };
 
 const PAD = { l: 40, r: 16, t: 12, b: 28 };
 const STEPS = [10, 20, 40, 50, 100, 200, 250, 500, 1000];

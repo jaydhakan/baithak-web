@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { nightOf } from '@/games/kachuful/domain';
+import { nightOf } from '@/games/kachuful/domain/night';
 import { useApp } from '@/games/kachuful/state/store';
 import { useDeviceFacts, whoIs } from '@/games/kachuful/state/useFacts';
 import { Avatar } from '@/components/ui/Avatar';

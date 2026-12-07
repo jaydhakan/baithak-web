@@ -8,13 +8,9 @@ import {
   useRef,
   type ReactNode,
 } from 'react';
-import {
-  curRound,
-  doneRounds,
-  resultsState,
-  type Outcome,
-  type Phase,
-} from '@/games/kachuful/domain';
+import { curRound, doneRounds } from '@/games/kachuful/domain/rounds';
+import { resultsState } from '@/games/kachuful/domain/scoring';
+import { type Outcome, type Phase } from '@/games/kachuful/domain/types';
 import { feedback, HAPTIC, playCue } from '@/fx/feedback';
 import { vibrate } from '@/hooks/useHaptics';
 import { usePersistence } from '@/games/kachuful/hooks/usePersistence';
@@ -51,7 +47,7 @@ import { useHistorySync } from '@/hooks/useHistorySync';
 import { getSession, onSession, setSession as setSharedSession } from '@/sync/session';
 import { setSyncStatus } from '@/sync/status';
 import { messages } from '@/strings/messages';
-import type { Game, Trump } from '@/games/kachuful/domain';
+import type { Game, Trump } from '@/games/kachuful/domain/types';
 
 export interface Actions {
   go(screen: Screen, dir?: Dir): void;

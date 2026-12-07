@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import type { Game, Round } from '@/games/kachuful/domain';
+import type { Game, Round } from '@/games/kachuful/domain/types';
 
 const ChartBlock = lazy(() => import('@/games/kachuful/screens/desk/ScoreChart'));
 

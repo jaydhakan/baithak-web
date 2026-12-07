@@ -1,16 +1,15 @@
 import { animate, AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { COLORS, EMOJIS } from '@/people/avatars';
 import {
-  COLORS,
   cycleLen,
   DECK_OPTIONS,
-  EMOJIS,
   maxFor,
-  nameKey,
   playerCounts,
   type Decks,
-  type LengthMode,
-} from '@/games/kachuful/domain';
+} from '@/games/kachuful/domain/cards';
+import { nameKey } from '@/people/names';
+import { type LengthMode } from '@/games/kachuful/domain/types';
 import { scheduleCues, type CueRun } from '@/fx/sequence';
 import { hopDelay, hopsMs, spinCues } from '@/games/kachuful/sound/plans';
 import { circle, people, type Person } from '@/state/registry';
@@ -29,9 +28,15 @@ import { EASE, PRESS, PRESS_SM, SPRING, SPRING_POP } from '@/components/ui/motio
 import { stagger } from '@/components/ui/stagger';
 import { DeskPage, Eyebrow, GhostButton, Kbd, PageHead } from './DeskParts';
 import { useDeskKeys } from './useDeskKeys';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { desk as tDesk } from '@/strings/t/desk';
+import { setup as tSetup } from '@/strings/t/setup';
+import { table as tTable } from '@/strings/t/table';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
 import { Avatar, AvatarFill } from '@/components/ui/Avatar';
 import { seatColor } from '@/theme/palette';
+
+const t = { common: tCommon, desk: tDesk, setup: tSetup, table: tTable, hub: { sync2: hubSync2 } };
 
 // A seat's face fills its round button; the photo takes this layer's rounding.
 const FILL = 'absolute inset-0 grid place-items-center rounded-[inherit]';

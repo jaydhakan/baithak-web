@@ -1,17 +1,13 @@
-import {
-  bidOrder,
-  blockedReason,
-  curRound,
-  forbiddenFor,
-  resultsState,
-  sumBids,
-  tricksLeft,
-  type Blocked,
-  type Game,
-  type Outcome,
-} from '@/games/kachuful/domain';
+import { bidOrder, curRound } from '@/games/kachuful/domain/rounds';
+import { blockedReason, tricksLeft, type Blocked } from '@/games/kachuful/domain/tricks';
+import { forbiddenFor, sumBids } from '@/games/kachuful/domain/bidding';
+import { resultsState } from '@/games/kachuful/domain/scoring';
+import { type Game, type Outcome } from '@/games/kachuful/domain/types';
 import type { SeatMark } from '@/components/ui/Table';
-import { t } from '@/strings';
+import { bidding as tBidding } from '@/strings/t/bidding';
+import { results as tResults } from '@/strings/t/results';
+
+const t = { bidding: tBidding, results: tResults };
 
 /** Everything the bidding screens read off the current round; phone and large screen share it. */
 export function bidView(g: Game) {

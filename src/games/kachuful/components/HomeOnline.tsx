@@ -1,4 +1,4 @@
-import { ACH } from '@/games/kachuful/domain';
+import { ACH } from '@/games/kachuful/domain/achievements';
 import { crownLine, nightLine } from '@/components/progression/feedLine';
 import { whoIs } from '@/games/kachuful/state/useFacts';
 import { agoTxt } from '@/lib/format';
@@ -7,8 +7,15 @@ import { ep } from '@/sync/endpoints';
 import { newsworthy, type Activity } from '@/sync/types';
 import { useRemote } from '@/sync/useRemote';
 import { achName } from '@/games/kachuful/strings/achievements';
-import { t } from '@/strings';
+import { activity as hubActivity } from '@/strings/hub/activity';
+import { home as hubHome } from '@/strings/hub/home';
+import { leaderboard as hubLeaderboard } from '@/strings/hub/leaderboard';
+import { player as hubPlayer } from '@/strings/hub/player';
 import { Icon } from '@/components/ui/Icons';
+
+const t = {
+  hub: { activity: hubActivity, home: hubHome, leaderboard: hubLeaderboard, player: hubPlayer },
+};
 
 /** Signed in: my all-time rank and the latest activity, as small cards that open their screens. */
 export function HomeOnline({ className = '' }: { className?: string }) {

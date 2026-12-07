@@ -1,10 +1,16 @@
-import { doneRounds, pts, totals, type Game } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { pts, totals } from '@/games/kachuful/domain/scoring';
+import { type Game } from '@/games/kachuful/domain/types';
 import { fmt, sgnN, trunc } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
 import { SuitGlyph } from '@/components/ui/SuitGlyph';
-import { t } from '@/strings';
+import { sheets as tSheets } from '@/strings/t/sheets';
+import { table as tTable } from '@/strings/t/table';
+import { game as hubGame } from '@/strings/hub/game';
 import { Avatar } from '@/components/ui/Avatar';
 import { LazyChart } from '@/games/kachuful/components/LazyChart';
+
+const t = { sheets: tSheets, table: tTable, hub: { game: hubGame } };
 
 export function BoardBody() {
   const { state, actions } = useApp();

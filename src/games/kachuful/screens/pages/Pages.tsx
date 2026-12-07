@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react';
 import type { Route } from '@/games/kachuful/state/types';
 import { Page, Skeleton } from '@/components/ui/Page';
-import { AccountPage } from '@/platform/pages/AccountPage';
 import { ActivityPage } from './ActivityPage';
 import { AchievementsPage } from './AchievementsPage';
 import { EveryGameActivity, OtherGameAchievements } from './OtherGamePages';
@@ -19,13 +18,21 @@ import { PlayersPage } from './PlayersPage';
 import { LivePage, RecapPage } from './ViewerPages';
 import { WrappedPage } from './WrappedPage';
 import { NightPage } from './NightPage';
-import { t } from '@/strings';
+import { account as hubAccount } from '@/strings/hub/account';
+import { nav as hubNav } from '@/strings/hub/nav';
 import { wardrobe } from '@/strings/wardrobe';
 import { SLOTS, type Slot } from '@/wardrobe/types';
+
+const t = { hub: { account: hubAccount, nav: hubNav } };
 
 // Only admins open it, so its screens and strings stay out of everyone else's download.
 const AdminPage = lazy(() =>
   import('@/platform/pages/AdminPage').then((m) => ({ default: m.AdminPage })),
+);
+
+// Account settings: opened now and then, and the biggest page, so fetched when opened.
+const AccountPage = lazy(() =>
+  import('@/platform/pages/AccountPage').then((m) => ({ default: m.AccountPage })),
 );
 
 // The Wardrobe and the Bazaar carry the art and the shop: their own chunk, fetched when opened.
@@ -72,7 +79,11 @@ export default function Pages({ route }: { route: Route }) {
     case 'reset':
       return <ResetPage token={p.token ?? ''} />;
     case 'account':
-      return <AccountPage />;
+      return (
+        <Suspense fallback={<Waiting title={t.hub.account.title} />}>
+          <AccountPage />
+        </Suspense>
+      );
     case 'admin':
       return (
         <Suspense

@@ -1,6 +1,8 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useRef, type CSSProperties } from 'react';
-import { doneRounds, pts, totals, type Outcome } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { pts, totals } from '@/games/kachuful/domain/scoring';
+import { type Outcome } from '@/games/kachuful/domain/types';
 import { fmt, sgnN } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
 import { useRoundEdit } from '@/games/kachuful/hooks/useRoundEdit';
@@ -11,9 +13,15 @@ import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { Seg } from '@/components/ui/Seg';
 import { EASE, PRESS, PRESS_SM, SPRING, SPRING_SHEET } from '@/components/ui/motion';
 import { DeskPage, Eyebrow, GhostButton, Kbd, PageHead } from './DeskParts';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { desk as tDesk } from '@/strings/t/desk';
+import { results as tResults } from '@/strings/t/results';
+import { sheets as tSheets } from '@/strings/t/sheets';
+import { table as tTable } from '@/strings/t/table';
 import { Avatar } from '@/components/ui/Avatar';
 import { SeatName } from '@/games/kachuful/components/SeatName';
+
+const t = { common: tCommon, desk: tDesk, results: tResults, sheets: tSheets, table: tTable };
 
 /** The Edit-round side panel: same draft rules as the phone's Edit sheet (useRoundEdit). */
 function EditPanel({ i, onClose }: { i: number; onClose: () => void }) {

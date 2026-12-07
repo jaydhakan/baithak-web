@@ -1,13 +1,18 @@
 import { m } from 'framer-motion';
-import type { Outcome } from '@/games/kachuful/domain';
+import type { Outcome } from '@/games/kachuful/domain/types';
 import { useRoundEdit } from '@/games/kachuful/hooks/useRoundEdit';
 import { TR } from '@/theme/trumps';
 import { Dot } from '@/components/ui/Dot';
 import { Glass } from '@/components/ui/Glass';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { Seg } from '@/components/ui/Seg';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { results as tResults } from '@/strings/t/results';
+import { sheets as tSheets } from '@/strings/t/sheets';
+import { table as tTable } from '@/strings/t/table';
 import { PRESS_SM } from '@/components/ui/motion';
+
+const t = { common: tCommon, results: tResults, sheets: tSheets, table: tTable };
 
 export function EditBody({ i }: { i: number }) {
   const { g, r, od, bids, res, problem, step, mark, save } = useRoundEdit(i);

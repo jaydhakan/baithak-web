@@ -1,4 +1,5 @@
-import { chase, seasonMetric, type BoardRow, type Chase } from '@/games/kachuful/domain';
+import { chase, seasonMetric, type Chase } from '@/games/kachuful/domain/awards';
+import { type BoardRow } from '@/games/kachuful/domain/leaderboard';
 import { useApp } from '@/games/kachuful/state/store';
 import { useDeviceFacts } from '@/games/kachuful/state/useFacts';
 import { useProgressionEnv } from '@/games/kachuful/components/useProgressionEnv';
@@ -6,7 +7,9 @@ import { ProgressionScope } from '@/components/progression/env';
 import { AwardsPage as SharedAwards, type AwardsSlots } from '@/components/progression/AwardsPage';
 import { icon } from '@/components/ui/IconsMore';
 import { BoardList, fmtGap } from './LeaderboardPage';
-import { t } from '@/strings';
+import { awards as hubAwards } from '@/strings/hub/awards';
+
+const t = { hub: { awards: hubAwards } };
 
 const aw = t.hub.awards;
 

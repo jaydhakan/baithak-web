@@ -1,4 +1,4 @@
-import type { Game } from '@/games/kachuful/domain';
+import type { Game } from '@/games/kachuful/domain/types';
 import { hashUuid } from '@/lib/ids';
 
 export const CURRENT_SCHEMA = 4;

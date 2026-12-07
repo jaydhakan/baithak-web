@@ -1,4 +1,6 @@
-import { doneRounds, standings, type Game } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Game } from '@/games/kachuful/domain/types';
 import type { PodiumStanding } from '@/components/ui/Podium';
 import type { ShareCard } from '@/lib/shareImage';
 

@@ -1,5 +1,6 @@
 import { AnimatePresence, m } from 'framer-motion';
-import { pts, type Outcome } from '@/games/kachuful/domain';
+import { pts } from '@/games/kachuful/domain/scoring';
+import { type Outcome } from '@/games/kachuful/domain/types';
 import { sgnN } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
 import { IconButton } from '@/components/ui/IconButton';
@@ -11,10 +12,14 @@ import { SPRING } from '@/components/ui/motion';
 import { stagger } from '@/components/ui/stagger';
 import { RoundFrame } from './RoundFrame';
 import { resultsView, seatMarks } from './roundView';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { results as tResults } from '@/strings/t/results';
+import { table as tTable } from '@/strings/t/table';
 import { Avatar } from '@/components/ui/Avatar';
 import { SeatName } from '@/games/kachuful/components/SeatName';
 import { useHoldMoments } from '@/fx/moments';
+
+const t = { common: tCommon, results: tResults, table: tTable };
 
 export function Results() {
   // A bid or a result is being entered: big shows wait for the next pause (REWARDS-PLAN §13).

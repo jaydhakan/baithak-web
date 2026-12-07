@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import type { Earned, Facts } from '@/games/kachuful/domain';
+import type { Earned } from '@/progression/types';
+import type { Facts } from '@/games/kachuful/domain/timeline';
 import { useDeviceFacts } from '@/games/kachuful/state/useFacts';
 import { useLadderCounts } from '@/games/kachuful/components/useLadderCounts';
 import { useProgressionEnv } from '@/games/kachuful/components/useProgressionEnv';

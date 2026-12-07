@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { buildFacts, type Facts, type Game } from '@/games/kachuful/domain';
+import { buildFacts, type Facts } from '@/games/kachuful/domain/timeline';
+import { type Game } from '@/games/kachuful/domain/types';
 import { archive } from '@/state/archive';
 import { identify, resolveId } from '@/state/registry';
 import { useApp } from './store';

@@ -1,6 +1,8 @@
 import { AnimatePresence, m } from 'framer-motion';
 import { useEffect, useState, type ReactNode } from 'react';
-import { curRound, doneRounds, standings, type Game } from '@/games/kachuful/domain';
+import { curRound, doneRounds } from '@/games/kachuful/domain/rounds';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Game } from '@/games/kachuful/domain/types';
 import { dayLabel, timeLabel } from '@/lib/dates';
 import { fmt } from '@/lib/format';
 import { archive, scoredHere } from '@/state/archive';
@@ -17,8 +19,13 @@ import { Modal } from '@/components/ui/Modal';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { SPRING_POP } from '@/components/ui/motion';
 import { gameLine } from './HistoryPage';
-import { t } from '@/strings';
+import { table as tTable } from '@/strings/t/table';
+import { common as hubCommon } from '@/strings/hub/common';
+import { game as hubGame } from '@/strings/hub/game';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
 import { Avatar } from '@/components/ui/Avatar';
+
+const t = { table: tTable, hub: { common: hubCommon, game: hubGame, sync2: hubSync2 } };
 
 const gt = t.hub.game;
 

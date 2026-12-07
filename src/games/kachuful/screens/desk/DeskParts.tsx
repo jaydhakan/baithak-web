@@ -1,10 +1,12 @@
 import type { CSSProperties } from 'react';
-import type { Trump } from '@/games/kachuful/domain';
+import type { Trump } from '@/games/kachuful/domain/types';
 import { TR } from '@/theme/trumps';
 import { dpx } from '@/lib/tableGeometry';
 import { Avatar as UiAvatar, type Face } from '@/components/ui/Avatar';
-import { t } from '@/strings';
+import { suit as tSuit } from '@/strings/t/suit';
 import { HALO, onFelt } from '@/components/ui/SuitCenter';
+
+const t = { suit: tSuit };
 
 // Lifted to src/components/desk for every game's large-screen UI; re-exported so Kachuful's imports stay put.
 export {

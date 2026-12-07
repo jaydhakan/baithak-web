@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Facts } from '@/games/kachuful/domain';
+import type { Facts } from '@/games/kachuful/domain/timeline';
 import { progression } from '@/games/kachuful/progression';
 import { useApp } from '@/games/kachuful/state/store';
 import { whoIs } from '@/games/kachuful/state/useFacts';

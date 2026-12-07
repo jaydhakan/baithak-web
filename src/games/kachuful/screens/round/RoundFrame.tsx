@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Round } from '@/games/kachuful/domain';
+import type { Round } from '@/games/kachuful/domain/types';
 import { useApp } from '@/games/kachuful/state/store';
 import { IconButton } from '@/components/ui/IconButton';
 import { SyncDot } from '@/components/SyncDot';
@@ -7,7 +7,9 @@ import { Icon } from '@/components/ui/Icons';
 import { Scaffold } from '@/components/ui/Scaffold';
 import { SuitGlyph } from '@/components/ui/SuitGlyph';
 import { Ticker } from '@/components/ui/Ticker';
-import { t } from '@/strings';
+import { round as tRound } from '@/strings/t/round';
+
+const t = { round: tRound };
 
 interface RoundFrameProps {
   r: Round;

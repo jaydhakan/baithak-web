@@ -4,6 +4,7 @@ import { demoGame, type Game } from '@/games/kachuful/domain';
 import { App } from '@/App';
 // The shell and the pages it opens are lazy chunks; loaded up front so transforming them can't outlast a findBy.
 import '@/games/kachuful/components/PhoneShell';
+import '@/test/kachufulChunks';
 import '@/games/kachuful/screens/pages/Pages';
 import { archive, archiveGame } from '@/state/archive';
 import { KEYS } from '@/state/persistence';

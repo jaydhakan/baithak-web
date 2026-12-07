@@ -1,9 +1,9 @@
 import { useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { crownBeat, useCrownTakeover } from '@/components/crowns/CrownTakeover';
-import { useMedals } from '@/games/kachuful/state/medals';
+import { useMedals } from '@/games/kachuful/state/medalsContext';
 import { playOnce } from '@/games/kachuful/sound/once';
-import type { Game } from '@/games/kachuful/domain';
+import type { Game } from '@/games/kachuful/domain/types';
 
 /** "Naya Badshah!" at the end of a fresh game where gold changed hands (REWARDS-PLAN §6.7). */
 export const useMedalTakeover = (g: Game, fresh: boolean, afterMs: number) =>

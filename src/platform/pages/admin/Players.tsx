@@ -13,8 +13,18 @@ import { Seg } from '@/components/ui/Seg';
 import { Sheet } from '@/components/ui/Sheet';
 import { stagger } from '@/components/ui/stagger';
 import { authError } from '../AuthPages';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { setup as tSetup } from '@/strings/t/setup';
+import { account as hubAccount } from '@/strings/hub/account';
+import { people as hubPeople } from '@/strings/hub/people';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
 import { ad, adminError, allPlayers, Chevron, useLoad } from './shared';
+
+const t = {
+  common: tCommon,
+  setup: tSetup,
+  hub: { account: hubAccount, people: hubPeople, sync2: hubSync2 },
+};
 
 const names = (p: Player) => [p.displayName, ...(p.aliases ?? []).map((a) => a.displayName)];
 const others = (p: Player) => names(p).slice(1);

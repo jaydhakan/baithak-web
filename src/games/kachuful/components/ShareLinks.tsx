@@ -1,6 +1,6 @@
 import { m, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
-import { doneRounds } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
 import { dayLabel, timeLabel } from '@/lib/dates';
 import type { LinkResp } from '@/sync/types';
 import { ToggleTrack } from '@/components/ui/Toggle';
@@ -10,7 +10,9 @@ import { useApp } from '@/games/kachuful/state/store';
 import { useArchive } from '@/state/useArchive';
 import { ep } from '@/sync/endpoints';
 import { authError } from '@/platform/pages/AuthPages';
-import { t } from '@/strings';
+import { share as hubShare } from '@/strings/hub/share';
+
+const t = { hub: { share: hubShare } };
 
 const x = t.hub.share;
 type Kind = 'live' | 'recap';

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import { CrownName } from '@/components/crowns/CrownName';
-import { useMedals } from '@/games/kachuful/state/medals';
+import { useMedals } from '@/games/kachuful/state/medalsContext';
 
 /**
  * A seated player's name with their month's medal, if they hold one (REWARDS-PLAN §6.7). `chase` adds the

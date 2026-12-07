@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
-import { pts, type Game, type Outcome } from '@/games/kachuful/domain';
+import { pts } from '@/games/kachuful/domain/scoring';
+import { type Game, type Outcome } from '@/games/kachuful/domain/types';
 import { useApp } from '@/games/kachuful/state/store';
 import { Icon } from '@/components/ui/Icons';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
@@ -8,9 +9,13 @@ import { SPRING } from '@/components/ui/motion';
 import { stagger } from '@/components/ui/stagger';
 import { resultsView } from '@/games/kachuful/screens/round/roundView';
 import { Delta, Kbd } from './DeskParts';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
+import { results as tResults } from '@/strings/t/results';
+import { table as tTable } from '@/strings/t/table';
 import { Avatar } from '@/components/ui/Avatar';
 import { SeatName } from '@/games/kachuful/components/SeatName';
+
+const t = { desk: tDesk, results: tResults, table: tTable };
 
 /** A tick or cross, with its word once the row has room; the word always names the button for assistive tech. */
 const mark = (icon: string, word: string) => (

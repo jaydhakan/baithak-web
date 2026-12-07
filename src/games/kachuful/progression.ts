@@ -1,22 +1,23 @@
+import { ACHIEVEMENTS, LADDERS, ladderCounts } from '@/games/kachuful/domain/achievements';
+import { deviceAchievements } from '@/games/kachuful/domain/giant';
 import {
-  ACHIEVEMENTS,
-  deviceAchievements,
   dailyAwards,
-  LADDERS,
-  ladderCounts,
   playedMonths,
   season,
   SEASON_MIN_ROUNDS,
   seasonMetric,
-  type Award,
-  type Facts,
-} from '@/games/kachuful/domain';
+} from '@/games/kachuful/domain/awards';
+import { type Award } from '@/progression/types';
+import { type Facts } from '@/games/kachuful/domain/timeline';
 import type { GameProgression } from '@/progression/registry';
 import type { SeasonResult } from '@/progression/types';
 import { achievements } from '@/games/kachuful/strings/achievements';
 import { fmt, sgnN } from '@/lib/format';
 import { pct } from '@/components/ui/Stats';
-import { t } from '@/strings';
+import { ach as hubAch } from '@/strings/hub/ach';
+import { awards as hubAwards } from '@/strings/hub/awards';
+
+const t = { hub: { ach: hubAch, awards: hubAwards } };
 
 const PLACES = new Set(['season_champion', 'season_runner_up', 'season_third']);
 

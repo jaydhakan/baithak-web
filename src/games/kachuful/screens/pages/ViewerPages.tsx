@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { doneRounds, gameStats, type Game } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { gameStats } from '@/games/kachuful/domain/stats';
+import { type Game } from '@/games/kachuful/domain/types';
 import { sgnN } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
 import { ApiError } from '@/sync/api';
@@ -11,11 +13,16 @@ import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { BoardTable } from '@/games/kachuful/sheets/BoardBody';
 import { ChartLegend, ScoreChart } from '@/games/kachuful/screens/desk/ScoreChart';
 import { achName } from '@/games/kachuful/strings/achievements';
-import { ACH } from '@/games/kachuful/domain';
-import { t } from '@/strings';
+import { ACH } from '@/games/kachuful/domain/achievements';
+import { winner as tWinner } from '@/strings/t/winner';
+import { game as hubGame } from '@/strings/hub/game';
+import { live as hubLive } from '@/strings/hub/live';
+import { recap as hubRecap } from '@/strings/hub/recap';
 import { icon } from '@/components/ui/IconsMore';
 import { gameLine } from './HistoryPage';
 import { LiveStandings, withPhotos } from './LivePage';
+
+const t = { winner: tWinner, hub: { game: hubGame, live: hubLive, recap: hubRecap } };
 
 export { LivePage } from './LivePage';
 

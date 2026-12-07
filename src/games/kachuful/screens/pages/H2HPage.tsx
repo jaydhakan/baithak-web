@@ -1,6 +1,7 @@
 import { m, useReducedMotion } from 'framer-motion';
 import { useMemo } from 'react';
-import { headToHead, type Facts } from '@/games/kachuful/domain';
+import { headToHead } from '@/games/kachuful/domain/profile';
+import { type Facts } from '@/games/kachuful/domain/timeline';
 import { dayLabel } from '@/lib/dates';
 import { fmt } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
@@ -10,9 +11,11 @@ import { SPRING_POP } from '@/components/ui/motion';
 import { ep } from '@/sync/endpoints';
 import { useRemote } from '@/sync/useRemote';
 import type { GameSummary } from '@/sync/types';
-import { t } from '@/strings';
+import { h2h as hubH2h } from '@/strings/hub/h2h';
 import { AvatarFill } from '@/components/ui/Avatar';
 import { seatColor } from '@/theme/palette';
+
+const t = { hub: { h2h: hubH2h } };
 
 const h = t.hub.h2h;
 

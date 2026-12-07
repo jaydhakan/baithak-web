@@ -1,13 +1,16 @@
 import { m } from 'framer-motion';
-import { curRound, roundAt, totalRounds } from '@/games/kachuful/domain';
+import { curRound, roundAt, totalRounds } from '@/games/kachuful/domain/rounds';
 import { useApp } from '@/games/kachuful/state/store';
 import { TR } from '@/theme/trumps';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { stagger } from '@/components/ui/stagger';
 import { Drawer } from './Drawer';
 import { GhostButton, Kbd } from './DeskParts';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { desk as tDesk } from '@/strings/t/desk';
 import { TrumpMark } from '@/components/ui/TrumpMark';
+
+const t = { common: tCommon, desk: tDesk };
 
 export function UpcomingDrawer() {
   const { state, actions } = useApp();

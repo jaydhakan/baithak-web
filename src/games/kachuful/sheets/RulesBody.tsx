@@ -1,5 +1,5 @@
 import { rulesItems } from '@/games/kachuful/strings/rules';
-import type { Game } from '@/games/kachuful/domain';
+import type { Game } from '@/games/kachuful/domain/types';
 
 export function RulesBody({ game }: { game: Game }) {
   const items = rulesItems(game.direction);

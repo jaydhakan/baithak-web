@@ -1,6 +1,8 @@
 import { useFxPrefs } from '@/fx/prefs';
-import { doneRounds, pickIndex, type Game, type Round } from '@/games/kachuful/domain';
-import { useMedals } from '@/games/kachuful/state/medals';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { pickIndex } from '@/progression/banter';
+import { type Game, type Round } from '@/games/kachuful/domain/types';
+import { useMedals } from '@/games/kachuful/state/medalsContext';
 import { poolFor } from '@/games/kachuful/strings/banter';
 
 export { BanterLine } from '@/components/crowns/BanterLine';

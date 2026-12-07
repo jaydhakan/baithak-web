@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { App } from './App';
 // The shell and the sheets it opens are lazy chunks; loaded up front so transforming them can't outlast a findBy.
 import './games/kachuful/components/PhoneShell';
+import '@/test/kachufulChunks';
 import './games/kachuful/sheets/AddPlayerBody';
 import { KEYS } from './state/persistence';
 import fixture from '@/games/kachuful/state/__fixtures__/prototype-save.json';

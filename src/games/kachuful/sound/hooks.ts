@@ -3,14 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { CEREMONY_GAP_MS, revealPlan } from '@/components/ui/podiumReveal';
 import { playCue } from '@/fx/feedback';
 import { podiumCues } from '@/fx/podiumCues';
-import {
-  bidOrder,
-  doneRounds,
-  standings,
-  type Game,
-  type Outcome,
-  type Round,
-} from '@/games/kachuful/domain';
+import { bidOrder, doneRounds } from '@/games/kachuful/domain/rounds';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Game, type Outcome, type Round } from '@/games/kachuful/domain/types';
 import { soleMiss } from '@/games/kachuful/screens/round/Summary';
 import { playOnce } from './once';
 import { liveCue } from './plans';

@@ -1,7 +1,12 @@
 import { useState } from 'react';
-import { bidOrder, resultsProblem, type Outcome } from '@/games/kachuful/domain';
+import { bidOrder } from '@/games/kachuful/domain/rounds';
+import { resultsProblem } from '@/games/kachuful/domain/tricks';
+import { type Outcome } from '@/games/kachuful/domain/types';
 import { useApp } from '@/games/kachuful/state/store';
-import { t } from '@/strings';
+import { results as tResults } from '@/strings/t/results';
+import { sheets as tSheets } from '@/strings/t/sheets';
+
+const t = { results: tResults, sheets: tSheets };
 
 /** Draft bids and results for editing a finished round, checked by the same rules as when it was entered. */
 export function useRoundEdit(i: number) {

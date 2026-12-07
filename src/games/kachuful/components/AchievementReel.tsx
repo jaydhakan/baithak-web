@@ -1,23 +1,21 @@
 import { useMemo } from 'react';
-import {
-  ACH,
-  ACHIEVEMENTS,
-  deviceAchievements,
-  LADDERS,
-  pidOf,
-  type Earned,
-  type Facts,
-  type Game,
-} from '@/games/kachuful/domain';
+import { ACH, ACHIEVEMENTS, LADDERS } from '@/games/kachuful/domain/achievements';
+import { deviceAchievements } from '@/games/kachuful/domain/giant';
+import { pidOf } from '@/people/pid';
+import { type Earned } from '@/progression/types';
+import { type Facts } from '@/games/kachuful/domain/timeline';
+import { type Game } from '@/games/kachuful/domain/types';
 import { levelUps, reelOrder, type LevelUp as KitLevelUp } from '@/progression/reel';
 import { useDeviceFacts, whoIs } from '@/games/kachuful/state/useFacts';
 import { achievements } from '@/games/kachuful/strings/achievements';
 import type { CatalogueView } from '@/progression/catalogue';
-import { t } from '@/strings';
+import { ach as hubAch } from '@/strings/hub/ach';
 import {
   AchievementReel as SharedReel,
   LevelUps as SharedLevelUps,
 } from '@/components/progression/AchievementReel';
+
+const t = { hub: { ach: hubAch } };
 
 // The catalogue alone, not the whole progression: the large screen loads the winner with its first screens.
 const CAT: CatalogueView = {

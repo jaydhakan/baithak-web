@@ -1,11 +1,14 @@
-import { ACH, nearestLevel } from '@/games/kachuful/domain';
+import { ACH, nearestLevel } from '@/games/kachuful/domain/achievements';
 import { useApp } from '@/games/kachuful/state/store';
 import { useDeviceFacts } from '@/games/kachuful/state/useFacts';
 import { achName } from '@/games/kachuful/strings/achievements';
-import { t } from '@/strings';
+import { ach as hubAch } from '@/strings/hub/ach';
+import { home as hubHome } from '@/strings/hub/home';
 import { Progress } from '@/components/ui/Stats';
 import { Icon } from '@/components/ui/Icons';
 import { useLadderCounts } from './useLadderCounts';
+
+const t = { hub: { ach: hubAch, home: hubHome } };
 
 /** Signed in: the next level I'm closest to (at least half way), opening my achievements. */
 export function AlmostThere({ className = '' }: { className?: string }) {

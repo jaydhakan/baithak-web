@@ -1,8 +1,10 @@
-import { doneRounds } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
 import { useApp } from '@/games/kachuful/state/store';
 import type { ModalKind } from '@/games/kachuful/state/types';
 import { Modal } from '@/components/ui/Modal';
-import { t } from '@/strings';
+import { modals as tModals } from '@/strings/t/modals';
+
+const t = { modals: tModals };
 
 const COPY: Record<ModalKind, { text: string; ok: string }> = t.modals;
 

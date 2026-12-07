@@ -1,5 +1,5 @@
 import { COLORS, emailKey, nameKey, pidOf, tidyName, type Player, type Seat } from '@/people';
-import type { Game } from '@/games/kachuful/domain';
+import type { Game } from '@/games/kachuful/domain/types';
 import { uuid } from '@/lib/ids';
 import { archive, type GameRec, type KtGameRec, type PlayerRec, type SpGameRec } from './archive';
 import { KEYS, storage } from './persistence';

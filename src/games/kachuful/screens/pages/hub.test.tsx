@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { App } from '@/App';
 // The shell and the pages it opens are lazy chunks; loaded up front so transforming them can't outlast a findBy.
 import '@/games/kachuful/components/PhoneShell';
+import '@/test/kachufulChunks';
 import '@/games/kachuful/screens/pages/Pages';
 import { kitGame, rows } from '@/games/kachuful/domain/__fixtures__/kit';
 import { archive, archiveGame } from '@/state/archive';

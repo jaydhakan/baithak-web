@@ -1,18 +1,15 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useState, type ReactNode } from 'react';
-import {
-  customRange,
-  rangeFor,
-  type Metric,
-  type Range,
-  type RangeKind,
-} from '@/games/kachuful/domain';
+import { customRange, rangeFor, type Range, type RangeKind } from '@/games/kachuful/domain/ranges';
+import { type Metric } from '@/games/kachuful/domain/leaderboard';
 import { shortDay } from '@/lib/dates';
 import { Icon } from './Icons';
 import { Sheet } from './Sheet';
 import { DateRangePicker } from './DateRangePicker';
 import { EASE, PRESS, SPRING } from './motion';
-import { t } from '@/strings';
+import { stats as hubStats } from '@/strings/hub/stats';
+
+const t = { hub: { stats: hubStats } };
 
 const s = t.hub.stats;
 

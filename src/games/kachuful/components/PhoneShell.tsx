@@ -12,7 +12,7 @@ import {
   warmNext,
   Winner,
 } from '@/games/kachuful/chunks';
-import { curRound } from '@/games/kachuful/domain';
+import { curRound } from '@/games/kachuful/domain/rounds';
 import { useApp } from '@/games/kachuful/state/store';
 import { useVisualViewport } from '@/hooks/useVisualViewport';
 import { useServiceWorker } from '@/hooks/useServiceWorker';

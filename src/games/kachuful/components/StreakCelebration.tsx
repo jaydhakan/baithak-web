@@ -1,15 +1,18 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import type { StreakKind } from '@/games/kachuful/domain';
+import type { StreakKind } from '@/games/kachuful/domain/streaks';
 import { useApp } from '@/games/kachuful/state/store';
 import { vibrate } from '@/hooks/useHaptics';
-import { curRound, STREAK_STEPS } from '@/games/kachuful/domain';
+import { curRound } from '@/games/kachuful/domain/rounds';
+import { STREAK_STEPS } from '@/games/kachuful/domain/streaks';
 import { playOnce } from '@/games/kachuful/sound/once';
 import { streakCues } from '@/games/kachuful/sound/plans';
 import { palette } from '@/theme/palette';
 import { EASE } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { streak as tStreak } from '@/strings/t/streak';
 import { Avatar } from '@/components/ui/Avatar';
+
+const t = { streak: tStreak };
 
 const LOOK: Record<StreakKind, { color: string; bits: string[] }> = {
   hot: { color: palette['accent-diamonds'], bits: ['🔥', '✨', '🔥', '⭐'] },

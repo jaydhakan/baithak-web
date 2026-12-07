@@ -2,6 +2,7 @@
 import { defineConfig, type Plugin, type ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { existsSync, readFileSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -230,7 +231,27 @@ const OTHERS = [LANDING, SP, ISH];
 type Graph = {
   getModuleInfo(id: string): { isEntry: boolean; importers: readonly string[] } | null;
 };
-/** What loads a module through static imports: the shells, the other pages' roots, and 'entry' if the entry does. */
+const REEXPORT = /^\s*export\s+(type\s+)?(\*|\*\s+as\s+\w+|\{[^}]*\})\s+from\s+['"][^'"]+['"]\s*$/;
+const barrels = new Map<string, boolean>();
+/** A module that only re-exports (a barrel): importing it says nothing about which of its modules are used. */
+const isBarrel = (id: string) => {
+  let b = barrels.get(id);
+  if (b === undefined) {
+    const src = existsSync(id) ? readFileSync(id, 'utf8') : '';
+    b =
+      !!src &&
+      src
+        .replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')
+        .split(';')
+        .every((s) => !s.trim() || REEXPORT.test(s));
+    barrels.set(id, b);
+  }
+  return b;
+};
+/**
+ * What loads a module through static imports: the shells, the other pages' roots, and 'entry' if the entry does. Not
+ * through barrels, which import every module they name; the bundler places those by what is really used.
+ */
 const loadedBy = (id: string, g: Graph, seen = new Set<string>()): string[] => {
   const root = [...SHELLS, ...OTHERS].find((s) => id.endsWith(s));
   if (root) return [root];
@@ -239,7 +260,7 @@ const loadedBy = (id: string, g: Graph, seen = new Set<string>()): string[] => {
   const info = g.getModuleInfo(id);
   return [
     ...(info?.isEntry ? ['entry'] : []),
-    ...(info?.importers ?? []).flatMap((i) => loadedBy(i, g, seen)),
+    ...(info?.importers ?? []).filter((i) => !isBarrel(i)).flatMap((i) => loadedBy(i, g, seen)),
   ];
 };
 /**

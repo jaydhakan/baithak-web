@@ -1,6 +1,9 @@
 /** The API's shapes as built. Times are epoch ms, ids UUID strings. */
 import type { Direction, Look } from '@/people';
-import type { Decks, Game, Night, Trump, Wrapped } from '@/games/kachuful/domain';
+import type { Decks } from '@/games/kachuful/domain/cards';
+import type { Game, Trump } from '@/games/kachuful/domain/types';
+import type { Night } from '@/games/kachuful/domain/night';
+import type { Wrapped } from '@/games/kachuful/domain/awards';
 import type { GameId } from '@/platform/route';
 
 export type Role = 'admin' | 'member';

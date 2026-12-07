@@ -31,6 +31,23 @@ export const ConfirmModal = preloadable<ComponentProps<typeof ConfirmModalT>>(()
 export const RepairSaveModal = preloadable<object>(() =>
   import('./components/RepairSaveModal').then((m) => ({ default: m.RepairSaveModal })),
 );
+// Home's account strips: lazy, each behind its own Suspense (nothing shows while it loads).
+type Strip = { className?: string };
+const strips = () => import('./components/homeStrips');
+export const AlmostThere = preloadable<Strip>(() =>
+  strips().then((m) => ({ default: m.AlmostThere })),
+);
+export const HomeOnline = preloadable<Strip>(() =>
+  strips().then((m) => ({ default: m.HomeOnline })),
+);
+export const HomeOnlineStrip = preloadable<Strip>(() =>
+  strips().then((m) => ({ default: m.HomeOnlineStrip })),
+);
+export const TodayStrip = preloadable<Strip>(() =>
+  strips().then((m) => ({ default: m.TodayStrip })),
+);
+// The rules that compute the table's medals (state/medalsContext.tsx), needed only at the table.
+export const MedalsLive = preloadable(() => import('./state/MedalsLive'));
 // The large screen's round, summary and winner in one chunk, and its scoreboard and upcoming drawers.
 export const DeskRound = preloadable(() => import('./screens/desk/DeskRound'));
 export const DeskScoreboard = preloadable<object>(() =>
@@ -52,8 +69,8 @@ export function prepare(search: string) {
     big ? DeskShell : PhoneShell,
     ...(PAGE_KEYS.some((k) => q.has(k)) ? [Pages] : []),
     ...(saved === 'setup' ? [big ? DeskSetup : Setup] : []),
-    ...(saved === 'round' ? [big ? DeskRound : PhoneRound] : []),
-    ...(saved === 'winner' ? [big ? DeskRound : Winner] : []),
+    ...(saved === 'round' ? [big ? DeskRound : PhoneRound, MedalsLive] : []),
+    ...(saved === 'winner' ? [big ? DeskRound : Winner, MedalsLive] : []),
   );
 }
 
@@ -63,6 +80,7 @@ export const warmNext = (big: boolean) =>
     ? Promise.resolve()
     : preloadAll(
         Pages,
+        MedalsLive,
         RoundStart,
         SheetHost,
         ConfirmModal,

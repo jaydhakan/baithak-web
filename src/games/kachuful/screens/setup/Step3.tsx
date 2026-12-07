@@ -12,7 +12,8 @@ import { scheduleCues, type CueRun } from '@/fx/sequence';
 import { vibrate } from '@/hooks/useHaptics';
 import { spinCues } from '@/games/kachuful/sound/plans';
 import { useSeatDrag } from '@/components/seating/useSeatDrag';
-import { cycleLen, maxFor, type LengthMode } from '@/games/kachuful/domain';
+import { cycleLen, maxFor } from '@/games/kachuful/domain/cards';
+import { type LengthMode } from '@/games/kachuful/domain/types';
 import {
   DEALS_PILL,
   SMALL_CHIP,
@@ -38,8 +39,12 @@ import { EASE, PRESS } from '@/components/ui/motion';
 import { SetupFrame, TableSlot } from './SetupFrame';
 import { useSetup } from './useSetup';
 import { useApp } from '@/games/kachuful/state/store';
-import { t } from '@/strings';
+import { setup as tSetup } from '@/strings/t/setup';
+import { table as tTable } from '@/strings/t/table';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
 import { Icon } from '@/components/ui/Icons';
+
+const t = { setup: tSetup, table: tTable, hub: { sync2: hubSync2 } };
 
 /** The dealer token's two laps, in seconds; the spin's sounds are timed from it. */
 const SPIN_S = 1.5;

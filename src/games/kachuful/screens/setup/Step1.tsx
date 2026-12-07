@@ -1,12 +1,6 @@
 import { AnimatePresence, m } from 'framer-motion';
-import {
-  COLORS,
-  DECK_OPTIONS,
-  EMOJIS,
-  maxFor,
-  playerCounts,
-  type Decks,
-} from '@/games/kachuful/domain';
+import { COLORS, EMOJIS } from '@/people/avatars';
+import { DECK_OPTIONS, maxFor, playerCounts, type Decks } from '@/games/kachuful/domain/cards';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { useRovingFocus } from '@/hooks/useRovingFocus';
 import { Seg } from '@/components/ui/Seg';
@@ -16,8 +10,11 @@ import { stagger } from '@/components/ui/stagger';
 import { PREVIEW_SCALE } from '@/lib/tableGeometry';
 import { SetupFrame, TableSlot } from './SetupFrame';
 import { useSetup } from './useSetup';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { setup as tSetup } from '@/strings/t/setup';
 import { useState, type ReactNode } from 'react';
+
+const t = { common: tCommon, setup: tSetup };
 
 export function Step1() {
   const { su, actions } = useSetup();

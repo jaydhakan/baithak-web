@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import type { Direction, RoundOrder } from '@/games/kachuful/domain';
+import type { Direction } from '@/people/types';
+import type { RoundOrder } from '@/games/kachuful/domain/types';
 import { Icon } from '@/components/ui/Icons';
 
 /** The How-to-play text. */

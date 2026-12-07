@@ -1,5 +1,8 @@
 import { m, useReducedMotion } from 'framer-motion';
-import { curRound, doneRounds, playerCounts, standings } from '@/games/kachuful/domain';
+import { Suspense } from 'react';
+import { curRound, doneRounds } from '@/games/kachuful/domain/rounds';
+import { playerCounts } from '@/games/kachuful/domain/cards';
+import { standings } from '@/games/kachuful/domain/standings';
 import { agoTxt, sgnN } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
 import { useDeskKeys } from './useDeskKeys';
@@ -9,12 +12,14 @@ import { Table } from '@/components/ui/Table';
 import { EASE } from '@/components/ui/motion';
 import { stagger } from '@/components/ui/stagger';
 import { DeskPage, Eyebrow, Kbd } from './DeskParts';
-import { TodayStrip } from '@/games/kachuful/components/TodayStrip';
-import { HomeOnline } from '@/games/kachuful/components/HomeOnline';
-import { AlmostThere } from '@/games/kachuful/components/AlmostThere';
 import { ContinueCard } from '@/games/kachuful/components/ContinueCard';
-import { t } from '@/strings';
+import { AlmostThere, HomeOnline, TodayStrip } from '@/games/kachuful/chunks';
+import { appName as tAppName } from '@/strings/t/app';
+import { desk as tDesk } from '@/strings/t/desk';
+import { home as tHome } from '@/strings/t/home';
 import { Avatar } from '@/components/ui/Avatar';
+
+const t = { appName: tAppName, desk: tDesk, home: tHome };
 
 const SUITS = [
   { s: '♠', red: false, at: 'left-[2%] top-[2%]', d: 0 },
@@ -91,9 +96,11 @@ export function DeskHome() {
             ))}
           </m.ul>
           <ContinueCard className="max-w-[32.5rem]" />
-          <TodayStrip className="max-w-[32.5rem]" />
-          <HomeOnline className="max-w-[32.5rem]" />
-          <AlmostThere className="max-w-[32.5rem]" />
+          <Suspense fallback={null}>
+            <TodayStrip className="max-w-[32.5rem]" />
+            <HomeOnline className="max-w-[32.5rem]" />
+            <AlmostThere className="max-w-[32.5rem]" />
+          </Suspense>
         </section>
         <m.section
           initial={{ opacity: 0, y: 30, scale: 0.97 }}

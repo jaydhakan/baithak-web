@@ -1,15 +1,9 @@
 import { AnimatePresence, m } from 'framer-motion';
 import { useMemo } from 'react';
-import {
-  bidOrder,
-  currentStreaks,
-  curRound,
-  doneRounds,
-  pts,
-  roundAt,
-  standings,
-  totals,
-} from '@/games/kachuful/domain';
+import { bidOrder, curRound, doneRounds, roundAt } from '@/games/kachuful/domain/rounds';
+import { currentStreaks } from '@/games/kachuful/domain/streaks';
+import { pts, totals } from '@/games/kachuful/domain/scoring';
+import { standings } from '@/games/kachuful/domain/standings';
 import { resultsInBidOrder } from '@/games/kachuful/sound/hooks';
 import { useApp } from '@/games/kachuful/state/store';
 import { useDeskKeys } from './useDeskKeys';
@@ -32,11 +26,14 @@ import {
 import { ComingUp } from './ComingUp';
 import { DeskPage, Delta, Eyebrow, GhostButton, Kbd, PageHead, rankTone } from './DeskParts';
 import { ChartLegend, ScoreChart } from './ScoreChart';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
+import { summary as tSummary } from '@/strings/t/summary';
 import { Avatar } from '@/components/ui/Avatar';
 import { SeatName } from '@/games/kachuful/components/SeatName';
 import { AvatarState, moodOf } from '@/components/ui/AvatarState';
 import { BanterLine, useRoundBanter } from '@/games/kachuful/components/BanterLine';
+
+const t = { desk: tDesk, summary: tSummary };
 
 /** After a round: the standings move into place, the totals count up, and the next round is laid out on the right. */
 export function DeskSummary() {

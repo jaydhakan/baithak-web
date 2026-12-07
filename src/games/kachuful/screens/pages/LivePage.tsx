@@ -1,13 +1,10 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  curRound,
-  doneRounds,
-  lastRoundMoments,
-  standings,
-  type Game,
-  type Player,
-} from '@/games/kachuful/domain';
+import { curRound, doneRounds } from '@/games/kachuful/domain/rounds';
+import { lastRoundMoments } from '@/games/kachuful/domain/achievements';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Game } from '@/games/kachuful/domain/types';
+import { type Player } from '@/people/types';
 import { agoTxt, fmt } from '@/lib/format';
 import { playCue } from '@/fx/feedback';
 import { useLiveSound } from '@/games/kachuful/sound/hooks';
@@ -34,9 +31,14 @@ import {
   WatchersPill,
 } from '@/games/kachuful/components/LiveReactions';
 import { achName } from '@/games/kachuful/strings/achievements';
-import { ACH } from '@/games/kachuful/domain';
+import { ACH } from '@/games/kachuful/domain/achievements';
 import { gameLine } from './HistoryPage';
-import { t } from '@/strings';
+import { table as tTable } from '@/strings/t/table';
+import { common as hubCommon } from '@/strings/hub/common';
+import { game as hubGame } from '@/strings/hub/game';
+import { live as hubLive } from '@/strings/hub/live';
+
+const t = { table: tTable, hub: { common: hubCommon, game: hubGame, live: hubLive } };
 
 const lv = t.hub.live;
 const QUIET_MS = 2 * 60e3;

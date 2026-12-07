@@ -12,9 +12,13 @@ const walk = (dir: string): string[] =>
     const p = path.join(dir, f);
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
-// Not the dev-only moments lab, which imports each game's sheet itself.
+// Not the dev-only moments lab, which imports each game's sheet itself, nor the test helpers.
 const files = walk(src).filter(
-  (f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f) && !f.includes(path.join('fx', 'lab')),
+  (f) =>
+    /\.tsx?$/.test(f) &&
+    !/\.test\.tsx?$/.test(f) &&
+    !f.includes(path.join('fx', 'lab')) &&
+    !f.startsWith(path.join(src, 'test')),
 );
 const resolve = (from: string, spec: string) => {
   const base = spec.startsWith('@/')

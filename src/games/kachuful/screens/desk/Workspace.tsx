@@ -1,6 +1,7 @@
 import { AnimatePresence, m, useIsPresent, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { roundAt, sumBids } from '@/games/kachuful/domain';
+import { roundAt } from '@/games/kachuful/domain/rounds';
+import { sumBids } from '@/games/kachuful/domain/bidding';
 import { useApp } from '@/games/kachuful/state/store';
 import { useDeskKeys } from './useDeskKeys';
 import { Icon } from '@/components/ui/Icons';
@@ -14,9 +15,13 @@ import { PlayPane } from './PlayPane';
 import { ResultsPane } from './ResultsPane';
 import { ScorePanel } from './ScorePanel';
 import { StepTracker, type Step } from './StepTracker';
-import { t } from '@/strings';
+import { deal as tDeal } from '@/strings/t/deal';
+import { desk as tDesk } from '@/strings/t/desk';
+import { play as tPlay } from '@/strings/t/play';
 import { playCue } from '@/fx/feedback';
 import { useBidFlight } from '@/components/ui/BidFlight';
+
+const t = { deal: tDeal, desk: tDesk, play: tPlay };
 
 // One DOM tree for every layout: grid areas move, nothing remounts. Upright: table, score strip, action pane.
 // On its side: table and scores left, action pane right. Desktop: table, action pane, scores.

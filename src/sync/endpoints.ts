@@ -52,7 +52,7 @@ import type {
   SavedLook,
   WardrobeResp,
 } from './types';
-import type { Metric } from '@/games/kachuful/domain';
+import type { Metric } from '@/games/kachuful/domain/leaderboard';
 import type { GameId } from '@/platform/route';
 
 export type PlayerEdit = Partial<

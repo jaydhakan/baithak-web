@@ -1,4 +1,5 @@
-import { curRound, type Game } from '@/games/kachuful/domain';
+import { curRound } from '@/games/kachuful/domain/rounds';
+import { type Game } from '@/games/kachuful/domain/types';
 import { archive, type GameRec } from '@/state/archive';
 import type { GameSummary } from '@/sync/types';
 

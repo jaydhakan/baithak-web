@@ -59,6 +59,25 @@ export default tseslint.config(
     },
   },
   {
+    // Through a barrel, the bundler counts every module it names as used, so a first load carries all of them.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/**/*.test.{ts,tsx}', 'src/test/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@/games/kachuful/domain',
+              message:
+                'Import from the module that defines it, e.g. @/games/kachuful/domain/rounds.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['tools/**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },

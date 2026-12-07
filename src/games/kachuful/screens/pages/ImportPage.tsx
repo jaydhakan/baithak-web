@@ -1,13 +1,7 @@
 import { m } from 'framer-motion';
 import { useMemo, useState } from 'react';
-import {
-  doneRounds,
-  emailKey,
-  emailOk,
-  nameKey,
-  NAME_MAX,
-  tidyName,
-} from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { emailKey, emailOk, nameKey, NAME_MAX, tidyName } from '@/people/names';
 import { dayLabel } from '@/lib/dates';
 import { archive, type PlayerRec } from '@/state/archive';
 import { idOf } from '@/state/registry';
@@ -23,7 +17,11 @@ import { Field } from '@/components/ui/Field';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { stagger } from '@/components/ui/stagger';
 import { gameLine } from './HistoryPage';
-import { t } from '@/strings';
+import { auth as hubAuth } from '@/strings/hub/auth';
+import { history as hubHistory } from '@/strings/hub/history';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
+
+const t = { hub: { auth: hubAuth, history: hubHistory, sync2: hubSync2 } };
 
 const x = t.hub.sync2;
 

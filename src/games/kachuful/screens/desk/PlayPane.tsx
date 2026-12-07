@@ -1,13 +1,18 @@
 import { m } from 'framer-motion';
-import { bidOrder, curRound, sumBids, type Game } from '@/games/kachuful/domain';
+import { bidOrder, curRound } from '@/games/kachuful/domain/rounds';
+import { sumBids } from '@/games/kachuful/domain/bidding';
+import { type Game } from '@/games/kachuful/domain/types';
 import { useApp } from '@/games/kachuful/state/store';
 import { Icon } from '@/components/ui/Icons';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { stagger } from '@/components/ui/stagger';
 import { GhostButton, Kbd } from './DeskParts';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
+import { play as tPlay } from '@/strings/t/play';
 import { Avatar } from '@/components/ui/Avatar';
 import { SeatName } from '@/games/kachuful/components/SeatName';
+
+const t = { desk: tDesk, play: tPlay };
 
 export function PlayPane({ g }: { g: Game }) {
   const { actions } = useApp();

@@ -1,6 +1,10 @@
 import { nameKey } from '@/people';
-import { pidOf, type Earned, type Player } from '@/games/kachuful/domain';
-import { t } from '@/strings';
+import { pidOf } from '@/people/pid';
+import { type Earned } from '@/progression/types';
+import { type Player } from '@/people/types';
+import { winner as tWinner } from '@/strings/t/winner';
+
+const t = { winner: tWinner };
 
 const how = t.winner.how;
 

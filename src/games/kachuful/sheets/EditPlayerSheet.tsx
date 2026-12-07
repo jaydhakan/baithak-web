@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { emailKey, emailOk, NAME_MAX, tidyName } from '@/games/kachuful/domain';
+import { emailKey, emailOk, NAME_MAX, tidyName } from '@/people/names';
 import { keepPlayer, namesOf, patchLocal, recFromServer, type Person } from '@/state/registry';
 import { archive } from '@/state/archive';
 import { useApp } from '@/games/kachuful/state/store';
@@ -8,7 +8,16 @@ import { authError } from '@/platform/pages/AuthPages';
 import { Field } from '@/components/ui/Field';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { Sheet } from '@/components/ui/Sheet';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { account as hubAccount } from '@/strings/hub/account';
+import { auth as hubAuth } from '@/strings/hub/auth';
+import { people as hubPeople } from '@/strings/hub/people';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
+
+const t = {
+  common: tCommon,
+  hub: { account: hubAccount, auth: hubAuth, people: hubPeople, sync2: hubSync2 },
+};
 
 const pp = t.hub.people;
 

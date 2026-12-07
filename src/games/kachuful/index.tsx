@@ -1,6 +1,6 @@
 import './kachuful.css';
 import { AppShell } from './components/AppShell';
-import { MedalsProvider } from './state/medals';
+import { MedalsProvider } from './state/medalsContext';
 import { AppProvider } from './state/store';
 
 export { prepare } from './chunks';

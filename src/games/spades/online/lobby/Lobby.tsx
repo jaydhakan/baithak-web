@@ -9,7 +9,7 @@ import { Sheet } from '@/components/ui/Sheet';
 import { Toast } from '@/components/ui/Toast';
 import { vibrate } from '@/hooks/useHaptics';
 import { useHistorySync } from '@/hooks/useHistorySync';
-import { t as tx } from '@/strings';
+import { card as txCard } from '@/strings/t/card';
 import { seatEp, type CircleMember } from '@/sync/seatInviteApi';
 import { partnerOf, SEATS, type Seat, type SpView } from '../../domain';
 import { spGo } from '../../nav';
@@ -24,6 +24,8 @@ import { DrawReveal } from './DrawReveal';
 import { RoomCode, ShareCard } from './RoomCode';
 import { allSeated, bandOf, canDraw, placeOf } from './seats';
 import { useLobbyRules } from './useLobbyRules';
+
+const tx = { card: txCard };
 
 type Panel = { kind: 'rules' } | { kind: 'invite'; seat: Seat } | { kind: 'cancel'; seat: Seat };
 type ToastMsg = { id: number; msg: string; undo: false };

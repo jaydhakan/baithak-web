@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import { curRound } from '@/games/kachuful/domain';
+import { curRound } from '@/games/kachuful/domain/rounds';
 import { useApp } from '@/games/kachuful/state/store';
 import { Icon } from '@/components/ui/Icons';
 import { PRESS_SM } from '@/components/ui/motion';
@@ -10,10 +10,22 @@ import { IconOn } from '@/components/ui/IconsFill';
 import { DESTS, destRoute, destsFor, type Dest } from '@/games/kachuful/components/hubNav';
 import { SyncDot } from '@/components/SyncDot';
 import type { RouteName } from '@/games/kachuful/state/types';
-import { t } from '@/strings';
+import { appName as tAppName } from '@/strings/t/app';
+import { desk as tDesk } from '@/strings/t/desk';
+import { summary as tSummary } from '@/strings/t/summary';
+import { winner as tWinner } from '@/strings/t/winner';
+import { nav as hubNav } from '@/strings/hub/nav';
 import { platform } from '@/strings/platform';
 import { go } from '@/platform/route';
 import { BaithakMark } from '@/components/ui/BaithakMark';
+
+const t = {
+  appName: tAppName,
+  desk: tDesk,
+  summary: tSummary,
+  winner: tWinner,
+  hub: { nav: hubNav },
+};
 
 type Where = 'home' | 'game' | 'scores' | 'rules' | 'rounds' | `dest:${RouteName}`;
 

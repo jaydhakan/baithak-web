@@ -5,7 +5,7 @@ import { type CueRun } from '@/fx/sequence';
 import { playOnce } from '@/games/kachuful/sound/once';
 import { dealCues } from '@/games/kachuful/sound/plans';
 import { dpx, seatPos, toPct } from '@/lib/tableGeometry';
-import { totalRounds } from '@/games/kachuful/domain';
+import { totalRounds } from '@/games/kachuful/domain/rounds';
 import { useApp } from '@/games/kachuful/state/store';
 import { TR } from '@/theme/trumps';
 import { artOrTimeout, artReady } from '@/theme/art';
@@ -16,11 +16,15 @@ import { TablePin } from '@/components/ui/Table';
 import { FestivalTableLazy } from '@/fx/ui/FestivalTableLazy';
 import { GameTable } from '@/games/kachuful/components/GameTable';
 import { EASE, REDUCED } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { deal as tDeal } from '@/strings/t/deal';
+import { round as tRound } from '@/strings/t/round';
+import { start as tStart } from '@/strings/t/start';
 import { MedalName } from '@/components/ui/MedalName';
 import { medals } from '@/strings/medals';
-import { useMedals } from '@/games/kachuful/state/medals';
+import { useMedals } from '@/games/kachuful/state/medalsContext';
 import { lastGame } from '@/games/kachuful/strings/night';
+
+const t = { deal: tDeal, round: tRound, start: tStart };
 
 // One column when upright; the title group on the left and the table on the right when short or wide.
 const ROOT =

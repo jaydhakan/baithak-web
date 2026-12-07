@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { App } from '@/App';
 // The shell is a lazy chunk; loaded up front so transforming it can't outlast a findBy.
 import '@/games/kachuful/components/PhoneShell';
+import '@/test/kachufulChunks';
 
 const btn = (name: string | RegExp) => screen.findByRole('button', { name });
 const table = (uid: 'bid' | 'play') => document.querySelector(`[data-table="${uid}"]`);

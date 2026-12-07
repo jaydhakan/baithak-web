@@ -1,7 +1,11 @@
-import { roundAt, type Game, type Round } from '@/games/kachuful/domain';
-import { t } from '@/strings';
+import { roundAt } from '@/games/kachuful/domain/rounds';
+import { type Game, type Round } from '@/games/kachuful/domain/types';
+import { deal as tDeal } from '@/strings/t/deal';
+import { round as tRound } from '@/strings/t/round';
 import { Avatar, type Face } from '@/components/ui/Avatar';
 import { SeatName } from '@/games/kachuful/components/SeatName';
+
+const t = { deal: tDeal, round: tRound };
 
 /** Who deals and how many cards, big enough to read across the table; first card and a sized-up trump under it. */
 export function DealLine({ g, r }: { g: Game; r: Round }) {

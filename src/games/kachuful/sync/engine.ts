@@ -3,7 +3,9 @@
  * settles stale uploads with a conflict copy (nothing is ever dropped). It runs only while signed in. Screens never
  * wait for it: they read the archive, which this keeps up to date.
  */
-import { doneRounds, emailKey, nameKey, type Game } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { emailKey, nameKey } from '@/people/names';
+import { type Game } from '@/games/kachuful/domain/types';
 import { uuid } from '@/lib/ids';
 import { archive, type GameRec, type InboxItem } from '@/state/archive';
 import type { Session } from '@/state/persistence';

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StoryDeck, type Slide } from '@/games/kachuful/components/StoryDeck';
-import { wrapped, type Facts, type Wrapped } from '@/games/kachuful/domain';
+import { wrapped, type Wrapped } from '@/games/kachuful/domain/awards';
+import { type Facts } from '@/games/kachuful/domain/timeline';
 import { monthLabel, parseDay, shortDay } from '@/lib/dates';
 import { sgnN } from '@/lib/format';
 import { useDeviceFacts, whoIs } from '@/games/kachuful/state/useFacts';
@@ -13,10 +14,14 @@ import { useApp } from '@/games/kachuful/state/store';
 import { ep } from '@/sync/endpoints';
 import { useRemote } from '@/sync/useRemote';
 import { RemotePending } from '@/components/RemoteGate';
-import { t } from '@/strings';
+import { awards as hubAwards } from '@/strings/hub/awards';
+import { player as hubPlayer } from '@/strings/hub/player';
+import { wrapped as hubWrapped } from '@/strings/hub/wrapped';
 import { icon } from '@/components/ui/IconsMore';
 import { PlayerTag } from '@/components/ui/PlayerTag';
 import { Avatar } from '@/components/ui/Avatar';
+
+const t = { hub: { awards: hubAwards, player: hubPlayer, wrapped: hubWrapped } };
 
 const wr = t.hub.wrapped;
 

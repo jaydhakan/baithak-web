@@ -1,7 +1,7 @@
 import { StageBustLazy } from '@/wardrobe/StageBustLazy';
 import { m, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
-import type { Player } from '@/games/kachuful/domain';
+import type { Player } from '@/people/types';
 import { lastGame as s } from '@/games/kachuful/strings/night';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { SPRING_SOFT } from '@/components/ui/motion';

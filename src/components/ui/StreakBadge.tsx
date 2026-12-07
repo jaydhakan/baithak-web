@@ -1,6 +1,8 @@
-import { streakTier, type Streak } from '@/games/kachuful/domain';
+import { streakTier, type Streak } from '@/games/kachuful/domain/streaks';
 import { palette } from '@/theme/palette';
-import { t } from '@/strings';
+import { streak as tStreak } from '@/strings/t/streak';
+
+const t = { streak: tStreak };
 
 /** A player's current run, once it is long enough to celebrate: the step's emoji and the count. */
 export function StreakBadge({ s }: { s: Streak | null }) {

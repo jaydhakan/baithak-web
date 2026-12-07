@@ -1,10 +1,12 @@
 import { m } from 'framer-motion';
-import { curRound, roundAt } from '@/games/kachuful/domain';
+import { curRound, roundAt } from '@/games/kachuful/domain/rounds';
 import { useApp } from '@/games/kachuful/state/store';
 import { Glass } from '@/components/ui/Glass';
 import { stagger } from '@/components/ui/stagger';
-import { t } from '@/strings';
+import { sheets as tSheets } from '@/strings/t/sheets';
 import { TrumpMark } from '@/components/ui/TrumpMark';
+
+const t = { sheets: tSheets };
 
 export function UpcomingBody() {
   const { state } = useApp();

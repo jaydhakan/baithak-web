@@ -1,13 +1,18 @@
 import { m } from 'framer-motion';
 import type { CSSProperties } from 'react';
-import { curRound, doneRounds, pts, standings, type Game } from '@/games/kachuful/domain';
+import { curRound, doneRounds } from '@/games/kachuful/domain/rounds';
+import { pts } from '@/games/kachuful/domain/scoring';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Game } from '@/games/kachuful/domain/types';
 import { sgnN } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
 import { SPRING } from '@/components/ui/motion';
 import { Delta, Ticker, rankTone } from './DeskParts';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
 import { Avatar } from '@/components/ui/Avatar';
 import { SeatName } from '@/games/kachuful/components/SeatName';
+
+const t = { desk: tDesk };
 
 /** Strip columns on a tablet held upright: one row up to six players, else two even rows. */
 const stripCols = (n: number) => (n <= 6 ? n : Math.ceil(n / 2));

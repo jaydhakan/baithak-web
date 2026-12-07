@@ -1,6 +1,9 @@
 import { m } from 'framer-motion';
 import { useRef, useState, type ReactNode } from 'react';
-import { doneRounds, gameStats, standings, type Player } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { gameStats } from '@/games/kachuful/domain/stats';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Player } from '@/people/types';
 import {
   AchievementReel,
   LevelUps,
@@ -19,7 +22,9 @@ import { Scaffold } from '@/components/ui/Scaffold';
 import { SPRING_POP, SPRING_SOFT } from '@/components/ui/motion';
 import { Podium } from '@/components/ui/Podium';
 import { finalStandings } from '@/games/kachuful/lib/finalStandings';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { winner as tWinner } from '@/strings/t/winner';
+import { game as hubGame } from '@/strings/hub/game';
 import { icon } from '@/components/ui/IconsMore';
 import { InkFill } from '@/components/ui/InkFill';
 import { CEREMONY_GAP_MS, NAME_MS, useReveal } from '@/components/ui/podiumReveal';
@@ -33,6 +38,8 @@ import { BountyChips } from '@/components/crowns/BountyChips';
 import { useMedalBeat, useMedalTakeover } from '@/games/kachuful/components/MedalTakeover';
 import { FinalCeremony } from '@/games/kachuful/components/FinalCeremony';
 import { LastGameToggle } from '@/games/kachuful/components/LastGameToggle';
+
+const t = { common: tCommon, winner: tWinner, hub: { game: hubGame } };
 
 const rankColor = (rank: number) =>
   rank === 1

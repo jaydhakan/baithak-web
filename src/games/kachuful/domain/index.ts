@@ -10,7 +10,7 @@ export * from './stats';
 export * from './streaks';
 export * from './demo';
 
-export const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o));
+export { clone } from './clone';
 export * from '../../../people/names';
 export * from './ranges';
 export * from './timeline';

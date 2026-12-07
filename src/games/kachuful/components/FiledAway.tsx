@@ -1,7 +1,8 @@
 import { useReducedMotion } from 'framer-motion';
 import { useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import type { Game, Player } from '@/games/kachuful/domain';
+import type { Game } from '@/games/kachuful/domain/types';
+import type { Player } from '@/people/types';
 import { Dot } from '@/components/ui/Dot';
 
 const FLY_MS = 480;

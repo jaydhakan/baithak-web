@@ -1,7 +1,7 @@
 import { AnimatePresence } from 'framer-motion';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { emailKey, emailOk, NAME_MAX, tidyName } from '@/people';
-import { ACHIEVEMENTS } from '@/games/kachuful/domain';
+import { ACHIEVEMENTS } from '@/games/kachuful/domain/achievements';
 import { shownCatalogue } from '@/progression/types';
 import { agoTxt } from '@/lib/format';
 import { timeLabel } from '@/lib/dates';
@@ -34,8 +34,18 @@ import { ClaimsList, useClaims } from './ClaimsList';
 import { MeAchievements, MeActivity, MeNights } from './MeProgress';
 import { WalletChip } from '@/components/sikke/Wallet';
 import { wardrobe } from '@/strings/wardrobe';
-import { t } from '@/strings';
+import { common as tCommon, theme as tTheme } from '@/strings/common';
+import { account as hubAccount } from '@/strings/hub/account';
+import { auth as hubAuth } from '@/strings/hub/auth';
+import { common as hubCommon } from '@/strings/hub/common';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
 import { icon } from '@/components/ui/IconsMore';
+
+const t = {
+  common: tCommon,
+  theme: tTheme,
+  hub: { account: hubAccount, auth: hubAuth, common: hubCommon, sync2: hubSync2 },
+};
 
 const ac = t.hub.account;
 type Open = 'photo' | 'edit' | 'password' | null;

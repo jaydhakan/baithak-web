@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { ladderCounts, type Facts, type LadderId } from '@/games/kachuful/domain';
+import { ladderCounts, type LadderId } from '@/games/kachuful/domain/achievements';
+import { type Facts } from '@/games/kachuful/domain/timeline';
 import { useApp } from '@/games/kachuful/state/store';
 import { ep } from '@/sync/endpoints';
 import type { PlayerStats } from '@/sync/types';

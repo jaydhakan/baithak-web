@@ -1,6 +1,9 @@
 import { m, useReducedMotion } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { doneRounds, gameStats, standings, type Player } from '@/games/kachuful/domain';
+import { doneRounds } from '@/games/kachuful/domain/rounds';
+import { gameStats } from '@/games/kachuful/domain/stats';
+import { standings } from '@/games/kachuful/domain/standings';
+import { type Player } from '@/people/types';
 import { fmt, sgnN } from '@/lib/format';
 import { useApp } from '@/games/kachuful/state/store';
 import { useDeskKeys } from './useDeskKeys';
@@ -15,7 +18,10 @@ import {
   useGameAchievements,
 } from '@/games/kachuful/components/AchievementReel';
 import { Sheet } from '@/components/ui/Sheet';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { desk as tDesk } from '@/strings/t/desk';
+import { winner as tWinner } from '@/strings/t/winner';
+import { game as hubGame } from '@/strings/hub/game';
 import { Avatar } from '@/components/ui/Avatar';
 import { icon } from '@/components/ui/IconsMore';
 import { InkFill } from '@/components/ui/InkFill';
@@ -30,6 +36,8 @@ import { NightLink } from '@/games/kachuful/components/NightLink';
 import { useMedalBeat, useMedalTakeover } from '@/games/kachuful/components/MedalTakeover';
 import { FinalCeremony } from '@/games/kachuful/components/FinalCeremony';
 import { LastGameToggle } from '@/games/kachuful/components/LastGameToggle';
+
+const t = { common: tCommon, desk: tDesk, winner: tWinner, hub: { game: hubGame } };
 
 const Highlight = ({
   label,
