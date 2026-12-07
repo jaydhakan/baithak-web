@@ -18,8 +18,6 @@ The open work for this repo, in one place. Add an item when something is left un
 Fixed and deployed 2026-12-07: a face whose player the registry doesn't know asks `GET /api/players/photos`
 (`sync/photos.ts`).
 
-- **Cloudflare doesn't cache photos** (`cf-cache-status: DYNAMIC`, about 0.6 s a request): a cache rule for
-  `/api/players/*/photo` in `vps-infra` (the URL is versioned and `immutable`, so an edge copy is never stale).
 - **The share image the app draws** (`lib/shareImage.ts`) is emoji only; the server's OG image draws photos.
 - **Not verified:** on a real phone or a throttled connection, before and after. Checked: unit tests, and the route
   through the dev server against a local backend, signed out (one request for three faces, ~100 ms).
