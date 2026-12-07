@@ -56,15 +56,15 @@ describe('leaderboard, players and awards on this device', () => {
     expect(await screen.findByRole('list', { name: 'Bids made, by bid' })).toBeInTheDocument();
   });
 
-  it('lists everyone unranked with their progress on a longer range', async () => {
+  it('lists everyone unranked with their progress toward 100 rounds all time', async () => {
     await seed();
     const u = setup();
     render(<App />);
     await open(u, /Leaderboard/);
     expect(
-      await screen.findByText(/Not ranked yet · more than 50 rounds needed/),
+      await screen.findByText(/Not ranked yet · more than 99 rounds needed/),
     ).toBeInTheDocument();
-    expect(screen.getAllByText('12 / 51 rounds')).toHaveLength(3);
+    expect(screen.getAllByText('12 / 100 rounds')).toHaveLength(3);
   });
 
   it('folds the unranked list after 10 players behind a "Show all" button', async () => {

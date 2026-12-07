@@ -4,7 +4,7 @@ import { AppProvider } from '@/games/kachuful/state/store';
 import { kitGame, rows } from '@/games/kachuful/domain/__fixtures__/kit';
 import { archive, archiveGame } from '@/state/archive';
 import { ensurePlayer } from '@/state/registry';
-import { SEASON_MIN_ROUNDS, type BoardRow } from '@/games/kachuful/domain';
+import { ALL_TIME_MIN_ROUNDS, SEASON_MIN_ROUNDS, type BoardRow } from '@/games/kachuful/domain';
 import { KEYS } from '@/state/persistence';
 import { ep } from '@/sync/endpoints';
 import { DeltaIntro } from '@/components/ui/Stats';
@@ -169,7 +169,7 @@ describe('the global board, signed in', () => {
     localStorage.clear();
   });
 
-  it("ranks This month on the medals' more than 50 rounds, and other ranges on their own", async () => {
+  it("opens on All time at 100+ rounds, ranks This month on the medals' more than 50, and other ranges on their own", async () => {
     localStorage.setItem(
       KEYS.session,
       JSON.stringify({
@@ -177,13 +177,11 @@ describe('the global board, signed in', () => {
         player: { id: 'me', displayName: 'ME' },
       }),
     );
-    const lb = vi
-      .spyOn(ep, 'leaderboard')
-      .mockResolvedValue({
-        data: { rows: [], minRounds: 50, generatedAt: 0 },
-        status: 200,
-        etag: null,
-      } as never);
+    const lb = vi.spyOn(ep, 'leaderboard').mockResolvedValue({
+      data: { rows: [], minRounds: 50, generatedAt: 0 },
+      status: 200,
+      etag: null,
+    } as never);
     await archive.ready;
     render(
       <AppProvider>
@@ -191,11 +189,14 @@ describe('the global board, signed in', () => {
       </AppProvider>,
     );
     await waitFor(() => expect(lb).toHaveBeenCalled());
-    expect(lb.mock.calls.at(-1)![4]).toEqual({ minRounds: SEASON_MIN_ROUNDS });
+    expect(lb.mock.calls.at(-1)![0]).toBe(0);
+    expect(lb.mock.calls.at(-1)![4]).toEqual({ minRounds: ALL_TIME_MIN_ROUNDS });
     const u = userEvent.setup({ pointerEventsCheck: 0 });
     await u.click(screen.getByRole('button', { name: /^Date range/ }));
-    await u.click(await screen.findByRole('button', { name: /^All time/ }));
-    await waitFor(() => expect(lb.mock.calls.at(-1)![0]).toBe(0));
-    expect(lb.mock.calls.at(-1)![4]).toBeUndefined();
+    await u.click(await screen.findByRole('button', { name: /^This month/ }));
+    await waitFor(() => expect(lb.mock.calls.at(-1)![4]).toEqual({ minRounds: SEASON_MIN_ROUNDS }));
+    await u.click(screen.getByRole('button', { name: /^Date range/ }));
+    await u.click(await screen.findByRole('button', { name: /^Last 7 days/ }));
+    await waitFor(() => expect(lb.mock.calls.at(-1)![4]).toBeUndefined());
   });
 });

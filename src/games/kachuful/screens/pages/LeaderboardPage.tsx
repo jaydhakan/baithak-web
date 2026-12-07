@@ -5,7 +5,7 @@ import {
   type BoardRow,
   type Metric,
 } from '@/games/kachuful/domain/leaderboard';
-import { rangeFor, type Range } from '@/games/kachuful/domain/ranges';
+import { ALL_TIME_MIN_ROUNDS, rangeFor, type Range } from '@/games/kachuful/domain/ranges';
 import { SEASON_MIN_ROUNDS } from '@/games/kachuful/domain/awards';
 import { type Facts } from '@/games/kachuful/domain/timeline';
 import { type Streak } from '@/games/kachuful/domain/streaks';
@@ -63,7 +63,8 @@ export function LeaderboardPage() {
   const { state, actions } = useApp();
   const signedIn = !!state.session;
   const [scope, setScope] = useState<'global' | 'device'>(signedIn ? 'global' : 'device');
-  const [range, setRange] = useState<Range>(() => rangeFor('month', Date.now()));
+  // All time by default: the long view, where only regulars rank.
+  const [range, setRange] = useState<Range>(() => rangeFor('all', Date.now()));
   // Bid accuracy by default: it reads at a glance and measures the bidding, not the deal (big bids need big hands).
   const [metric, setMetric] = useState<Metric>('accuracy');
   const [intro] = useState(() => ({ done: false }));
@@ -71,8 +72,13 @@ export function LeaderboardPage() {
   const env = useProgressionEnv(f);
   // An empty range offers the whole history in one tap (on the 1st of a month "This month" is empty).
   const showAll = range.kind === 'all' ? undefined : () => setRange(rangeFor('all', Date.now()));
-  // This month qualifies as the medals and the season do, so its #1 is the Badshah.
-  const minRounds = range.kind === 'month' ? SEASON_MIN_ROUNDS : undefined;
+  // This month qualifies as the medals and the season do, so its #1 is the Badshah; all time takes 100+ rounds.
+  const minRounds =
+    range.kind === 'month'
+      ? SEASON_MIN_ROUNDS
+      : range.kind === 'all'
+        ? ALL_TIME_MIN_ROUNDS
+        : undefined;
   const device = useMemo(
     () => ({ ...leaderboard(f, { from: range.from, to: range.to, metric, minRounds }), facts: f }),
     [f, range, metric, minRounds],

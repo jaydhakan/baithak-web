@@ -15,6 +15,9 @@ const DAY = 864e5;
 // A day or a week may be an hour longer across a clock change.
 const SLACK = 3600e3;
 
+/** All time, a rate board ranks only regulars: 100 rounds or more (more than 99), like the credits' regulars. */
+export const ALL_TIME_MIN_ROUNDS = 99;
+
 /** More than this many rounds in the range earns a rank on a rate board (average, accuracy, win rate). */
 export function minRoundsFor(from: number, to: number): number {
   const len = to - from;
