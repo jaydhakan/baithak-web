@@ -1,7 +1,9 @@
 import type { ReactElement } from 'react';
 import type { Route, RouteName } from '@/games/kachuful/state/types';
 import { Icon } from '@/components/ui/Icons';
-import { t } from '@/strings';
+import { nav as hubNav } from '@/strings/hub/nav';
+
+const t = { hub: { nav: hubNav } };
 
 export interface Dest {
   screen: RouteName;

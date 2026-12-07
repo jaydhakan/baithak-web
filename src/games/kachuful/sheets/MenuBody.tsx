@@ -5,12 +5,17 @@ import { MenuButton, MenuRow } from '@/components/ui/MenuRows';
 import { SoundRow } from '@/components/ui/QuickMute';
 import { stagger } from '@/components/ui/stagger';
 import { destRoute, destsFor } from '@/games/kachuful/components/hubNav';
-import { t } from '@/strings';
+import { sheets as tSheets } from '@/strings/t/sheets';
+import { theme as tTheme } from '@/strings/common';
+import { nav as hubNav } from '@/strings/hub/nav';
+import { share as hubShare } from '@/strings/hub/share';
 import { loadThemeState } from '@/state/persistence';
 import { Icon } from '@/components/ui/Icons';
 import { BaithakMark } from '@/components/ui/BaithakMark';
 import { go } from '@/platform/route';
 import { platform } from '@/strings/platform';
+
+const t = { sheets: tSheets, theme: tTheme, hub: { nav: hubNav, share: hubShare } };
 
 type Row = [ReactElement, string, () => void, boolean?];
 

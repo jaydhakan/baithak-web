@@ -11,7 +11,10 @@ import {
 } from '@/lib/photo';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { Sheet } from '@/components/ui/Sheet';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { photo as hubPhoto } from '@/strings/hub/photo';
+
+const t = { common: tCommon, hub: { photo: hubPhoto } };
 
 const x = t.hub.photo;
 // The preview is drawn at twice its CSS size so it stays sharp on dense screens.

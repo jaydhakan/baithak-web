@@ -1,7 +1,9 @@
 import { m } from 'framer-motion';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { SPRING } from './motion';
-import { t } from '@/strings';
+import { stats as hubStats } from '@/strings/hub/stats';
+
+const t = { hub: { stats: hubStats } };
 
 // The small parts every game's board shares, kept apart from Stats.tsx (Kachuful's pickers and charts).
 const s = t.hub.stats;

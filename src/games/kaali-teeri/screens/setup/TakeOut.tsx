@@ -1,8 +1,10 @@
 import { cardsEach, removedCards, sameCard, type CardRef } from '@/games/kaali-teeri/domain';
 import { PlayingCard } from '@/components/ui/PlayingCard';
 import { TR } from '@/theme/trumps';
-import { t } from '@/strings';
+import { card as tCard } from '@/strings/t/card';
 import { ktSetup as s } from '@/games/kaali-teeri/strings/setup';
+
+const t = { card: tCard };
 
 /** The cards to take out for n players, one entry per card with how many copies (2 = both decks). */
 export function takeOutGroups(n: number): { card: CardRef; copies: number }[] {

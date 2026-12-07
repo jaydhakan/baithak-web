@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { useKt } from '@/games/kaali-teeri/state/store';
 import { useServiceWorker } from '@/hooks/useServiceWorker';
-import { t } from '@/strings';
+import { toasts as tToasts } from '@/strings/t/toasts';
+
+const t = { toasts: tToasts };
 
 /** Announces offline readiness once in Kaali Teeri's toast slot; PlatformRoot gates every page on an update. */
 export function KtServiceWorker() {

@@ -13,7 +13,8 @@ import { Seg } from '@/components/ui/Seg';
 import { pct } from '@/components/ui/Stats';
 import { stagger } from '@/components/ui/stagger';
 import { RemotePending } from '@/components/RemoteGate';
-import { t } from '@/strings';
+import { awards as hubAwards } from '@/strings/hub/awards';
+import { nav as hubNav } from '@/strings/hub/nav';
 import { Avatar } from '@/components/ui/Avatar';
 import { Medal } from '@/components/ui/Medal';
 import { Edge } from '@/components/ui/Edge';
@@ -25,6 +26,8 @@ import { fx } from '@/strings/fx';
 import { SeasonPodium } from './SeasonPodium';
 import { WinRateStandings } from './WinRateStandings';
 import { saveSeasonShown, wasSeasonShown } from '@/state/persistence';
+
+const t = { hub: { awards: hubAwards, nav: hubNav } };
 
 const aw = t.hub.awards;
 

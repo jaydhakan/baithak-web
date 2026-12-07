@@ -1,0 +1,16 @@
+export const credits = {
+  share: 'Share Kachuful',
+  shareText: 'Kachuful, a scorekeeper for the card table',
+  cardLabel: 'A Jack playing card for Jay',
+  dealer: 'THE DEALER',
+  by: 'Developed by',
+  design: 'Design picks',
+  tested: 'Tested by',
+  regulars: 'The regulars',
+  regularsRule: (rounds: number) => `Most rounds · ${rounds}+ rounds`,
+  regularsEmpty: (rounds: number) => `Play ${rounds} rounds to join the regulars.`,
+  rounds: 'rounds',
+  footer: 'Thanks for playing',
+  app: 'Kachuful',
+  instagramOf: (name: string) => `Instagram of ${name}`,
+} as const;

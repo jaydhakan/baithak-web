@@ -11,12 +11,14 @@ import { Loader } from '@/components/ui/Loader';
 import { Modal } from '@/components/ui/Modal';
 import { Toast } from '@/components/ui/Toast';
 import { EASE, SPRING_SOFT } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { modals as tModals } from '@/strings/t/modals';
 import SheetHost from '@/games/spades/table/sheets/SheetHost';
 import Confirm from '@/games/spades/table/sheets/Confirm';
 import Bids from './hand/Bids';
 import Summary from './hand/Summary';
 import Tricks from './hand/Tricks';
+
+const t = { modals: tModals };
 
 /** The screen for the state (and a page from the address), with the key its transition runs on. */
 export function useScreen(page: TablePage | null): { key: string; content: ReactNode } {

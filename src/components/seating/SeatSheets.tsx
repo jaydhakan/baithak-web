@@ -3,9 +3,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { COLORS, EMOJIS, MOREMOJI, type Seat } from '@/people';
 import { useRovingFocus } from '@/hooks/useRovingFocus';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { setup as tSetup } from '@/strings/t/setup';
+import { sheets as tSheets } from '@/strings/t/sheets';
 import { PRESS, PRESS_SM } from '@/components/ui/motion';
 import { Icon } from '@/components/ui/Icons';
+
+const t = { common: tCommon, setup: tSetup, sheets: tSheets };
 
 /** A seated player's menu: rename, change avatar, clear the seat. */
 export function SeatMenu({

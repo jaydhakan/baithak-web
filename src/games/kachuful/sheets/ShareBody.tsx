@@ -7,7 +7,10 @@ import { shareText } from '@/games/kachuful/lib/shareText';
 import { useApp } from '@/games/kachuful/state/store';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { ShareLinks } from '@/games/kachuful/components/ShareLinks';
-import { t } from '@/strings';
+import { sheets as tSheets } from '@/strings/t/sheets';
+import { toasts as tToasts } from '@/strings/t/toasts';
+
+const t = { sheets: tSheets, toasts: tToasts };
 
 export default function ShareBody() {
   const { state, actions } = useApp();

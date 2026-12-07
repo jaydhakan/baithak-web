@@ -4,9 +4,12 @@ import { AvatarFill, type Face } from './Avatar';
 import { Icon } from './Icons';
 import { IconButton } from './IconButton';
 import { EASE, PRESS, SPRING } from './motion';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { common as hubCommon } from '@/strings/hub/common';
 import { seatColor } from '@/theme/palette';
 import { icon as moreIcon, type MoreIcon } from './IconsMore';
+
+const t = { common: tCommon, hub: { common: hubCommon } };
 
 export interface PageProps {
   /** What Back does: close this page. */

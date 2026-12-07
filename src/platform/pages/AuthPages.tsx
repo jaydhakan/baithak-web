@@ -13,11 +13,14 @@ import { Page, Skeleton } from '@/components/ui/Page';
 import { Field, LookPicker, PasswordField } from '@/components/ui/Field';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { EASE, REDUCED, SPRING } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { streak as tStreak } from '@/strings/t/streak';
+import { auth as hubAuth } from '@/strings/hub/auth';
 import { Avatar } from '@/components/ui/Avatar';
 import { returnTo } from '@/lib/entry';
 import { say } from '@/platform/notice';
 import { LinkGone, offlineError } from './LinkGone';
+
+const t = { streak: tStreak, hub: { auth: hubAuth } };
 
 const a = t.hub.auth;
 

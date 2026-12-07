@@ -1,5 +1,7 @@
 import { StepTracker as Tracker } from '@/components/desk/StepTracker';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
+
+const t = { desk: tDesk };
 
 export type Step = 0 | 1 | 2;
 

@@ -7,7 +7,10 @@ import { AchievementsPage as SharedAchievements } from '@/components/progression
 import { ActivityPage as SharedActivity } from '@/components/progression/ActivityPage';
 import { personOf, ProgressionScope, type ProgressionEnv } from '@/components/progression/env';
 import { ErrorState, Page, Skeleton } from '@/components/ui/Page';
-import { t } from '@/strings';
+import { account as hubAccount } from '@/strings/hub/account';
+import { common as hubCommon } from '@/strings/hub/common';
+
+const t = { hub: { account: hubAccount, common: hubCommon } };
 
 /**
  * Another game's Achievements, opened from the Me page: the server's rows (Me is signed in only), in Kachuful's nav

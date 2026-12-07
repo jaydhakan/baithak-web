@@ -1,7 +1,9 @@
 import { m, useReducedMotion } from 'framer-motion';
 import { useSyncStatus } from '@/sync/status';
-import { t } from '@/strings';
+import { sync as hubSync } from '@/strings/hub/sync';
 import { Icon } from './ui/Icons';
+
+const t = { hub: { sync: hubSync } };
 
 /** Synced, syncing, waiting (offline) or needs attention, as a small mark with its words for screen readers. */
 export function SyncDot({ className = '' }: { className?: string }) {

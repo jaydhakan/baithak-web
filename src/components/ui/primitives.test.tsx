@@ -1,11 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { COLORS } from '@/people';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { auth as hubAuth } from '@/strings/hub/auth';
 import { Field, LookPicker } from './Field';
 import { Modal } from './Modal';
 import { PrimaryButton } from './PrimaryButton';
 import { Sheet } from './Sheet';
+
+const t = { common: tCommon, hub: { auth: hubAuth } };
 
 describe('shared primitives', () => {
   it('says a field error in the danger colour, with a mark, tied to the field', () => {

@@ -3,7 +3,9 @@ import { timeLabel } from '@/lib/dates';
 import type { Remote } from '@/sync/useRemote';
 import { ErrorState, Skeleton } from './ui/Page';
 import { authError } from '@/platform/pages/AuthPages';
-import { t } from '@/strings';
+import { common as hubCommon } from '@/strings/hub/common';
+
+const t = { hub: { common: hubCommon } };
 
 /** Loading, error and offline states for server data; renders the data as soon as there is any. */
 export function RemoteGate<T>({

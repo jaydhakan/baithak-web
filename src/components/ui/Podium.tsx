@@ -1,7 +1,7 @@
 import { m, useReducedMotion, type MotionProps } from 'framer-motion';
 import { fmt, sgnN, trunc } from '@/lib/format';
 import { seatColor } from '@/theme/palette';
-import { t } from '@/strings';
+import { winner as tWinner } from '@/strings/t/winner';
 import type { ReactNode } from 'react';
 import { StageBustLazy } from '@/wardrobe/StageBustLazy';
 import { dressed } from '@/wardrobe/ring';
@@ -17,6 +17,8 @@ import {
 } from './podiumReveal';
 import { Crown, LIGHT_MS, Spotlight } from './PodiumLight';
 import { PODIUM_BG } from './rankTones';
+
+const t = { winner: tWinner };
 
 /** One player in the final standings; tied players share a rank. */
 export interface PodiumStanding extends Face {

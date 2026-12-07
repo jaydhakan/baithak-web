@@ -2,8 +2,10 @@ import { sgnN } from '@/lib/format';
 import type { Activity, CrownKind } from '@/sync/types';
 import { crowns } from '@/strings/crowns';
 import { medals } from '@/strings/medals';
-import { t } from '@/strings';
+import { activity as hubActivity } from '@/strings/hub/activity';
 import { progression as ps } from '@/strings/progression';
+
+const t = { hub: { activity: hubActivity } };
 
 const ac = t.hub.activity;
 const f = ps.feed;

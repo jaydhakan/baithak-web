@@ -1,6 +1,8 @@
 import { useApp } from '@/games/kachuful/state/store';
 import { Modal } from '@/components/ui/Modal';
-import { t } from '@/strings';
+import { modals as tModals } from '@/strings/t/modals';
+
+const t = { modals: tModals };
 
 /** Shown instead of silently overwriting a saved game that can't be parsed. */
 export function RepairSaveModal() {

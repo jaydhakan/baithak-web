@@ -1,9 +1,11 @@
 import type { CSSProperties, Ref } from 'react';
 import { isRed } from '@/lib/cards';
-import { t } from '@/strings';
+import { card as tCard } from '@/strings/t/card';
 import type { Card } from '@/games/spades/domain/types';
 import { play as s } from '@/games/spades/strings/play';
 import type { IndexSize } from './fan';
+
+const t = { card: tCard };
 
 /** Type for each size: the hand's cards (46–72px), the table's (52–64px), and the summary's minis. */
 const TYPE = {

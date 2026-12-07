@@ -13,7 +13,9 @@ import { PlayingCard, type CardSize } from '@/components/ui/PlayingCard';
 import type { SeatBadge } from '@/components/ui/Table';
 import { SPRING, REDUCED } from '@/components/ui/motion';
 import { TR } from '@/theme/trumps';
-import { t } from '@/strings';
+import { card as tCard } from '@/strings/t/card';
+
+const t = { card: tCard };
 
 export type Role = 'bidder' | 'partner';
 

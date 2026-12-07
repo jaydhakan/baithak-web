@@ -1,7 +1,9 @@
 import { AnimatePresence, m } from 'framer-motion';
 import type { Route, Toast as ToastData } from '@/games/kachuful/state/types';
 import { SPRING } from './motion';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+
+const t = { common: tCommon };
 
 /**
  * A small pill that drops into the top bar, between its corner buttons, so it never covers a control or content.

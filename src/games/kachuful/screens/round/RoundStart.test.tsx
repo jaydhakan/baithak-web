@@ -1,9 +1,11 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { demoGame, newRound, totalRounds, type Game } from '@/games/kachuful/domain';
-import { t } from '@/strings';
+import { start as tStart } from '@/strings/t/start';
 import { MedalsValue, NO_MEDALS, type TableMedals } from '@/games/kachuful/state/medals';
 import { lastGame } from '@/games/kachuful/strings/night';
 import { RoundStart } from './RoundStart';
+
+const t = { start: tStart };
 
 // Framer Motion reads the motion preference once per file, so the hook itself is switched per test.
 const env = vi.hoisted(() => ({

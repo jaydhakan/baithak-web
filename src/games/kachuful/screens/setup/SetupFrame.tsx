@@ -1,6 +1,9 @@
 import { SetupFrame as Frame, type SetupFrameProps } from '@/components/seating/SetupFrame';
 import { useSetup } from './useSetup';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { setup as tSetup } from '@/strings/t/setup';
+
+const t = { common: tCommon, setup: tSetup };
 
 export { TableSlot } from '@/components/seating/SetupFrame';
 

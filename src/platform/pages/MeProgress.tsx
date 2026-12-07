@@ -14,9 +14,11 @@ import { Icon } from '@/components/ui/Icons';
 import { icon } from '@/components/ui/IconsMore';
 import { Section } from '@/components/ui/Page';
 import { ProgressRing } from '@/components/ui/Stats';
-import { t } from '@/strings';
+import { activity as hubActivity } from '@/strings/hub/activity';
 import { platform } from '@/strings/platform';
 import { progression as ps } from '@/strings/progression';
+
+const t = { hub: { activity: hubActivity } };
 
 const GAMES: readonly GameId[] = ['kachuful', 'kaali-teeri', 'spades', 'ishaara'];
 const PREVIEW = 3;

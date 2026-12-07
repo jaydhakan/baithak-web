@@ -8,9 +8,12 @@ import { canShareLink, shareLink } from '@/lib/clip';
 import { useApp } from '@/games/kachuful/state/store';
 import { ep } from '@/sync/endpoints';
 import { useRemote } from '@/sync/useRemote';
-import { t } from '@/strings';
+import { credits as hubCredits } from '@/strings/hub/credits';
+import { nav as hubNav } from '@/strings/hub/nav';
 import { credits, initials, instagramUrl, type Person } from './credits.config';
 import { ALL_TIME_TO, pickRegulars } from './regulars';
+
+const t = { hub: { credits: hubCredits, nav: hubNav } };
 // Imported here, not from index.css, so its styles load with this lazy page instead of on every first load.
 import '@/styles/credits.css';
 

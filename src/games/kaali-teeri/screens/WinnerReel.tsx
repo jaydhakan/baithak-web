@@ -13,9 +13,11 @@ import { pidOf } from '@/people/pid';
 import type { CatalogueView } from '@/progression/catalogue';
 import { levelUps, reelOrder } from '@/progression/reel';
 import { AchievementReel, LevelUps } from '@/components/progression/AchievementReel';
-import { t } from '@/strings';
+import { game as hubGame } from '@/strings/hub/game';
 import { useWho } from './pages/parts';
 import { useKtGames } from './pages/source';
+
+const t = { hub: { game: hubGame } };
 
 const CAT: CatalogueView = { catalogue: KT_ACHIEVEMENTS, strings: { achievements, ladders } };
 const DEF = new Map(KT_ACHIEVEMENTS.map((a) => [a.code, a]));

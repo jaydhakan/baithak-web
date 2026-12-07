@@ -48,8 +48,10 @@ src/components  ui/ (Glass, PrimaryButton, Seg, Scaffold, Sheet, Modal, Toast, T
                 plus SetupFrame and useSeatDrag; desk/ holds the large-screen parts both games use (DeskParts, Drawer,
                 StepTracker, RailItem); progression/ holds the shared Achievements, Awards and Activity pages, the
                 winner's reel and the moment pop, which a game shows inside its `ProgressionScope`
-src/strings     user-visible strings shared by the app (`t`, hub, admin; messages.ts is plain text used by domain/reducer);
-                a game's own strings sit in its strings/
+src/strings     user-visible strings shared by the app (t/ and hub/: one module per section; common.ts, admin, and
+                messages.ts, plain text used by domain/reducer); a game's own strings sit in its strings/. A file
+                imports the sections it reads straight from their modules and gathers them in a local `t`; no barrel,
+                which the bundler would follow into every section, so every chunk using one string would carry all.
 src/theme       theme registry, colour-name map, palette, trump themes (look: src/styles/themes.css)
 src/lib         format helpers, table geometry, clock, entry links, the share image (any game's standings)
 ```

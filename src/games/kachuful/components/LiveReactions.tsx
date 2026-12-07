@@ -3,7 +3,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/sync/api';
 import { ep } from '@/sync/endpoints';
 import type { ReactionKind } from '@/sync/types';
-import { t } from '@/strings';
+import { live as hubLive } from '@/strings/hub/live';
+
+const t = { hub: { live: hubLive } };
 
 const lv = t.hub.live;
 

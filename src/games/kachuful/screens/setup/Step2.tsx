@@ -3,7 +3,10 @@ import { SeatingPicker, SeatingTable } from '@/components/seating/SeatingFlow';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { SetupFrame, TableSlot } from './SetupFrame';
 import { useSeatPlayer } from './useSeatPlayer';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { setup as tSetup } from '@/strings/t/setup';
+
+const t = { common: tCommon, setup: tSetup };
 
 /** Seating the table: the shared flow, where seat 1 deals first and seat 2 leads. */
 export function Step2() {

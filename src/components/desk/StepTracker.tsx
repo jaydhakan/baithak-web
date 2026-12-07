@@ -1,6 +1,8 @@
 import { m } from 'framer-motion';
 import { PRESS, SPRING } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
+
+const t = { desk: tDesk };
 
 interface StepTrackerProps {
   /** One label per step, in order. */

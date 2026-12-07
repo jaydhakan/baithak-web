@@ -4,7 +4,9 @@ import { stagger } from '@/components/ui/stagger';
 import { drawerRules } from '@/games/kachuful/strings/rules';
 import { Drawer } from './Drawer';
 import { Kbd } from './DeskParts';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
+
+const t = { desk: tDesk };
 
 export function RulesDrawer() {
   const { state, actions } = useApp();

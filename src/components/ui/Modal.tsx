@@ -2,7 +2,9 @@ import { m, useReducedMotion } from 'framer-motion';
 import { useId, useRef } from 'react';
 import { useDialog } from '@/hooks/useDialog';
 import { PrimaryButton } from './PrimaryButton';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+
+const t = { common: tCommon };
 
 // The entrance curve of DESIGN-SYSTEM.md (Motion): a question settles into place, it doesn't bounce.
 const SETTLE = [0.22, 1, 0.36, 1] as const;

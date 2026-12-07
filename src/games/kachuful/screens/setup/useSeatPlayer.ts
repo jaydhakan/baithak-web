@@ -1,7 +1,9 @@
 import { useSeating } from '@/components/seating/useSeating';
 import { useApp } from '@/games/kachuful/state/store';
-import { t } from '@/strings';
+import { setup as tSetup } from '@/strings/t/setup';
 import { useSetup } from './useSetup';
+
+const t = { setup: tSetup };
 
 /** Kachuful's seating: the shared flow over the setup in the store; the first seat deals first. */
 export function useSeatPlayer() {

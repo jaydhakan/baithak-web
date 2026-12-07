@@ -1,7 +1,9 @@
 import type { CSSProperties } from 'react';
 import { artToken, cardKey, isRed, type Rank, type Suit } from '@/lib/cards';
 import { TR } from '@/theme/trumps';
-import { t } from '@/strings';
+import { card as tCard } from '@/strings/t/card';
+
+const t = { card: tCard };
 
 export type CardSize = 'xs' | 'sm' | 'md' | 'lg';
 

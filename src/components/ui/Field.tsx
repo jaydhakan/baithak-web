@@ -1,7 +1,9 @@
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { COLORS, EMOJIS } from '@/people';
-import { t } from '@/strings';
+import { auth as hubAuth } from '@/strings/hub/auth';
 import { icon } from './IconsMore';
+
+const t = { hub: { auth: hubAuth } };
 
 const INPUT =
   'h-14 w-full rounded-2xl mat-inp px-4 text-18 outline-none placeholder:text-[var(--ph)] aria-[invalid=true]:shadow-[inset_0_0_0_1px_var(--neg)]';

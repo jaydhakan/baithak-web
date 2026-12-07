@@ -12,12 +12,16 @@ import { useRemote } from '@/sync/useRemote';
 import { RemoteGate } from '@/components/RemoteGate';
 import { EmptyState, PageFrame } from '@/components/ui/PageParts';
 import { stagger } from '@/components/ui/stagger';
-import { t } from '@/strings';
+import { activity as hubActivity } from '@/strings/hub/activity';
+import { common as hubCommon } from '@/strings/hub/common';
+import { leaderboard as hubLeaderboard } from '@/strings/hub/leaderboard';
 import { platform } from '@/strings/platform';
 import { progression as ps } from '@/strings/progression';
 import { icon } from '@/components/ui/IconsMore';
 import { useProgressionEnv } from './env';
 import { crownLine, finishedLine, nightLine } from './feedLine';
+
+const t = { hub: { activity: hubActivity, common: hubCommon, leaderboard: hubLeaderboard } };
 
 const EVERY: readonly GameId[] = ['kachuful', 'kaali-teeri', 'spades', 'ishaara'];
 

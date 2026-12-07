@@ -4,7 +4,9 @@ import { useDialog } from '@/hooks/useDialog';
 import { Icon } from '@/components/ui/Icons';
 import { EASE, SPRING_POP, SPRING_SHEET } from '@/components/ui/motion';
 import { Eyebrow, GhostButton, Kbd } from './DeskParts';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+
+const t = { common: tCommon };
 
 const Backdrop = ({ onClose }: { onClose: () => void }) => (
   <m.div

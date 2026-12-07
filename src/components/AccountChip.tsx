@@ -1,10 +1,12 @@
 import { m } from 'framer-motion';
 import { useApp } from '@/games/kachuful/state/store';
 import { SyncDot } from './SyncDot';
-import { t } from '@/strings';
+import { nav as hubNav } from '@/strings/hub/nav';
 import { PRESS } from '@/components/ui/motion';
 import { Avatar } from './ui/Avatar';
 import { Icon } from './ui/Icons';
+
+const t = { hub: { nav: hubNav } };
 
 /** Top corner of Home: the account (with its sync state) or Sign in. Placed by `className` (absolute). */
 export function AccountChip({ className = '' }: { className?: string }) {

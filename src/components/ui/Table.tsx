@@ -19,9 +19,11 @@ import {
   type TableSize,
 } from '@/lib/tableGeometry';
 import { EASE, PRESS_SM, SPRING, SPRING_POP } from './motion';
-import { t } from '@/strings';
+import { table as tTable } from '@/strings/t/table';
 import { AvatarFill } from './Avatar';
 import { seatColor } from '@/theme/palette';
+
+const t = { table: tTable };
 
 export interface TablePlayer {
   id?: string;

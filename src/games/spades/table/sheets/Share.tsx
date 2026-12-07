@@ -7,8 +7,11 @@ import { spTable } from '@/games/spades/strings/table';
 import { canShareFiles, copySummary, shareScores } from '@/hooks/useShare';
 import { drawShareCanvas } from '@/lib/shareImage';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
-import { t } from '@/strings';
+import { sheets as tSheets } from '@/strings/t/sheets';
+import { toasts as tToasts } from '@/strings/t/toasts';
 import { ShareLinks } from './ShareLinks';
+
+const t = { sheets: tSheets, toasts: tToasts };
 
 type Img = { url: string; blob: Blob } | 'failed' | null;
 

@@ -13,7 +13,8 @@ import { aheadOf, podiumSplit } from '@/lib/boardPodium';
 import { podiumCues } from '@/fx/podiumCues';
 import { scheduleCues } from '@/fx/sequence';
 import { saveBoardTop, wasBoardTop } from '@/state/persistence';
-import { t } from '@/strings';
+import { winner as tWinner } from '@/strings/t/winner';
+import { leaderboard as hubLeaderboard } from '@/strings/hub/leaderboard';
 import { palette, seatColor, themeConfetti } from '@/theme/palette';
 import { Avatar, AvatarFill, type Face } from './Avatar';
 import { DeltaIntro, Progress, RankDelta } from './boardParts';
@@ -33,6 +34,8 @@ import {
 } from './podiumReveal';
 import { Crown, LIGHT_MS, Spotlight } from './PodiumLight';
 import { PODIUM_BG, rankTone } from './rankTones';
+
+const t = { winner: tWinner, hub: { leaderboard: hubLeaderboard } };
 
 const Confetti = lazy(() => import('./Confetti').then((x) => ({ default: x.Confetti })));
 

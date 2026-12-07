@@ -14,7 +14,7 @@ import { Loader } from '@/components/ui/Loader';
 import { Modal } from '@/components/ui/Modal';
 import { Toast } from '@/components/ui/Toast';
 import { EASE, SPRING_SOFT } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { modals as tModals } from '@/strings/t/modals';
 import SheetHost from '@/games/kaali-teeri/sheets/SheetHost';
 import Confirm from '@/games/kaali-teeri/sheets/Confirm';
 import Home from '../Home';
@@ -23,6 +23,8 @@ import { KtServiceWorker } from '../KtServiceWorker';
 import { KtRail, KtTopBar } from './KtNav';
 import { KtWorkspace } from './KtWorkspace';
 import { useKtDeskKeys } from './useKtDeskKeys';
+
+const t = { modals: tModals };
 
 const loadMoments = () => import('../MomentCards');
 const MomentCards = lazy(loadMoments);

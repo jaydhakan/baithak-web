@@ -10,8 +10,10 @@ import { Icon } from '@/components/ui/Icons';
 import { SoundRailButton } from '@/components/ui/QuickMute';
 import { IconOn } from '@/components/ui/IconsFill';
 import { PRESS_SM } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { winner as tWinner } from '@/strings/t/winner';
 import { KtAccountButton, KtAccountRail } from '../KtAccount';
+
+const t = { winner: tWinner };
 
 type Where = 'home' | 'game' | 'scores' | 'rules';
 

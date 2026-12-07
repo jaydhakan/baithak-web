@@ -10,7 +10,11 @@ import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { Avatar } from '@/components/ui/Avatar';
 import { Icon } from '@/components/ui/Icons';
 import { EASE, PRESS } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { setup as tSetup } from '@/strings/t/setup';
+import { auth as hubAuth } from '@/strings/hub/auth';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
+
+const t = { setup: tSetup, hub: { auth: hubAuth, sync2: hubSync2 } };
 
 const x = t.hub.sync2;
 const clean = (s: string) => s.trim().replace(/\s+/g, ' ');

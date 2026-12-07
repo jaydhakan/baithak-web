@@ -23,8 +23,11 @@ import { NAME_MS, useReveal } from '@/components/ui/podiumReveal';
 import { rankTone } from '@/components/ui/rankTones';
 import { Scaffold } from '@/components/ui/Scaffold';
 import { SPRING_POP, SPRING_SOFT } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { winner as tWinner } from '@/strings/t/winner';
 import { GameSikke } from '@/components/sikke/GameSikke';
+
+const t = { common: tCommon, winner: tWinner };
 
 // Its rules and catalogue are a chunk of their own, after the podium.
 const WinnerReel = lazy(() => import('./WinnerReel'));

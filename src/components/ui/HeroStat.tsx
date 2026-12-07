@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { t } from '@/strings';
+import { common as hubCommon } from '@/strings/hub/common';
+
+const t = { hub: { common: hubCommon } };
 
 /** One number in a profile's strip (rank, games, achievements) that opens its screen. Three sit in a row. */
 export function HeroStat({

@@ -14,9 +14,11 @@ import { PlayerTag } from '@/components/ui/PlayerTag';
 import { RemotePending } from '@/components/RemoteGate';
 import { loadAchSeen, saveAchSeen } from '@/state/persistence';
 import type { Remote } from '@/sync/useRemote';
-import { t } from '@/strings';
+import { ach as hubAch } from '@/strings/hub/ach';
 import { progression as ps } from '@/strings/progression';
 import { useProgressionEnv } from './env';
+
+const t = { hub: { ach: hubAch } };
 
 const a = t.hub.ach;
 // New medals stamp one after another; past the fifth they land together, so a big haul doesn't keep anyone waiting.

@@ -1,5 +1,7 @@
 import { KeysModal as Keys } from '@/components/desk/Drawer';
-import { t } from '@/strings';
+import { desk as tDesk } from '@/strings/t/desk';
+
+const t = { desk: tDesk };
 
 export { Drawer } from '@/components/desk/Drawer';
 

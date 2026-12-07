@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { useServiceWorker } from '@/hooks/useServiceWorker';
 import { useApp } from '@/games/kachuful/state/store';
-import { t } from '@/strings';
+import { toasts as tToasts } from '@/strings/t/toasts';
+
+const t = { toasts: tToasts };
 
 /** Announces the first offline-ready install in Kachuful's toast slot; PlatformRoot gates every page on an update. */
 export function ServiceWorkerHost() {

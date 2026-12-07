@@ -8,7 +8,9 @@ import type { SpGame } from '@/games/spades/domain/types';
 import { progression } from '@/games/spades/progression';
 import { mvpOf } from '@/games/spades/domain/mvp';
 import { mvpText } from '@/games/spades/strings/achievements';
-import { t } from '@/strings';
+import { game as hubGame } from '@/strings/hub/game';
+
+const t = { hub: { game: hubGame } };
 
 const HEADING = 'disp mb-2 mt-6 text-22 font-extrabold tracking-[-0.03em]';
 

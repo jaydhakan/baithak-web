@@ -1,12 +1,15 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useState, type CSSProperties } from 'react';
 import { useRovingFocus } from '@/hooks/useRovingFocus';
-import { t } from '@/strings';
+import { bidding as tBidding } from '@/strings/t/bidding';
+import { keypad as tKeypad } from '@/strings/t/keypad';
 import { Edge } from './Edge';
 import { Icon } from './Icons';
 import { EASE, PRESS_SM, REDUCED, SPRING_POP } from './motion';
 import { PrimaryButton } from './PrimaryButton';
 import { shakeKF } from './stagger';
+
+const t = { bidding: tBidding, keypad: tKeypad };
 
 export interface BidRange {
   min?: number;

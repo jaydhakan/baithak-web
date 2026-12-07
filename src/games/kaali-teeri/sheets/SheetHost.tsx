@@ -4,11 +4,14 @@ import { useKt } from '@/games/kaali-teeri/state/store';
 import type { KtSetup, KtSheet } from '@/games/kaali-teeri/state/types';
 import { ktShell } from '@/games/kaali-teeri/strings/shell';
 import { end } from '@/games/kaali-teeri/strings/end';
-import { t } from '@/strings';
+import { setup as tSetup } from '@/strings/t/setup';
+import { sheets as tSheets } from '@/strings/t/sheets';
 import { AvatarBody, RenameBody, SeatBody } from './SeatBodies';
 import Menu from './Menu';
 import CardPicker from './CardPicker';
 import PlayedBy from './PlayedBy';
+
+const t = { setup: tSetup, sheets: tSheets };
 
 // Read now and then, or only while seating: not part of the game's first download.
 const Rules = lazy(() => import('./Rules'));

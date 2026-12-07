@@ -5,7 +5,11 @@ import { livePlayers } from '@/state/registry';
 import { useState } from 'react';
 import { emailOk, suggestName } from '@/people';
 import { resolveNameMatch } from '@/games/kachuful/sync/engine';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
+import { inbox as hubInbox } from '@/strings/hub/inbox';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
+
+const t = { common: tCommon, hub: { inbox: hubInbox, sync2: hubSync2 } };
 
 /** Things sync could not settle alone; each says what happened and what to do. */
 export function InboxList() {

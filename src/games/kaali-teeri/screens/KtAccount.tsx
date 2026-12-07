@@ -2,12 +2,14 @@ import type { MouseEvent, ReactNode } from 'react';
 import { authSearch } from '@/lib/entry';
 import { go } from '@/platform/route';
 import { useSession } from '@/sync/session';
-import { t } from '@/strings';
+import { nav as hubNav } from '@/strings/hub/nav';
 import { SyncDot } from '@/components/SyncDot';
 import { Avatar } from '@/components/ui/Avatar';
 import { Icon } from '@/components/ui/Icons';
 import { IconOn } from '@/components/ui/IconsFill';
 import { RailItem } from '@/components/desk/RailItem';
+
+const t = { hub: { nav: hubNav } };
 
 // Sign-in and the account are Kachuful's screens; this is the one place Kaali Teeri opens them, and they come back here.
 const where = (signedIn: boolean) => (signedIn ? 'account' : 'signin');

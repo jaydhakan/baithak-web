@@ -5,8 +5,10 @@ import { Sheet } from './Sheet';
 import { PrimaryButton } from './PrimaryButton';
 import { Icon } from './Icons';
 import { IconButton } from './IconButton';
-import { t } from '@/strings';
+import { stats as hubStats } from '@/strings/hub/stats';
 import { PRESS_SM } from './motion';
+
+const t = { hub: { stats: hubStats } };
 
 const W = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 

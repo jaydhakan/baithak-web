@@ -2,9 +2,11 @@ import { useMemo } from 'react';
 import type { SeasonResult, StandingRow, WinRateRow } from '@/progression/types';
 import { RankBoard, type BoardEntry } from '@/components/ui/RankBoard';
 import { pct } from '@/components/ui/Stats';
-import { t } from '@/strings';
+import { leaderboard as hubLeaderboard } from '@/strings/hub/leaderboard';
 import { progression as ps } from '@/strings/progression';
 import { useProgressionEnv } from './env';
+
+const t = { hub: { leaderboard: hubLeaderboard } };
 
 const b = t.hub.leaderboard;
 const w = ps.winRate;

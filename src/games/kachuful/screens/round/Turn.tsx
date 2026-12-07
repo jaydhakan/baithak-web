@@ -14,11 +14,14 @@ import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { SuitCenter } from '@/components/ui/SuitCenter';
 import { GameTable } from '@/games/kachuful/components/GameTable';
 import { EASE, PRESS_SM, REDUCED, SPRING } from '@/components/ui/motion';
-import { t } from '@/strings';
+import { bidding as tBidding } from '@/strings/t/bidding';
+import { play as tPlay } from '@/strings/t/play';
 import { DealLine, HeroWho } from './Bidding';
 import { RoundFrame } from './RoundFrame';
 import { bidView } from './roundView';
 import { useHoldMoments } from '@/fx/moments';
+
+const t = { bidding: tBidding, play: tPlay };
 
 /** The bid's flick, as its chip lands on the seat. */
 const landed = () => playCue({ name: 'flick' });

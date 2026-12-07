@@ -5,7 +5,9 @@ import { useRemote } from '@/sync/useRemote';
 import { useApp } from '@/games/kachuful/state/store';
 import { authError } from './AuthPages';
 import { InlineError } from './InlineError';
-import { t } from '@/strings';
+import { claims as hubClaims } from '@/strings/hub/claims';
+
+const t = { hub: { claims: hubClaims } };
 
 const c = t.hub.claims;
 

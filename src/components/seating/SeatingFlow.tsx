@@ -8,9 +8,11 @@ import { Icon } from '@/components/ui/Icons';
 import { Avatar } from '@/components/ui/Avatar';
 import { EASE, PRESS } from '@/components/ui/motion';
 import { stagger } from '@/components/ui/stagger';
-import { t } from '@/strings';
+import { setup as tSetup } from '@/strings/t/setup';
 import { lacksEmail } from './seatLook';
 import type { Seating } from './useSeating';
+
+const t = { setup: tSetup };
 
 /** Seats whose chips a game shows once they are filled: who deals, who goes first and that tag's word. */
 export interface SeatBadges {

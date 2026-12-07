@@ -7,8 +7,11 @@ import { ApiError } from '@/sync/api';
 import { ep } from '@/sync/endpoints';
 import { usePhoto, type Face } from '@/components/ui/Avatar';
 import { PhotoCropper } from './PhotoCropper';
-import { t } from '@/strings';
+import { auth as hubAuth } from '@/strings/hub/auth';
+import { photo as hubPhoto } from '@/strings/hub/photo';
 import { icon } from './ui/IconsMore';
+
+const t = { hub: { auth: hubAuth, photo: hubPhoto } };
 
 const x = t.hub.photo;
 

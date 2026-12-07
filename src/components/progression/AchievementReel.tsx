@@ -3,11 +3,14 @@ import { useState } from 'react';
 import type { LevelUp } from '@/progression/reel';
 import { byCode, type CatalogueView } from '@/progression/catalogue';
 import type { Earned } from '@/progression/types';
-import { t } from '@/strings';
+import { winner as tWinner } from '@/strings/t/winner';
+import { game as hubGame } from '@/strings/hub/game';
 import { Medal } from '@/components/ui/Medal';
 import { Edge } from '@/components/ui/Edge';
 import { PlayerTag } from '@/components/ui/PlayerTag';
 import type { Person } from './env';
+
+const t = { winner: tWinner, hub: { game: hubGame } };
 
 export type ReelItem = { e: Earned; who: Person };
 /** The player of the game (WOW-MOMENTS-PLAN A4): the reel's first card, gold, with the stat they owned. */

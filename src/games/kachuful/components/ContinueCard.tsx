@@ -4,9 +4,11 @@ import { archive, type GameRec } from '@/state/archive';
 import { useApp } from '@/games/kachuful/state/store';
 import { useArchiveVersion } from '@/state/useArchive';
 import { resumeElsewhere, type ServerActive } from '@/games/kachuful/sync/elsewhere';
-import { t } from '@/strings';
+import { sync2 as hubSync2 } from '@/strings/hub/sync2';
 import { PRESS } from '@/components/ui/motion';
 import { Icon } from '@/components/ui/Icons';
+
+const t = { hub: { sync2: hubSync2 } };
 
 // The network half loads only for a signed-in Home.
 const loadResume = () => import('@/games/kachuful/sync/resume');

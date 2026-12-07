@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { t } from '@/strings';
+import { update as tUpdate } from '@/strings/common';
 import { UpdateGate } from './UpdateGate';
+
+const t = { update: tUpdate };
 
 test('the update gate has one way out: reloading', () => {
   const onReload = vi.fn();

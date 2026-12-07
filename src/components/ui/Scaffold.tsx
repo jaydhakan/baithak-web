@@ -1,6 +1,8 @@
 import { m, useIsPresent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { t } from '@/strings';
+import { common as tCommon } from '@/strings/common';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+
+const t = { common: tCommon };
 
 interface ScaffoldProps {
   left?: ReactNode;

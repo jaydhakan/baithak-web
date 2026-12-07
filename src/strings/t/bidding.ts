@@ -1,0 +1,17 @@
+export const bidding = {
+  earlierBidInvalid: 'Your earlier bid isn’t allowed any more. Pick again.',
+  dealerLast: 'Dealer — bids last',
+  first: 'Bids 1st · gets the first card',
+  nth: (i: number, n: number) => `Bids ${i} of ${n}`,
+  cantBid: (forb: number, cards: number) => `Can’t bid ${forb} — total would equal ${cards} cards`,
+  cantBidShort: (forb: number, cards: number) => `Can’t bid ${forb}: total would be ${cards}`,
+  startPlaying: 'Start playing',
+  bidsIn: (cnt: number, n: number) => `${cnt} of ${n} bids in`,
+  bid: (v: number) => `Bid ${v}`,
+  bidFor: (name: string) => `Bid for ${name}`,
+  locked: (v: number) => `Locked ${v}`,
+  total: (sum: number, cards: number) => `Bids ${sum} / ${cards} cards`,
+  under: (d: number) => `Under by ${d}`,
+  over: (d: number) => `Over by ${d}`,
+  level: 'Exactly level',
+} as const;

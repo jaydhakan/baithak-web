@@ -7,9 +7,12 @@ import { spTable } from '@/games/spades/strings/table';
 import { useSp } from '@/games/spades/table/state/store';
 import type { SpSetup, SpSheet } from '@/games/spades/table/state/types';
 import { Sheet, type Presentation } from '@/components/ui/Sheet';
-import { t } from '@/strings';
+import { setup as tSetup } from '@/strings/t/setup';
+import { sheets as tSheets } from '@/strings/t/sheets';
 import Menu from './Menu';
 import { AvatarBody, RenameBody, SeatBody } from './SeatBodies';
+
+const t = { setup: tSetup, sheets: tSheets };
 
 // Read now and then, or only while seating: not part of the scorekeeper's first download.
 const Scoreboard = lazy(() => import('./Scoreboard'));

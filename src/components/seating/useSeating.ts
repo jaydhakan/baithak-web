@@ -2,9 +2,11 @@ import type { Direction, Seat } from '@/people';
 import { circle, people, type Person } from '@/state/registry';
 import type { Session } from '@/state/persistence';
 import { useArchive } from '@/state/useArchive';
-import { t } from '@/strings';
+import { setup as tSetup } from '@/strings/t/setup';
 import type { FullName } from './SamePerson';
 import { findPerson, isSeated, lookFor } from './seatLook';
+
+const t = { setup: tSetup };
 
 export interface SeatingOptions {
   seats: (Seat | null)[];

@@ -7,7 +7,11 @@ import { BoardBody } from './BoardBody';
 import { EditBody } from './EditBody';
 import { MenuBody } from './MenuBody';
 import { UpcomingBody } from './UpcomingBody';
-import { t } from '@/strings';
+import { setup as tSetup } from '@/strings/t/setup';
+import { sheets as tSheets } from '@/strings/t/sheets';
+import { theme as tTheme } from '@/strings/common';
+
+const t = { setup: tSetup, sheets: tSheets, theme: tTheme };
 
 const ThemeBody = lazy(() => import('./ThemeBody').then((m) => ({ default: m.ThemeBody })));
 const ShareBody = lazy(() => import('./ShareBody'));
