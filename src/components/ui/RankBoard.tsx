@@ -367,6 +367,10 @@ function BoardPodium({
               <span className="mt-1.5 max-w-full text-13 font-bold leading-tight [overflow-wrap:anywhere] rail:text-15">
                 {e.who.name}
               </span>
+              {/* What the value is a share of ("117 of 162 bids made"), as every row below says it. */}
+              <span className="max-w-full text-12 leading-tight text-[var(--tx2)] [overflow-wrap:anywhere] rail:text-13">
+                {e.sub}
+              </span>
               {e.id === you && (
                 <span className="text-13 font-bold leading-tight text-[var(--accent-tx)]">
                   {b.you}

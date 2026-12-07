@@ -83,6 +83,8 @@ describe('the podium on a board', () => {
       'order-3',
     ]);
     expect(within(step(1)!).getByText('1st')).toBeInTheDocument();
+    // Each podium player says what their value is a share of, like every row below.
+    expect(within(podium()!).getAllByText('2 games')).toHaveLength(3);
     // Everyone else keeps a row: fourth place, then the not-yet-ranked under their heading.
     expect(screen.getByRole('button', { name: '#4 Dev, 3' }).closest('[data-board-podium]')).toBe(
       null,
