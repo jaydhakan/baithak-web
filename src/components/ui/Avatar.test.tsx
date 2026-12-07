@@ -100,6 +100,20 @@ describe('avatar tiers', () => {
     expect(tierEl(container).style.boxShadow).toContain('var(--cloth-8)');
   });
 
+  it('fades a photo in the first time, then shows it at once wherever it mounts again', () => {
+    const p = { emoji: '🐯', color: '#7FB3D5', photoUrl: '/api/players/pl-9/photo?v=1' };
+    const first = render(<Avatar p={p} />);
+    const img = first.container.querySelector('img')!;
+    expect(img.getAttribute('loading')).toBeNull();
+    expect(img.className).toContain('opacity-0');
+    act(() => img.dispatchEvent(new Event('load')));
+    expect(img.className).toContain('opacity-100');
+    first.unmount();
+    const again = render(<Avatar p={p} />).container.querySelector('img')!;
+    expect(again.className).toContain('opacity-100');
+    expect(again.className).not.toContain('transition-opacity');
+  });
+
   it('puts a pip top-right, decorative', () => {
     const { container } = render(<Avatar p={{ emoji: '🐯', color: '#7FB3D5' }} pip="👑" />);
     const pip = container.querySelector('[data-pip]');

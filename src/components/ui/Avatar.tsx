@@ -2,6 +2,7 @@ import {
   lazy,
   Suspense,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -50,6 +51,10 @@ export function useLook(p: Face): Look | null {
   return p.look !== undefined ? p.look : known;
 }
 
+// Photos this page has already shown: a face that mounts again (a new screen, a list reordering) draws its photo at
+// once, with no fade from the emoji. URLs are versioned, so a loaded one never changes.
+const shown = new Set<string>();
+
 /** REWARDS-PLAN §4.3: what an avatar shows depends on the size it is drawn at. */
 export type Tier = 'dot' | 'seat' | 'hero' | 'stage';
 export const tierOf = (px: number): Tier =>
@@ -89,6 +94,7 @@ export function AvatarFill({ p, pip }: { p: Face; pip?: ReactNode }) {
   const [failed, setFailed] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<string | null>(null);
   const host = useRef<HTMLSpanElement>(null);
+  const seen = useMemo(() => url != null && shown.has(url), [url]);
   const on = dressed(look);
   const tier = useTier(host, on);
   const ring = on ? ringOf(look) : null;
@@ -99,12 +105,14 @@ export function AvatarFill({ p, pip }: { p: Face; pip?: ReactNode }) {
         <img
           src={url}
           alt=""
-          loading="lazy"
           decoding="async"
           draggable={false}
-          onLoad={() => setLoaded(url)}
+          onLoad={() => {
+            shown.add(url);
+            setLoaded(url);
+          }}
           onError={() => setFailed(url)}
-          className={`absolute inset-0 h-full w-full rounded-[inherit] object-cover transition-opacity duration-300 motion-reduce:transition-none ${loaded === url ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full rounded-[inherit] object-cover ${seen ? '' : 'transition-opacity duration-300 motion-reduce:transition-none'} ${seen || loaded === url ? 'opacity-100' : 'opacity-0'}`}
         />
       )}
       {on && (
