@@ -207,10 +207,12 @@ banter.ts`) and lines are new and untested at a table. The other games have no e
 - **Sikke (G3):** the wallet on Me and the player page, the ledger sheet, and "+🪙" on every game's winner screen
   (`components/sikke/GameSikke.tsx`). Only the Me wallet has an e2e; the winner strips have unit tests. The mock API pays
   Kachuful only (finish, win, achievements).
-- **Kachuful PUT over budget (backend `make perf`, 2026-11-21):** p95 254 ms against 120 on the 5,000-game load set
-  (was 438), measured before the Kursi was removed. Per-round PUTs are ~21 ms; a
-  game's end replays bounties (`_rewards` in `services/games.py`), which grows with ended games. Re-run `make perf`;
-  if still over, the fix is a fast path for the newest ended game, with a parity test against the replay.
+- **Backend perf budgets still over on this laptop (`make perf`, 2026-12-07, 5,000-game load set, p95):** ending a
+  Kachuful game 232 ms (budget 120; was 740 before the week/day scoping and the two indexes), `GET /api/bootstrap`
+  369 (80), leaderboard worst range 451 (60), player page 128 (80), Spades hand-ending play 286 (250). Mid-game saves
+  are fine (~40 ms median). What's left in a game's end: milestones re-rank every finished game (~55 ms), career
+  achievements (~45 ms), Sikke's streak replay. Run `make perf` on a quieter machine before deciding; milestones
+  need incremental bookkeeping to drop further.
 - **Nights (backend-requests §7), app side:** the server's Wrapped on `NightPage` (`?open=night&id=`), Your nights
   with End the night, and "Your night is ready" on Me and the landing page. The mock groups every game as one
   table. `e2e/rewards-responsive.spec.ts` covers them on phones, a tablet and a laptop. `e2e/nights.spec.ts` skips on a
