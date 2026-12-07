@@ -71,7 +71,14 @@ function marks(v: SpViewOut): (SeatInviteMark | null)[] {
   return [0, 1, 2, 3].map((s) => {
     const i = v.invites?.[s];
     return i
-      ? { inviteId: i.id, userId: i.userId, name: i.name, emoji: i.emoji, color: i.color }
+      ? {
+          inviteId: i.id,
+          userId: i.userId,
+          name: i.name,
+          emoji: i.emoji,
+          color: i.color,
+          photoUrl: i.photoUrl,
+        }
       : null;
   });
 }

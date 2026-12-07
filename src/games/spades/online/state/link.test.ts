@@ -90,7 +90,7 @@ describe('TableLink', () => {
     expect(l.get().status).toBe('reconnecting');
   });
 
-  it('never goes back to an older rev, but takes the same rev for its invites', async () => {
+  it('never goes back to an older rev, but takes the same rev for its invites, photo included', async () => {
     const { l, h } = await live(5);
     h().onEvent({ type: 'state', view: at(7) });
     h().onEvent({ type: 'state', view: at(6) });
@@ -101,7 +101,7 @@ describe('TableLink', () => {
       name: 'Zoya',
       emoji: '🦉',
       color: '#2dd4bf',
-      photoUrl: null,
+      photoUrl: '/api/players/zoya/photo?v=3',
     };
     h().onEvent({ type: 'state', view: { ...at(7), invites: [null, inv, null, null] } });
     expect(l.get().invites[1]).toEqual({
@@ -110,6 +110,7 @@ describe('TableLink', () => {
       name: 'Zoya',
       emoji: '🦉',
       color: '#2dd4bf',
+      photoUrl: '/api/players/zoya/photo?v=3',
     });
   });
 

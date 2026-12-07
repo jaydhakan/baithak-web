@@ -34,6 +34,7 @@ export interface Who {
   name: string;
   emoji: string;
   color: string;
+  photoUrl?: string | null;
   firstName?: string | null;
   lastName?: string | null;
 }

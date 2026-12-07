@@ -155,6 +155,8 @@ export interface Who {
   name: string;
   emoji: string;
   color: string;
+  /** The server's photo, when this came from a server row: kept so a face never waits for the registry. */
+  photoUrl?: string | null;
 }
 
 /** A player's look by board id: the registry's current one, else their latest seat in these games. */

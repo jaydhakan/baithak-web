@@ -30,6 +30,15 @@ const ART = 'h-[4.5rem] w-[4.5rem] text-[var(--accent-tx)]';
 // The people slides show the player's own face at the same size.
 const FACE = 'grid h-24 w-24 place-items-center rounded-full text-52';
 
+// The server's Wrapped names its people with their photo; the app's own (signed out) has only the id.
+const faceOf = (
+  f: Facts | null,
+  x: { playerId: string; player?: { photoUrl: string | null } },
+) => ({
+  ...whoIs(f, x.playerId),
+  photoUrl: x.player?.photoUrl,
+});
+
 function slidesOf(w: Wrapped, f: Facts | null): Slide[] {
   const out: Slide[] = [
     {
@@ -69,14 +78,14 @@ function slidesOf(w: Wrapped, f: Facts | null): Slide[] {
       kicker: wr.slides.nemesis,
       big: whoIs(f, w.nemesis.playerId).name,
       sub: `${w.nemesis.losses}×`,
-      emoji: <Avatar p={whoIs(f, w.nemesis.playerId)} className={FACE} />,
+      emoji: <Avatar p={faceOf(f, w.nemesis)} className={FACE} />,
     });
   if (w.partner)
     out.push({
       kicker: wr.slides.partner,
       big: whoIs(f, w.partner.playerId).name,
       sub: t.hub.player.games_(w.partner.games),
-      emoji: <Avatar p={whoIs(f, w.partner.playerId)} className={FACE} />,
+      emoji: <Avatar p={faceOf(f, w.partner)} className={FACE} />,
     });
   if (w.biggestRound)
     out.push({

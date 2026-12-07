@@ -8,6 +8,7 @@ export interface SeatInviteMark {
   name: string;
   emoji: string;
   color: string;
+  photoUrl: string | null;
 }
 
 export type LinkStatus = 'loading' | 'live' | 'reconnecting' | 'error' | 'gone';

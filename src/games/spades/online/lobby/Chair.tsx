@@ -132,7 +132,7 @@ export function Chair(p: ChairProps) {
     );
   } else if (p.invite) {
     const name = p.invite.name;
-    const face = { emoji: p.invite.emoji, color: p.invite.color };
+    const face = { emoji: p.invite.emoji, color: p.invite.color, photoUrl: p.invite.photoUrl };
     body = (
       <div className="flex flex-col items-center">
         {p.viewerHosts ? (

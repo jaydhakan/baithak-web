@@ -58,6 +58,7 @@ export default function LeaderboardPage() {
           name: r.player.displayName,
           emoji: r.player.emoji,
           color: r.player.color,
+          photoUrl: r.player.photoUrl,
         },
         rank: r.rank,
         value: r.value,

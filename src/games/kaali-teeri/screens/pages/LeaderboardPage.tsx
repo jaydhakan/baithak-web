@@ -81,7 +81,14 @@ export function LeaderboardPage() {
   const who = (id: string): Who => {
     const p = server?.rows.find((r) => r.player.id === id)?.player;
     return p
-      ? { id, playerId: p.id, name: p.displayName, emoji: p.emoji, color: p.color }
+      ? {
+          id,
+          playerId: p.id,
+          name: p.displayName,
+          emoji: p.emoji,
+          color: p.color,
+          photoUrl: p.photoUrl,
+        }
       : seen(id);
   };
   const entries: BoardEntry[] = rows.map((r) => ({

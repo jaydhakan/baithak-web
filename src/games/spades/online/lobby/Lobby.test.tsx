@@ -60,6 +60,7 @@ const KABIR: SeatInviteMark = {
   name: 'Kabir',
   emoji: '🐯',
   color: '#ff8800',
+  photoUrl: '/api/players/kabir/photo?v=2',
 };
 
 function ctxOf(s: SpPublic, me: Seat | null, over: Partial<TableCtx> = {}): TableCtx {
@@ -191,6 +192,12 @@ describe('seat invites from the lobby', () => {
 
     again(ctxOf(s, 1, { invites: [null, null, KABIR, null] }));
     expect(screen.getByRole('img', { name: 'Kabir is invited' })).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole('img', { name: 'Kabir is invited' })
+        .querySelector('img')
+        ?.getAttribute('src'),
+    ).toBe('/api/players/kabir/photo?v=2');
     expect(screen.queryByRole('button', { name: /Cancel the invite/ })).not.toBeInTheDocument();
   });
 
