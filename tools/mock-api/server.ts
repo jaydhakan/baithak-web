@@ -1205,6 +1205,22 @@ on(
   },
   'public',
 );
+on(
+  'GET',
+  '/api/players/photos',
+  ({ url }) => {
+    const ids = url.searchParams.getAll('ids');
+    if (!ids.length || ids.length > 200)
+      throw err(422, 'invalid', { fields: { ids: 'one to 200' } });
+    return {
+      items: ids.flatMap((id) => {
+        const u = photoUrl(id);
+        return u ? [{ playerId: id, photoUrl: u }] : [];
+      }),
+    };
+  },
+  'public',
+);
 on('GET', '/api/players/:id', ({ m }) => {
   const id = resolve(m[0]);
   if (!db.players.has(id)) throw err(404, 'not_found');

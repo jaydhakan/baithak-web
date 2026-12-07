@@ -1,6 +1,7 @@
 import {
   lazy,
   Suspense,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -12,6 +13,7 @@ import {
 } from 'react';
 import { archive } from '@/state/archive';
 import { resolveId } from '@/state/registry';
+import { askPhoto, onPhotos, photoOf } from '@/sync/photos';
 import { seatColor } from '@/theme/palette';
 import { dressed, ringOf } from '@/wardrobe/ring';
 import type { Look } from '@/wardrobe/types';
@@ -39,10 +41,31 @@ const recOf = (p: Face) => {
   return key ? archive.get('players', resolveId(key)) : undefined;
 };
 
-/** The player's photo: the one given, else the registry's (kept fresh by sync), else none. */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** The registry id to ask the server about: none when the face or the server's registry row already answers. */
+function askable(p: Face): string | null {
+  if (p.photoUrl !== undefined) return null;
+  const key = p.playerId ?? p.id;
+  if (!key) return null;
+  const rec = recOf(p);
+  if (rec && !rec.local) return null;
+  const id = resolveId(key);
+  return UUID.test(id) ? id : null;
+}
+
+/**
+ * The player's photo: the one given, else the registry's (kept fresh by sync), else the server's answer for a seat
+ * whose player the registry doesn't know yet (a fresh or signed-out phone), else none.
+ */
 export function usePhoto(p: Face): string | null {
   const known = useSyncExternalStore(subscribe, () => recOf(p)?.photoUrl ?? null);
-  return p.photoUrl ?? known;
+  const ask = useSyncExternalStore(subscribe, () => askable(p));
+  useEffect(() => {
+    if (ask) askPhoto(ask);
+  }, [ask]);
+  const asked = useSyncExternalStore(onPhotos, () => (ask ? photoOf(ask) : null));
+  return p.photoUrl ?? known ?? asked;
 }
 
 /** The player's look: the one given (null included), else the registry's, else none. */

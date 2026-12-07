@@ -34,6 +34,7 @@ import type {
   Player,
   PlayerAlias,
   PlayerCheck,
+  PlayerPhotos,
   PlayerStats,
   PlayerSummary,
   Preferences,
@@ -126,6 +127,11 @@ export const ep = {
     get<Page<Player>>('/players', { updatedSince, cursor, limit: 200 }),
   checkPlayer: (name: string, email: string, o?: CallOpts) =>
     get<PlayerCheck>('/players/check', { name, email }, o),
+  // Repeated `ids` params, which `get`'s params object can't say. Public: signed-out phones ask too.
+  playerPhotos: (ids: string[]) =>
+    get<PlayerPhotos>(
+      `/players/photos?${ids.map((i) => `ids=${encodeURIComponent(i)}`).join('&')}`,
+    ),
   createPlayer: (p: NewPlayer) => post<Player>('/players', p),
   patchPlayer: (id: string, p: PlayerEdit) => patch<Player>(`/players/${id}`, p),
   addAlias: (id: string, a: PlayerAlias) => post<Player>(`/players/${id}/aliases`, a),

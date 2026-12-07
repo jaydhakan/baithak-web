@@ -320,6 +320,11 @@ export interface Activity {
   createdAt: number;
 }
 
+/** GET /api/players/photos: only the asked players with a photo; a merged-away id gets its target's. */
+export interface PlayerPhotos {
+  items: { playerId: string; photoUrl: string }[];
+}
+
 export interface Page<T> {
   items: T[];
   nextCursor: string | null;

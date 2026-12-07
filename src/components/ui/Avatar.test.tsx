@@ -1,5 +1,6 @@
 import { act, render } from '@testing-library/react';
 import { archive, type PlayerRec } from '@/state/archive';
+import { ep } from '@/sync/endpoints';
 import { Avatar, tierOf } from './Avatar';
 
 // One fake observer the whole file shares, like the app's: tests resize avatars by calling its callback.
@@ -119,5 +120,59 @@ describe('avatar tiers', () => {
     const pip = container.querySelector('[data-pip]');
     expect(pip?.textContent).toBe('👑');
     expect(pip?.getAttribute('aria-hidden')).toBe('true');
+  });
+});
+
+describe('photos the registry does not know', () => {
+  const A = '11111111-1111-4111-8111-111111111111';
+  const B = '22222222-2222-4222-8222-222222222222';
+
+  it('asks the server once for the seats on screen, together, and draws what it answers', async () => {
+    const spy = vi
+      .spyOn(ep, 'playerPhotos')
+      .mockResolvedValue({ items: [{ playerId: A, photoUrl: `/api/players/${A}/photo?v=4` }] });
+    const { container } = render(
+      <>
+        <Avatar p={{ id: 'p1', playerId: A, emoji: '🐯', color: '#7FB3D5' }} />
+        <Avatar p={{ id: 'p2', playerId: B, emoji: '🦊', color: '#E8A87C' }} />
+        <Avatar p={{ id: 'p3', playerId: A, emoji: '🐯', color: '#7FB3D5' }} />
+        <Avatar p={{ id: 'p4', emoji: '🐼', color: '#E8A87C' }} />
+      </>,
+    );
+
+    await vi.waitFor(() => expect(container.querySelectorAll('img')).toHaveLength(2));
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0][0].sort()).toEqual([A, B]);
+    expect(container.querySelector('img')?.getAttribute('src')).toBe(`/api/players/${A}/photo?v=4`);
+    spy.mockRestore();
+  });
+
+  it("doesn't ask when the face or the server's registry row already answers", () => {
+    const spy = vi.spyOn(ep, 'playerPhotos');
+    const C = '33333333-3333-4333-8333-333333333333';
+    archive.put('players', {
+      id: C,
+      displayName: 'Kim',
+      nameKey: 'kim',
+      emoji: '🐯',
+      color: '#7FB3D5',
+      createdAt: 0,
+      updatedAt: 0,
+      local: false,
+      photoUrl: null,
+    } satisfies PlayerRec);
+    render(
+      <>
+        <Avatar p={{ playerId: C, emoji: '🐯', color: '#7FB3D5' }} />
+        <Avatar p={{ playerId: A, photoUrl: null, emoji: '🐯', color: '#7FB3D5' }} />
+      </>,
+    );
+    return new Promise((done) =>
+      setTimeout(() => {
+        expect(spy).not.toHaveBeenCalled();
+        spy.mockRestore();
+        done(undefined);
+      }, 10),
+    );
   });
 });
