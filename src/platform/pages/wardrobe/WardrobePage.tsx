@@ -300,7 +300,9 @@ function Shelf({
                 ) : (
                   <StageBustLazy p={me} look={{ [slot]: { id: it.id, v } }} size={56} />
                 )}
-                <span className="w-full text-center leading-tight [overflow-wrap:anywhere]">{w.name(it.id)}</span>
+                <span className="w-full text-center leading-tight [overflow-wrap:anywhere]">
+                  {w.name(it.id)}
+                </span>
                 {lock && (
                   <span className="w-full text-center text-[var(--tx2)]">
                     {lock.kind === 'price'

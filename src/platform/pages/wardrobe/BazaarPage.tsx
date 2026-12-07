@@ -68,7 +68,9 @@ function Stalls({ me, d, offline }: { me: Face; d: BazaarResp; offline: boolean 
         ) : (
           <StageBustLazy p={me} look={{ [it.slot]: { id: it.id, v: 0 } }} size={96} />
         )}
-        <span className="w-full text-center text-14 font-bold leading-tight [overflow-wrap:anywhere]">{w.name(it.id)}</span>
+        <span className="w-full text-center text-14 font-bold leading-tight [overflow-wrap:anywhere]">
+          {w.name(it.id)}
+        </span>
         <span className="text-12 text-[var(--tx2)]">
           {w.rarity[it.rarity]} ·{' '}
           {all ? w.bazaar.ownedAll : `${b.price.toLocaleString('en-IN')} 🪙`}
