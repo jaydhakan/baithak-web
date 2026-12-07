@@ -84,7 +84,7 @@ function Givers({
                 transition={rm ? { duration: 0.15 } : SPRING_POP}
                 className="shrink-0"
               >
-                <Avatar p={p} className="h-11 w-11 text-22" />
+                <Avatar p={p} className="grid h-11 w-11 place-items-center rounded-full text-22" />
               </m.span>
             )}
             <div className="min-w-0 flex-1">

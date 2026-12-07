@@ -84,7 +84,10 @@ export function PlayersSheet({
                 {k > 0 && (
                   <span aria-hidden className="absolute left-4 right-4 top-0 h-px bg-ov/10" />
                 )}
-                <Avatar p={p} className="h-9 w-9 shrink-0 text-18" />
+                <Avatar
+                  p={p}
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-18"
+                />
                 <span className="min-w-0 flex-1 text-17 font-semibold">{p.name}</span>
                 <span className="flex items-center gap-1.5 text-15 text-[var(--tx2)]">
                   <Mark id={p.team} className="h-3 w-3" />

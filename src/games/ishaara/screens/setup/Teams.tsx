@@ -77,7 +77,7 @@ function Row({
         aria-label={su.move(name, role, p.team === 'sun' ? 'moon' : 'sun')}
         className="flex min-h-14 min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1.5 pl-3 text-left"
       >
-        <Avatar p={p} className="h-10 w-10 shrink-0 text-20" />
+        <Avatar p={p} className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-20" />
         {/* Breaks only between words, unless one word is wider than the whole row. */}
         <span className="min-w-0 text-17 font-bold leading-tight [overflow-wrap:break-word]">
           {name}
@@ -186,7 +186,10 @@ export function TeamsSide({ players, accountOf, onInvite, onShuffle, onAdd }: Te
               {k > 0 && (
                 <span aria-hidden className="absolute left-4 right-4 top-0 h-px bg-ov/10" />
               )}
-              <Avatar p={p} className="h-11 w-11 shrink-0 text-22" />
+              <Avatar
+                p={p}
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-22"
+              />
               <span className="min-w-0 flex-1">
                 <span className="block text-17 font-bold">{p.name}</span>
                 <span className="block text-15 leading-snug text-[var(--tx2)]">{su.noAccount}</span>
