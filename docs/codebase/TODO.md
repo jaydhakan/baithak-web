@@ -13,6 +13,20 @@ The open work for this repo, in one place. Add an item when something is left un
   feature will likely go over: the next saving is Framer Motion's first-paint cost. Not run: the full e2e suite
   (`npm run test:e2e`) and Lighthouse on the landing page and /kachuful.
 
+## Player photos
+
+Found 2026-12-07 (branch `fix/first-load-and-photos`): faces wait for, or never get, their photo.
+
+- **Game seats have no photo of their own.** Kachuful, Kaali Teeri, Spades (table) and Ishaara seats carry only a
+  `playerId`; `usePhoto` (`ui/Avatar.tsx`) finds the photo in the registry, which fills only signed in, 200 players
+  a request, after the bootstrap. So on a fresh phone a face shows its emoji until that pull reaches its player, and
+  signed out the scoring phone never shows a photo. Fix: seats record the photo when a game is set up, or a public
+  route answers photos for a list of player ids (backend change, through `backend-requests.md`).
+- **Cloudflare doesn't cache photos** (`cf-cache-status: DYNAMIC`, about 0.6 s a request): a cache rule for
+  `/api/players/*/photo` in `vps-infra` (the URL is versioned and `immutable`, so an edge copy is never stale).
+- **The share image the app draws** (`lib/shareImage.ts`) is emoji only; the server's OG image draws photos.
+- **Not verified:** photos on a throttled connection in a browser, before and after.
+
 ## Platform (Baithak)
 
 The name Baithak is final for now (decided 2026-11-13). The full platform plan is in git history:
@@ -32,8 +46,6 @@ The name Baithak is final for now (decided 2026-11-13). The full platform plan i
   move Ishaara's onto `sse.ts`.
 - **Not verified:** the banner and cards on a real phone, against the real backend, and in the three other themes
   (checked in Sunset Glass at 390x844 only).
-- **Ishaara's waiting screen draws clue-givers' avatars square** (`Givers` in `screens/Waiting.tsx` passes a
-  className without `rounded-full`); seen while building seat invites, older than them.
 
 ## Sound
 
