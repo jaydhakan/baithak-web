@@ -15,17 +15,16 @@ The open work for this repo, in one place. Add an item when something is left un
 
 ## Player photos
 
-Found 2026-12-07 (branch `fix/first-load-and-photos`): faces wait for, or never get, their photo.
+Found and mostly fixed 2026-12-07 (branch `fix/first-load-and-photos`): faces waited for, or never got, their photo. A
+face whose player the registry doesn't know now asks `GET /api/players/photos` (`sync/photos.ts`).
 
-- **Game seats have no photo of their own.** Kachuful, Kaali Teeri, Spades (table) and Ishaara seats carry only a
-  `playerId`; `usePhoto` (`ui/Avatar.tsx`) finds the photo in the registry, which fills only signed in, 200 players
-  a request, after the bootstrap. So on a fresh phone a face shows its emoji until that pull reaches its player, and
-  signed out the scoring phone never shows a photo. Fix: seats record the photo when a game is set up, or a public
-  route answers photos for a list of player ids (backend change, through `backend-requests.md`).
+- **Deploy order:** the backend's `GET /api/players/photos` must be live before this branch's app, or a face the
+  registry doesn't know keeps its emoji (the app shrugs off the failed request; nothing breaks).
 - **Cloudflare doesn't cache photos** (`cf-cache-status: DYNAMIC`, about 0.6 s a request): a cache rule for
   `/api/players/*/photo` in `vps-infra` (the URL is versioned and `immutable`, so an edge copy is never stale).
 - **The share image the app draws** (`lib/shareImage.ts`) is emoji only; the server's OG image draws photos.
-- **Not verified:** photos on a throttled connection in a browser, before and after.
+- **Not verified:** on a real phone or a throttled connection, before and after. Checked: unit tests, and the route
+  through the dev server against a local backend, signed out (one request for three faces, ~100 ms).
 
 ## Platform (Baithak)
 
